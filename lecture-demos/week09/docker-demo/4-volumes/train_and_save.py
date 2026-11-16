@@ -1,10 +1,11 @@
 """
 Demo 4: Train a model and save it.
 
-WITHOUT a volume: the saved model disappears when the container stops.
+WITHOUT a volume: the saved model stays inside the container (not on your laptop)
+and is lost for good when the container is removed (docker rm / docker run --rm).
 WITH a volume (-v): the model persists on your laptop.
 
-    # Without volume — model vanishes!
+    # Without volume — model stays trapped in the container
     docker run train-save
     ls outputs/   # nothing there
 

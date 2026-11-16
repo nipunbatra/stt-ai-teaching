@@ -358,7 +358,7 @@ docker --version
 
 cat > Dockerfile << 'EOF'
 # Start from an official Python image (includes the OS!)
-FROM python:3.10-slim
+FROM python:3.12-slim
 
 # Set working directory inside the container
 WORKDIR /app
@@ -390,7 +390,7 @@ EOF
 docker build -t movie-predictor .
 
 # >> [+] Building ...
-# >> Step 1/6 : FROM python:3.10-slim
+# >> Step 1/6 : FROM python:3.12-slim
 # >> Step 2/6 : WORKDIR /app
 # >> ...
 # >> Successfully tagged movie-predictor:latest
@@ -417,7 +417,7 @@ docker run -it movie-predictor /bin/bash
 # >> root@abc123:/app# ls
 # >> requirements.txt  train.py
 # >> root@abc123:/app# python --version
-# >> Python 3.10.x
+# >> Python 3.12.x
 # >> root@abc123:/app# exit
 
 # Share files between your machine and the container using volumes:
@@ -494,7 +494,7 @@ PYEOF
 # Create a Dockerfile for the server:
 
 cat > Dockerfile.server << 'EOF'
-FROM python:3.10-slim
+FROM python:3.12-slim
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt

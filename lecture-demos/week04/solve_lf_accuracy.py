@@ -25,9 +25,9 @@ print("-" * 40)
 # Agreement = P(both correct) + P(both wrong)
 #           = α_i * α_j + (1-α_i) * (1-α_j)
 
-agree_12 = 0.85  # LF1 and LF2 agree 85% of the time
-agree_13 = 0.80  # LF1 and LF3 agree 80% of the time
-agree_23 = 0.90  # LF2 and LF3 agree 90% of the time
+agree_12 = 0.74  # LF1 and LF2 agree 74% of the time
+agree_13 = 0.71  # LF1 and LF3 agree 71% of the time
+agree_23 = 0.78  # LF2 and LF3 agree 78% of the time
 
 print(f"  LF₁ & LF₂ agree: {agree_12:.0%}")
 print(f"  LF₁ & LF₃ agree: {agree_13:.0%}")
@@ -35,9 +35,9 @@ print(f"  LF₂ & LF₃ agree: {agree_23:.0%}")
 
 print("\n📐 THE EQUATIONS:")
 print("-" * 40)
-print("  α₁α₂ + (1-α₁)(1-α₂) = 0.85")
-print("  α₁α₃ + (1-α₁)(1-α₃) = 0.80")
-print("  α₂α₃ + (1-α₂)(1-α₃) = 0.90")
+print("  α₁α₂ + (1-α₁)(1-α₂) = 0.74")
+print("  α₁α₃ + (1-α₁)(1-α₃) = 0.71")
+print("  α₂α₃ + (1-α₂)(1-α₃) = 0.78")
 print("\n  3 equations, 3 unknowns → solvable!")
 
 # =============================================================================
@@ -45,59 +45,25 @@ print("\n  3 equations, 3 unknowns → solvable!")
 # =============================================================================
 
 print("\n" + "=" * 60)
-print("METHOD 1: ITERATIVE SOLUTION")
+print("METHOD 1: EXACT ALGEBRAIC SOLUTION")
 print("=" * 60)
 
 def agreement(a_i, a_j):
     """Expected agreement rate given two LF accuracies."""
     return a_i * a_j + (1 - a_i) * (1 - a_j)
 
-def solve_for_alpha(agreement_rate, other_alpha):
-    """Solve for α_i given agreement rate and α_j."""
-    # From: α_i * α_j + (1-α_i)(1-α_j) = agreement
-    # Rearranging: α_i = (agreement - 1 + α_j) / (2*α_j - 1)
-    # But this can give values outside [0.5, 1], so we use optimization
+# Substitute β = 2α - 1 (β = 0 means coin-flip LF, β = 1 means perfect LF).
+# Then α_iα_j + (1-α_i)(1-α_j) = (1 + β_iβ_j) / 2, i.e.  β_iβ_j = 2·agree_ij - 1.
+c12, c13, c23 = 2 * agree_12 - 1, 2 * agree_13 - 1, 2 * agree_23 - 1
+print(f"\n  β₁β₂ = {c12:.2f},  β₁β₃ = {c13:.2f},  β₂β₃ = {c23:.2f}")
 
-    from scipy.optimize import brentq
-
-    def error(a_i):
-        return agreement(a_i, other_alpha) - agreement_rate
-
-    try:
-        return brentq(error, 0.5, 0.99)
-    except:
-        return other_alpha  # fallback
-
-# Initialize with random guesses
-np.random.seed(42)
-α1, α2, α3 = 0.6, 0.6, 0.6
-
-print(f"\n  Initial guess: α₁={α1:.3f}, α₂={α2:.3f}, α₃={α3:.3f}")
-print("\n  Iterating...")
-print("-" * 40)
-
-for i in range(10):
-    # Update each α based on agreements with others
-    α1_new = solve_for_alpha(agree_12, α2)
-    α2_new = solve_for_alpha(agree_23, α3)
-    α3_new = solve_for_alpha(agree_13, α1)
-
-    # Damped update for stability
-    α1 = 0.5 * α1 + 0.5 * α1_new
-    α2 = 0.5 * α2 + 0.5 * α2_new
-    α3 = 0.5 * α3 + 0.5 * α3_new
-
-    # Check convergence
-    pred_12 = agreement(α1, α2)
-    pred_13 = agreement(α1, α3)
-    pred_23 = agreement(α2, α3)
-    error = abs(pred_12 - agree_12) + abs(pred_13 - agree_13) + abs(pred_23 - agree_23)
-
-    print(f"  Iter {i+1:2d}: α₁={α1:.4f}, α₂={α2:.4f}, α₃={α3:.4f}  (error={error:.6f})")
-
-    if error < 0.0001:
-        print(f"\n  ✓ Converged at iteration {i+1}!")
-        break
+# Multiply two products and divide by the third: β₁² = (β₁β₂)(β₁β₃)/(β₂β₃)
+β1 = np.sqrt(c12 * c13 / c23)
+β2 = np.sqrt(c12 * c23 / c13)
+β3 = np.sqrt(c13 * c23 / c12)
+α1, α2, α3 = (1 + β1) / 2, (1 + β2) / 2, (1 + β3) / 2   # take the α > 0.5 root
+print(f"  β₁={β1:.3f}, β₂={β2:.3f}, β₃={β3:.3f}")
+print(f"  → α₁={α1:.3f}, α₂={α2:.3f}, α₃={α3:.3f}")
 
 # =============================================================================
 # Verify Solution

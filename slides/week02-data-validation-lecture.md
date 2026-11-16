@@ -13,6 +13,43 @@ paginate: true
 **Prof. Nipun Batra**
 *IIT Gandhinagar*
 
+
+<!-- BEGIN thread-map -->
+
+---
+
+<!-- _class: thread-slide -->
+
+# Where we are · Week 2 of 14
+
+<div class="thread-map">
+<div class="tm-parts"><span class="tm-part data" style="flex:5">Data</span><span class="tm-part models" style="flex:3">Models</span><span class="tm-part eng" style="flex:6">Engineering</span></div>
+<ol class="tm-track">
+<li class="done data"><b>1</b><span>Collect</span></li>
+<li class="now data"><b>2</b><span>Validate</span></li>
+<li class="next data"><b>3</b><span>Label</span></li>
+<li class="next data"><b>4</b><span>Label smarter</span></li>
+<li class="next data"><b>5</b><span>Augment</span></li>
+<li class="next models"><b>6</b><span>LLM APIs</span></li>
+<li class="next models"><b>7</b><span>Evaluate</span></li>
+<li class="next models"><b>8</b><span>Tune & track</span></li>
+<li class="next eng"><b>9</b><span>Git & tests</span></li>
+<li class="next eng"><b>10</b><span>Reproduce</span></li>
+<li class="next eng"><b>11</b><span>Drift</span></li>
+<li class="next eng"><b>12</b><span>Profile & shrink</span></li>
+<li class="next eng"><b>13</b><span>Agents</span></li>
+<li class="next eng"><b>14</b><span>Wrap-up</span></li>
+</ol>
+</div>
+
+<div class="tm-cards">
+<div class="tm-card q"><small>Today's question</small><p>Can we trust this data?</p></div>
+<div class="tm-card gain"><small>What our project gains today</small><p>A cleaned table and a schema that rejects bad rows</p></div>
+<div class="tm-card next"><small>Next</small><p>Week 3 · Label: What is the right answer for each example?</p></div>
+</div>
+
+<!-- END thread-map -->
+
 ---
 
 <!-- _class: lead -->
@@ -54,12 +91,12 @@ print(df.head())
 ```
 
 ```
-   title          year    runtime    rating  boxoffice      genre                     rated
-0  Inception      2010    148 min    8.8     $292576195  Action, Adventure, Sci-Fi   PG-13
-1  Avatar         2009    162 min    7.9     $2923706026 Action, Adventure, Fantasy  PG-13
-2  The Room       2003    99 min     3.9     N/A         Drama                       R
-3  Inception      2010    148 min    8.8     $292576195  Action, Adventure, Sci-Fi   PG-13
-4  Tenet          N/A     150 min    7.3     N/A         Action, Sci-Fi, Thriller    PG-13
+       title    year  runtime  rating    boxoffice                       genre  rated
+0  Inception  2010.0  148 min     8.8   $292576195   Action, Adventure, Sci-Fi  PG-13
+1     Avatar  2009.0  162 min     7.9  $2923706026  Action, Adventure, Fantasy  PG-13
+2   The Room  2003.0   99 min     3.9          NaN                       Drama      R
+3  Inception  2010.0  148 min     8.8   $292576195   Action, Adventure, Sci-Fi  PG-13
+4      Tenet     NaN  150 min     7.3          NaN    Action, Sci-Fi, Thriller  PG-13
 ```
 
 **Wait... something's wrong here.**
@@ -72,9 +109,9 @@ print(df.head())
 |---|-------|---------|
 | 1 | **DUPLICATES** | Inception appears twice (rows 0 and 3) |
 | 2 | **MISSING** | Year is "N/A" for Tenet (row 4) |
-| 3 | **WRONG TYPES** | Runtime is "148 min" not integer 148 |
-| 4 | **INCONSISTENT** | BoxOffice has "$" and commas |
-| 5 | **N/A VALUES** | Some BoxOffice entries are literally "N/A" |
+| 3 | **WRONG TYPES** | Runtime is "148 min" not 148; year became float (2010.0) |
+| 4 | **INCONSISTENT** | BoxOffice is a string with a "$" prefix |
+| 5 | **N/A VALUES** | The file says "N/A"; pandas silently turned it into NaN |
 
 ---
 
@@ -86,19 +123,21 @@ print(df.info())
 
 ```
 <class 'pandas.core.frame.DataFrame'>
-RangeIndex: 1000 entries, 0 to 999
-Data columns (total 5 columns):
- #   Column      Non-Null Count  Dtype
----  ------      --------------  -----
- 0   Title       1000 non-null   object    <- All strings!
- 1   Year        987 non-null    object    <- String, not int!
- 2   Runtime     1000 non-null   object    <- "148 min" string
- 3   imdbRating  892 non-null    object    <- String, not float!
- 4   BoxOffice   634 non-null    object    <- "$292,576,195" string
+RangeIndex: 95 entries, 0 to 94
+Data columns (total 7 columns):
+ #   Column     Non-Null Count  Dtype
+---  ------     --------------  -----
+ 0   title      94 non-null     object    <- one title missing!
+ 1   year       94 non-null     float64   <- float, not int (NaN forces float)
+ 2   runtime    94 non-null     object    <- "148 min" string
+ 3   rating     94 non-null     float64
+ 4   boxoffice  87 non-null     object    <- "$292576195" string
+ 5   genre      95 non-null     object
+ 6   rated      95 non-null     object
 ```
 
-**Every column is a string (object)!**
-**366 movies have no BoxOffice data!**
+**Runtime and box office are strings (object); year is a float!**
+**8 movies have no BoxOffice data!**
 
 ---
 
@@ -108,8 +147,8 @@ Data columns (total 5 columns):
 # Naive approach: just train the model!
 from sklearn.linear_model import LinearRegression
 
-X = df[['Year', 'Runtime', 'imdbRating']]
-y = df['BoxOffice']
+X = df[['year', 'runtime', 'rating']]
+y = df['boxoffice']
 
 model = LinearRegression()
 model.fit(X, y)
@@ -127,18 +166,18 @@ ValueError: could not convert string to float: '148 min'
 
 ```python
 # "Fix" by forcing numeric conversion
-df['Year'] = pd.to_numeric(df['Year'], errors='coerce')
-df['Rating'] = pd.to_numeric(df['imdbRating'], errors='coerce')
+df['runtime'] = pd.to_numeric(df['runtime'], errors='coerce')
+df['boxoffice'] = pd.to_numeric(df['boxoffice'], errors='coerce')
 
-# Now 13 movies have NaN year, 108 have NaN rating
-# We lost data silently!
+# "148 min" and "$292576195" are not numbers -> NaN, no error!
+# runtime: 95/95 NaN, boxoffice: 94/95 NaN
 
 # Train anyway
-model.fit(df[['Year', 'Rating']].dropna(), y.dropna())
-# Model trains on 521 movies instead of 1000!
+clean = df[['year', 'runtime', 'rating', 'boxoffice']].dropna()
+print(len(clean))  # 0 rows left out of 95!
 ```
 
-**You trained on half your data without realizing.**
+**You threw away all your data without a single error message.**
 
 ---
 
@@ -163,7 +202,7 @@ YouTube videos for reference:
 
 # The Data Quality Pyramid
 
-![Data Quality Pyramid h:420](images/data_quality_pyramid_20260109_181425.png)
+![Data Quality Pyramid h:420](images/data_quality_pyramid_20260109_181425.jpg)
 
 **You can't skip layers. Each depends on the one below.**
 
@@ -415,7 +454,7 @@ Got:      "Zo\xeb"        <- Raw bytes shown
 ```
 lecture-demos/week02/
 ├── data/
-│   ├── movies.csv        # 96 movies with quality issues
+│   ├── movies.csv        # 95 movies with quality issues
 │   ├── movies.json       # 25 movies with issues (JSON)
 │   ├── movie.json        # Single movie (OMDB format)
 │   └── movie_schema.json # JSON Schema definition
@@ -460,17 +499,17 @@ tail movies.csv
 ```bash
 # 01_unix_inspection.sh → PART 1
 $ file movies.csv
-movies.csv: UTF-8 Unicode text
+movies.csv: CSV text
 
 $ file movies.json
-movies.json: JSON text data
+movies.json: JSON data
 
 $ file movie.json
-movie.json: JSON text data
+movie.json: JSON data
 
-# Check encoding specifically
-$ file -i movies.csv
-movies.csv: text/plain; charset=utf-8
+# Check encoding specifically (macOS + Linux; `file -i` is Linux-only)
+$ file --mime-encoding movies.csv
+movies.csv: us-ascii        # plain ASCII = valid UTF-8
 ```
 
 **Reveals:** Text encoding, line endings, file format
@@ -484,7 +523,7 @@ movies.csv: text/plain; charset=utf-8
 ```bash
 # 01_unix_inspection.sh → PART 2
 $ wc movies.csv
-    97    496  6847 movies.csv
+    96    430  6220 movies.csv
     |     |    |
     |     |    +-- bytes
     |     +------- words
@@ -492,8 +531,8 @@ $ wc movies.csv
 
 # Just line count (most common)
 $ wc -l movies.csv
-97 movies.csv
-# 97 lines = 1 header + 96 data rows
+96 movies.csv
+# 96 lines = 1 header + 95 data rows
 
 $ wc -l movies.json
 27 movies.json
@@ -533,11 +572,11 @@ $ head -3 movies.json
 ```bash
 # 01_unix_inspection.sh → PART 4
 $ tail -5 movies.csv
-Blackfish,2013,83 min,8.1,$2073582,"Documentary, Drama",PG-13
-The Cove,2009,92 min,8.4,$864000,Documentary,PG-13
-An Inconvenient Truth,2006,96 min,7.4,$50000000,Documentary,PG
-March of the Penguins,2005,80 min,7.5,$127400000,"Documentary, Family",G
-...
+Our Planet,2019,400 min,9.3,N/A,Documentary,TV-PG
+Cosmos: A Spacetime Odyssey,2014,585 min,9.3,N/A,Documentary,TV-PG
+The Social Dilemma,2020,94 min,7.6,$70000,"Documentary, Drama",PG-13
+Bowling for Columbine,2002,120 min,8.0,$58000000,Documentary,R
+Fahrenheit 9/11,2004,122 min,7.5,$222500000,"Documentary, War",R
 
 # Skip header (everything except first line)
 $ tail -n +2 movies.csv | head -3
@@ -579,10 +618,13 @@ $ tail -n +2 movies.csv | sort -t',' -k1 | head -5
 
 # Sort by year descending (first 5)
 $ tail -n +2 movies.csv | sort -t',' -k2 -nr | head -5
-Tenet,N/A,150 min,7.3,N/A,...
 Future Movie,2030,120 min,...
 Unknown Movie,2025,90 min,...
+Dune,2021,155 min,...
+The Social Dilemma,2020,94 min,...
+,2020,100 min,...               # <- missing title!
 ```
+`-n` reads `N/A` as 0, so Tenet sinks to the bottom (just above year `-500`).
 
 ---
 
@@ -591,14 +633,14 @@ Unknown Movie,2025,90 min,...
 | Flag | Meaning |
 |------|---------|
 | `-t','` | Field delimiter is comma |
-| `-k3` | Sort by 3rd field |
+| `-k4` | Sort by 4th field (rating) |
 | `-n` | Numeric sort |
 | `-r` | Reverse (descending) |
 | `-u` | Remove duplicates |
 
 ```bash
-# Combine flags: sort by rating, descending, unique
-$ sort -t',' -k3 -nr -u movies.csv
+# Sort by rating (field 4), descending; -u keeps one row per rating
+$ sort -t',' -k4 -nr -u movies.csv
 ```
 
 ---
@@ -1212,16 +1254,16 @@ $ csvlook movies.csv | head -7
 $ csvstat -c title movies.csv
   1. "title"
         Type of data:          Text
-        Contains null values:  True
-        Unique values:         92
-        Longest value:         29 characters
+        Contains null values:  True (excluded from calculations)
+        Unique values:         91
+        Longest value:         33 characters
         Most common values:    Spider-Man (3x)
-                               The Matrix (2x)
                                Inception (2x)
+                               The Matrix (2x)
 
 # Just counts
 $ csvstat --count movies.csv
-96
+95
 ```
 
 ---
@@ -1231,21 +1273,21 @@ $ csvstat --count movies.csv
 ```bash
 # Stats for just one column
 $ csvstat -c rating movies.csv
-  3. "rating"
+  4. "rating"
         Type of data:          Number
-        Contains null values:  True (108 nulls)
-        Smallest value:        1.2
-        Largest value:         9.3
-        Mean:                  6.84
-        Median:                7.1
-        StDev:                 1.23
+        Contains null values:  True (excluded from calculations)
+        Smallest value:        3.9
+        Largest value:         15        <- impossible rating!
+        Mean:                  8.148
+        Median:                8.1
+        StDev:                 1.04
 
 # Stats for multiple columns
 $ csvstat -c year,rating movies.csv
 
 # Just show counts
 $ csvstat --count movies.csv
-1000
+95
 ```
 
 ---
@@ -1377,18 +1419,18 @@ $ csvsql --query "SELECT year, COUNT(*) as missing FROM movies WHERE boxoffice =
 ```bash
 # 03_csvkit_demo.sh → PART 8
 
-# Check for structural issues (dry run)
-$ csvclean -n movies.csv
-(no issues found)
+# Check for structural issues (csvkit 2.x: pick checks explicitly)
+$ csvclean -a movies.csv > movies_clean.csv
+(nothing on stderr, exit code 0 = no issues)
 
-# If issues existed, it would create:
-# - movies_out.csv (cleaned)
-# - movies_err.csv (errors with line numbers)
+# If issues existed, errors go to stderr with line numbers:
+# line_number,msg,a,b,c
+# 2,"Expected 3 columns, found 2 columns",4,5
 
-# Common fixes:
-# - Removes rows with wrong column count
-# - Normalizes quoting
-# - Reports line numbers of errors
+# Useful options:
+# --length-mismatch   rows with wrong column count
+# --omit-error-rows   drop bad rows from the output
+# --fill-short-rows   pad short rows with empty cells
 ```
 
 ---
@@ -1432,7 +1474,7 @@ $ echo "N/A in rating: $(csvgrep -c rating -m 'N/A' movies.csv | wc -l)"
 |------|---------|---------|
 | `csvjson` | To JSON | `csvjson data.csv` |
 | `csvsql` | SQL queries | `csvsql --query "..."` |
-| `csvclean` | Fix issues | `csvclean data.csv` |
+| `csvclean` | Fix issues | `csvclean -a data.csv` |
 | `csvjoin` | Join files | `csvjoin -c id a.csv b.csv` |
 | `csvstack` | Concatenate | `csvstack a.csv b.csv` |
 
@@ -1472,11 +1514,11 @@ $ head -1 movies.csv | tr ',' '\n' | wc -l      # columns
 7
 
 $ wc -l movies.csv                              # rows (including header)
-97
+96
 
 # Or with csvstat
 $ csvstat --count movies.csv
-96
+95
 ```
 
 **First sanity check**: Does shape match expectations?
@@ -1986,18 +2028,19 @@ movie = Movie(title="Inception", year="not a year", rating=8.8)
 from pydantic import ValidationError
 
 try:
-    movie = Movie(title="", year=2010, rating=8.8)
+    movie = Movie(title="Inception", year=2010)  # rating missing!
 except ValidationError as e:
     print(e)
 ```
 
 ```
 1 validation error for Movie
-title
-  String should have at least 1 character [type=string_too_short]
+rating
+  Field required [type=missing, input_value={'title': 'Inception', 'year': 2010}, ...]
 ```
 
 **Errors are clear**: Field name, what's wrong, and why.
+**But** `Movie(title="", ...)` passes: `""` is still a `str`. Constraints (next slide) fix that.
 
 ---
 
@@ -2103,7 +2146,7 @@ movie = MovieFromAPI(**raw_bad)  # ValidationError!
 
 **Pydantic deep dive:**
 - Nested models (Movie with Director, Actors)
-- Custom validators (`@validator` decorator)
+- Custom validators (`@field_validator` decorator, Pydantic v2)
 - Parsing JSON files with Pydantic
 - Model serialization (`.model_dump()`, `.model_dump_json()`)
 - Strict mode vs coercion mode
@@ -2153,11 +2196,11 @@ Character 'e' with accent = ??? (depends on encoding!)
 
 ```bash
 # Check file encoding
-$ file movies.csv
-movies.csv: UTF-8 Unicode text
+$ file reviews.txt
+reviews.txt: Unicode text, UTF-8 text
 
-$ file old_data.csv
-old_data.csv: ISO-8859-1 text
+$ file old_data.txt
+old_data.txt: ISO-8859 text
 ```
 
 ---
@@ -2188,13 +2231,13 @@ Crouching Tiger (????????)   <- Wrong encoding
 
 ```bash
 # The file command guesses encoding
-$ file -i movies.csv
-movies.csv: text/plain; charset=utf-8
+$ file --mime-encoding movies.csv
+movies.csv: us-ascii
 
 # For more accuracy, use chardet (Python)
 $ pip install chardet
 $ chardetect movies.csv
-movies.csv: utf-8 with confidence 0.99
+movies.csv: ascii with confidence 1.0
 
 # Or with Python
 $ python -c "import chardet; print(chardet.detect(open('movies.csv','rb').read()))"
@@ -2411,7 +2454,7 @@ rating = movie.get('rating', 0)  # Is 0 a valid rating or missing?
 # Good: Explicit handling
 rating = movie.get('rating')
 if rating is None:
-    raise ValidationError("Rating is required")
+    raise ValueError("Rating is required")
 # Or
 if rating is None:
     rating = DEFAULT_RATING  # Explicitly documented default
@@ -2452,8 +2495,8 @@ def validate_movies(movies):
         try:
             validate(movie)
             valid.append(movie)
-        except ValidationError as e:
-            logging.warning(f"Row {i}: {e.message} - {movie}")
+        except ValueError as e:  # also catches pydantic's ValidationError
+            logging.warning(f"Row {i}: {e} - {movie}")
 
     logging.info(f"Validated {len(valid)}/{len(movies)} movies")
     return valid
@@ -2494,17 +2537,19 @@ def clean_year(year_str):
 **Validation code needs tests too!**
 
 ```python
-def test_year_validation():
-    # Valid cases
-    assert validate_year(2010) == True
-    assert validate_year(1880) == True  # Boundary
-    assert validate_year(2030) == True  # Boundary
+import pytest  # validate_year from Principle 4 raises on bad input
 
-    # Invalid cases
-    assert validate_year(1879) == False  # Just below
-    assert validate_year(2031) == False  # Just above
-    assert validate_year("2010") == False  # Wrong type
-    assert validate_year(None) == False   # Null
+def test_year_validation():
+    # Valid cases: no exception
+    validate_year(2010)
+    validate_year(1880)  # Boundary
+    validate_year(2030)  # Boundary
+
+    # Invalid cases: must raise
+    with pytest.raises(ValueError): validate_year(1879)    # Just below
+    with pytest.raises(ValueError): validate_year(2031)    # Just above
+    with pytest.raises(TypeError):  validate_year("2010")  # Wrong type
+    with pytest.raises(TypeError):  validate_year(None)    # Null
 ```
 
 **Edge cases are where bugs hide!**

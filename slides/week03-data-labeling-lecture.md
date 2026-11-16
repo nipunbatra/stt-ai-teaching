@@ -13,6 +13,43 @@ paginate: true
 **Prof. Nipun Batra**
 *IIT Gandhinagar*
 
+
+<!-- BEGIN thread-map -->
+
+---
+
+<!-- _class: thread-slide -->
+
+# Where we are · Week 3 of 14
+
+<div class="thread-map">
+<div class="tm-parts"><span class="tm-part data" style="flex:5">Data</span><span class="tm-part models" style="flex:3">Models</span><span class="tm-part eng" style="flex:6">Engineering</span></div>
+<ol class="tm-track">
+<li class="done data"><b>1</b><span>Collect</span></li>
+<li class="done data"><b>2</b><span>Validate</span></li>
+<li class="now data"><b>3</b><span>Label</span></li>
+<li class="next data"><b>4</b><span>Label smarter</span></li>
+<li class="next data"><b>5</b><span>Augment</span></li>
+<li class="next models"><b>6</b><span>LLM APIs</span></li>
+<li class="next models"><b>7</b><span>Evaluate</span></li>
+<li class="next models"><b>8</b><span>Tune & track</span></li>
+<li class="next eng"><b>9</b><span>Git & tests</span></li>
+<li class="next eng"><b>10</b><span>Reproduce</span></li>
+<li class="next eng"><b>11</b><span>Drift</span></li>
+<li class="next eng"><b>12</b><span>Profile & shrink</span></li>
+<li class="next eng"><b>13</b><span>Agents</span></li>
+<li class="next eng"><b>14</b><span>Wrap-up</span></li>
+</ol>
+</div>
+
+<div class="tm-cards">
+<div class="tm-card q"><small>Today's question</small><p>What is the right answer for each example?</p></div>
+<div class="tm-card gain"><small>What our project gains today</small><p>A labelled set and an agreement score (Cohen's κ)</p></div>
+<div class="tm-card next"><small>Next</small><p>Week 4 · Label smarter: Can we get labels for a fraction of the cost?</p></div>
+</div>
+
+<!-- END thread-map -->
+
 ---
 
 <!-- _class: lead -->
@@ -123,7 +160,7 @@ Each label requires its own collection and aggregation effort.
 
 # Unlabeled Data is Everywhere
 
-![w:800](images/week03/unlabeled_data_everywhere.png)
+![w:800](images/week03/unlabeled_data_everywhere.jpg)
 
 ---
 
@@ -148,7 +185,7 @@ Labels are often **more expensive than the data collection itself**.
 
 # The Label Gap
 
-![w:700](images/week03/label_gap.png)
+![w:700](images/week03/label_gap.jpg)
 
 **The gap between available data and labeled data is enormous.**
 
@@ -156,7 +193,7 @@ Labels are often **more expensive than the data collection itself**.
 
 # From Unlabeled to Labeled
 
-![w:800](images/week03/labeling_pipeline.png)
+![w:800](images/week03/labeling_pipeline.jpg)
 
 **The labeling process is where the real work happens.**
 
@@ -208,25 +245,25 @@ label-studio start
 
 # Text: Complexity Spectrum
 
-![w:800](images/week03/complexity_text.png)
+![w:800](images/week03/complexity_text.jpg)
 
 ---
 
 # Vision: Complexity Spectrum
 
-![w:800](images/week03/complexity_vision.png)
+![w:800](images/week03/complexity_vision.jpg)
 
 ---
 
 # Audio: Complexity Spectrum
 
-![w:800](images/week03/complexity_audio.png)
+![w:800](images/week03/complexity_audio.jpg)
 
 ---
 
 # Video: Complexity Spectrum
 
-![w:800](images/week03/complexity_video.png)
+![w:800](images/week03/complexity_video.jpg)
 
 ---
 
@@ -259,7 +296,7 @@ Don't do pixel segmentation if bounding boxes suffice. Don't do NER if classific
 
 # The Problem: Email Overload
 
-![w:800](images/week03/problem_email_spam.png)
+![w:800](images/week03/problem_email_spam.jpg)
 
 **Your inbox has 4,521 emails. Which are spam?**
 A human can't review millions of emails. We need machines to learn the pattern.
@@ -292,13 +329,13 @@ A human can't review millions of emails. We need machines to learn the pattern.
 
 # Text Classification: Annotation Diagram
 
-![w:750](images/week03/text_classification_ui.png)
+![w:750](images/week03/text_classification_ui.jpg)
 
 ---
 
 # The Problem: Extracting Information from Clinical Notes
 
-![w:700](images/week03/problem_clinical_notes.png)
+![w:700](images/week03/problem_clinical_notes.jpg)
 
 **Hospitals have millions of unstructured notes.**
 How do we extract drug names, dosages, symptoms automatically?
@@ -334,7 +371,7 @@ Entities:
 
 # NER: Annotation Diagram
 
-![w:750](images/week03/ner_ui.png)
+![w:750](images/week03/ner_ui.jpg)
 
 ---
 
@@ -365,7 +402,7 @@ Tag "New York" or "New York City"?
 
 # The Problem: Understanding Customer Feedback at Scale
 
-![w:800](images/week03/problem_sentiment_social.png)
+![w:800](images/week03/problem_sentiment_social.jpg)
 
 **Thousands of reviews, tweets, comments every hour.**
 Is the feedback positive, negative, or neutral? What are customers saying about specific features?
@@ -434,7 +471,7 @@ What's the overall label?
 
 **Task**: Find answer span in passage.
 
-![w:800](images/week03/qa_ui.png)
+![w:800](images/week03/qa_ui.jpg)
 
 ---
 
@@ -463,7 +500,7 @@ Relations:
 
 # Relation Extraction: Diagram
 
-![w:800](images/week03/relation_extraction_ui.png)
+![w:800](images/week03/relation_extraction_ui.jpg)
 
 ---
 
@@ -477,7 +514,7 @@ Relations:
 
 # The Problem: Organizing Millions of Products
 
-![w:700](images/week03/problem_product_classification.png)
+![w:700](images/week03/problem_product_classification.jpg)
 
 **E-commerce sites have millions of products. Which category does each belong to?**
 Manual categorization is impossible at scale. We need machines to classify images.
@@ -505,7 +542,7 @@ Manual categorization is impossible at scale. We need machines to classify image
 
 # Image Classification: Diagram
 
-![w:600](images/week03/image_classification.png)
+![w:600](images/week03/image_classification.jpg)
 
 **Interface**: Display image, annotator selects from predefined categories
 
@@ -513,7 +550,7 @@ Manual categorization is impossible at scale. We need machines to classify image
 
 # The Problem: What Does a Self-Driving Car See?
 
-![w:800](images/week03/problem_selfdriving_raw.png)
+![w:800](images/week03/problem_selfdriving_raw.jpg)
 
 **A camera captures 30 frames per second. The car must understand each one.**
 Where are the pedestrians? The other cars? The traffic lights? We need bounding boxes.
@@ -543,7 +580,7 @@ Where are the pedestrians? The other cars? The traffic lights? We need bounding 
 
 # Object Detection: Diagram
 
-![w:800](images/week03/object_detection.png)
+![w:800](images/week03/object_detection.jpg)
 
 **Tools**: Rectangle draw, zoom, undo | **Labels**: Car (red), Person (blue)
 
@@ -551,7 +588,7 @@ Where are the pedestrians? The other cars? The traffic lights? We need bounding 
 
 # Object Detection: Best Practices
 
-![w:450](images/week03/bbox_tightness.png)
+![w:450](images/week03/bbox_tightness.jpg)
 
 | Guideline | Rule of Thumb |
 |-----------|---------------|
@@ -568,13 +605,13 @@ Where are the pedestrians? The other cars? The traffic lights? We need bounding 
 <div style="display: flex; justify-content: space-around; align-items: center;">
 <div style="text-align: center;">
 
-![w:400](images/week03/problem_medical_raw.png)
+![w:400](images/week03/problem_medical_raw.jpg)
 **Raw scan**
 
 </div>
 <div style="text-align: center;">
 
-![w:400](images/week03/problem_medical_segmented.png)
+![w:400](images/week03/problem_medical_segmented.jpg)
 **Segmented**
 
 </div>
@@ -586,7 +623,7 @@ Where are the pedestrians? The other cars? The traffic lights? We need bounding 
 
 # The Solution: Pixel-level Annotation
 
-![w:700](images/week03/semantic_segmentation.png)
+![w:700](images/week03/semantic_segmentation.jpg)
 
 **Annotators must label every single pixel** — tumor (red), healthy tissue (green), background (blue)
 
@@ -614,7 +651,7 @@ Pixel values:
 
 # Segmentation: Diagram
 
-![w:700](images/week03/semantic_segmentation.png)
+![w:700](images/week03/semantic_segmentation.jpg)
 
 **Tools**: Brush, Polygon, Magic Wand, SAM (Segment Anything Model)
 
@@ -622,7 +659,7 @@ Pixel values:
 
 # Instance vs Semantic Segmentation
 
-![w:700](images/week03/instance_vs_semantic.png)
+![w:700](images/week03/instance_vs_semantic.jpg)
 
 **Semantic**: All dogs = same color | **Instance**: Each dog = unique color
 
@@ -630,7 +667,7 @@ Pixel values:
 
 # Segmentation Formats: Binary Mask vs Polygon
 
-![w:700](images/week03/binary_mask_vs_polygon.png)
+![w:550](images/week03/binary_mask_vs_polygon.jpg)
 
 | **Binary Mask** | **Polygon** |
 |-----------------|-------------|
@@ -645,7 +682,7 @@ Pixel values:
 
 # Another Application: Urban Planning from Satellites
 
-![w:800](images/week03/satellite_urban_segmented.png)
+![w:800](images/week03/satellite_urban_segmented.jpg)
 
 **Segmentation isn't just for medical imaging.**
 Urban planners use satellite segmentation to map buildings (red), roads (gray), vegetation (green), water (blue).
@@ -654,7 +691,7 @@ Urban planners use satellite segmentation to map buildings (red), roads (gray), 
 
 # The Problem: Tracking Patient Movement
 
-![w:800](images/week03/problem_physio_raw.png)
+![w:800](images/week03/problem_physio_raw.jpg)
 
 **Physical therapists need to track joint angles and movement patterns.**
 Is the patient doing the exercise correctly? Is their range of motion improving?
@@ -683,7 +720,7 @@ Is the patient doing the exercise correctly? Is their range of motion improving?
 
 # Keypoint Detection: Diagram
 
-![w:700](images/week03/pose_estimation.png)
+![w:700](images/week03/pose_estimation.jpg)
 
 **17 keypoints**: Head, shoulders, elbows, wrists, hips, knees, ankles
 **Visibility flags**: 0=occluded, 1=visible, 2=outside image
@@ -878,7 +915,7 @@ docker-compose up -d
 
 **Labels are created by humans. Humans disagree.**
 
-![w:500](images/week03/human_disagreement_illusion.png)
+![w:500](images/week03/human_disagreement_illusion.jpg)
 
 ```
 Text: "This movie was okay"
@@ -909,7 +946,7 @@ Annotator 3 → NEGATIVE  (okay = disappointed)
 
 **If humans can't agree, how can we expect a model to learn?**
 
-![w:550](images/week03/chain_reaction.png)
+![w:550](images/week03/chain_reaction.jpg)
 
 Low agreement → Noisy labels → Confused model → Poor predictions
 
@@ -951,9 +988,9 @@ Ann B:   S    N    S    N    N    S    N    S    S    S
 
 **Percent Agreement**: 8/10 = **80%**
 
-**But wait**: Random guessing gives 50% agreement.
+**But wait**: Both annotators say Spam 60% of the time. Two random guessers with those rates agree **52%** of the time (next slide).
 
-So 80% is only **30 percentage points above chance**.
+So 80% is only **28 percentage points above chance**.
 
 Is that impressive? We need a metric that tells us: *"How much better than random are we?"*
 
@@ -1005,9 +1042,10 @@ kappa = cohen_kappa_score(ann_a, ann_b)  # 0.58
 | 0.0–0.40 | Slight/Fair | Major guideline rewrite |
 | 0.41–0.60 | Moderate | Refine guidelines |
 | 0.61–0.80 | Substantial | Minor tweaks |
-| **0.81–1.0** | **Almost Perfect** | **Production ready!** |
+| **0.81–1.0** | **Almost Perfect** | **Guidelines are clear** |
 
-**Target**: κ ≥ 0.8 for production | **If κ < 0.6**: Fix guidelines before collecting more data!
+**Target**: κ ≥ 0.8 before scaling up | **If κ < 0.6**: Fix guidelines first!
+**Caution**: agreement ≠ correctness. Two annotators can agree on the same wrong label; check against gold items too.
 
 ---
 
@@ -1021,13 +1059,13 @@ kappa = cohen_kappa_score(ann_a, ann_b)  # 0.58
 | Text spans (NER) | **Span F1** |
 | Transcription | **WER** (Word Error Rate) |
 
-**Same intuition**: How much better than chance?
+**Kappas** are chance-corrected. **IoU, Span F1, WER** are not: they measure raw overlap between annotators.
 
 ---
 
 # IoU for Spatial Annotations
 
-![w:700](images/week03/iou_diagram.png)
+![w:700](images/week03/iou_diagram.jpg)
 
 **IoU > 0.5**: Generally considered a match | **IoU > 0.7**: Good agreement
 
@@ -1035,7 +1073,7 @@ kappa = cohen_kappa_score(ann_a, ann_b)  # 0.58
 
 # IoU for Segmentation Masks
 
-![w:550](images/week03/iou_segmentation_masks.png)
+![w:550](images/week03/iou_segmentation_masks.jpg)
 
 ```python
 def segmentation_iou(mask1, mask2):
@@ -1104,21 +1142,21 @@ def segmentation_iou(mask1, mask2):
 
 2. **"What is Cohen's Kappa and why use it instead of percent agreement?"**
    - Kappa accounts for chance agreement
-   - Two random guessers on binary task agree 50% by chance
+   - Random guessers agree by chance (52% if both say Spam 60% of the time)
    - Kappa measures how much better than chance your agreement is
-   - Target: Kappa >= 0.8 for production-ready labels
+   - Target: Kappa >= 0.8 (consistent, but still check accuracy on gold items)
 
 ---
 
 # Key Takeaways
 
-1. **Labels are the bottleneck** - 80% of AI project time
+1. **Labels are often the bottleneck** - slow, costly, and easy to get wrong
 
 2. **Different tasks, different challenges** - NER != Classification != Segmentation
 
 3. **Start with Label Studio** - Free, flexible, supports all modalities
 
-4. **Measure agreement** - Cohen's Kappa >= 0.8 before production
+4. **Measure agreement** - Cohen's Kappa >= 0.8 before scaling (agreement ≠ correctness)
 
 5. **Invest in guidelines** - Decision trees, examples, edge cases
 
@@ -1287,7 +1325,7 @@ See you in the lab!
 
 **Task**: Divide video into meaningful segments.
 
-![w:700](images/week03/video_temporal_segmentation.png)
+![w:540](images/week03/video_temporal_segmentation.jpg)
 
 | Segment | Start | End | Label |
 |---------|-------|-----|-------|
@@ -1301,7 +1339,7 @@ See you in the lab!
 
 # Span F1 for NER
 
-![w:700](images/week03/ner_span_agreement.png)
+![w:700](images/week03/ner_span_agreement.jpg)
 
 | Metric | Value |
 |--------|-------|
@@ -1314,7 +1352,7 @@ See you in the lab!
 
 # WER for Transcription
 
-![w:700](images/week03/wer_transcription.png)
+![w:630](images/week03/wer_transcription.jpg)
 
 $$\text{WER} = \frac{\text{Substitutions} + \text{Insertions} + \text{Deletions}}{\text{Total Words}}$$
 

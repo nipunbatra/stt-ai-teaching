@@ -9,22 +9,51 @@ paginate: true
 
 # Building AI Agents from Scratch
 
-## Week 12: CS 203 - Software Tools and Techniques for AI
+## Week 13 · CS 203: Software Tools and Techniques for AI
 
 **Prof. Nipun Batra**
 *IIT Gandhinagar*
 
+
+<!-- BEGIN thread-map -->
+
 ---
 
-# Where We Are in the Course
+<!-- _class: thread-slide -->
 
-```
-Week 7-8:   Build and tune the model      → Is it good?
-Week 9:     Reproducibility                → Can someone re-run it?
-Week 10:    Data drift                     → Is it STILL good?
-Week 11:    Profiling & Quantization       → Is it FAST and SMALL?
-Week 12:    Agents from Scratch            → Can it DO things?   ← today
-```
+# Where we are · Week 13 of 14
+
+<div class="thread-map">
+<div class="tm-parts"><span class="tm-part data" style="flex:5">Data</span><span class="tm-part models" style="flex:3">Models</span><span class="tm-part eng" style="flex:6">Engineering</span></div>
+<ol class="tm-track">
+<li class="done data"><b>1</b><span>Collect</span></li>
+<li class="done data"><b>2</b><span>Validate</span></li>
+<li class="done data"><b>3</b><span>Label</span></li>
+<li class="done data"><b>4</b><span>Label smarter</span></li>
+<li class="done data"><b>5</b><span>Augment</span></li>
+<li class="done models"><b>6</b><span>LLM APIs</span></li>
+<li class="done models"><b>7</b><span>Evaluate</span></li>
+<li class="done models"><b>8</b><span>Tune & track</span></li>
+<li class="done eng"><b>9</b><span>Git & tests</span></li>
+<li class="done eng"><b>10</b><span>Reproduce</span></li>
+<li class="done eng"><b>11</b><span>Drift</span></li>
+<li class="done eng"><b>12</b><span>Profile & shrink</span></li>
+<li class="now eng"><b>13</b><span>Agents</span></li>
+<li class="next eng"><b>14</b><span>Wrap-up</span></li>
+</ol>
+</div>
+
+<div class="tm-cards">
+<div class="tm-card q"><small>Today's question</small><p>Can it take actions, not just answer?</p></div>
+<div class="tm-card gain"><small>What our project gains today</small><p>An agent that calls our own tools</p></div>
+<div class="tm-card next"><small>Next</small><p>Week 14 · Wrap-up: What did we build, and what comes next?</p></div>
+</div>
+
+<!-- END thread-map -->
+
+---
+
+# Today's Question
 
 Weeks 7-11 were about building and shipping a model that *answers questions*.
 
@@ -73,7 +102,7 @@ and feeds it to the LLM, which then says:
 
 An **agent** = LLM + tools + a loop.
 
-![w:550](images/week12/agent_loop.png)
+![w:420](images/week12/agent_loop.jpg)
 
 The LLM **decides** whether to use a tool. You **execute** the tool.
 The result goes back to the LLM. Repeat until done.
@@ -86,7 +115,7 @@ The result goes back to the LLM. Repeat until done.
 |:--|:--|:--|
 | Google Assistant | "Set a timer for 10 minutes" | Calls the clock API |
 | Siri | "Text Mom I'll be late" | Calls the messaging API |
-| ChatGPT with browsing | "Summarize today's news" | Calls the Bing search API |
+| Chat assistant with web search | "Summarize today's news" | Calls a web-search tool |
 | Claude Code | "Fix the failing test" | Reads files, edits code, runs pytest |
 | GitHub Copilot | "Add error handling here" | Reads context, writes code inline |
 
@@ -233,7 +262,8 @@ The model never sees the function code — only the description.
 Ask an LLM *"What is 4729 times 8314?"* and it will confidently give the
 wrong answer. Token prediction is not arithmetic.
 
-**Fix:** a `calculate(expression)` tool that calls Python's `eval()`.
+**Fix:** a `calculate(expression)` tool — a tiny *safe* evaluator built on `ast`
+(never raw `eval()` on model output).
 
 | What the user asks | What the model calls |
 |:--|:--|
@@ -285,11 +315,11 @@ Is 100°F hot or cold? Most people need to convert to answer that.
 
 ```python
 topics = {
-    "data drift":   "Week 10: KS test, PSI, distribution shift",
-    "profiling":    "Week 11: cProfile, timeit, bottlenecks",
-    "quantization": "Week 11: INT8, ONNX, model compression",
+    "data drift":   "Week 11: KS test, PSI, distribution shift",
+    "profiling":    "Week 12: cProfile, timeit, bottlenecks",
+    "quantization": "Week 12: INT8, ONNX, model compression",
     "docker":       "Week 10: containerization, Dockerfiles",
-    "agents":       "Week 12: tool calling, Gemma 4, agent loop",
+    "agents":       "Week 13: tool calling, Gemma 4, agent loop",
     ...
 }
 ```
@@ -335,6 +365,7 @@ repeat (up to max_steps):
 
     for each tool_call in response:
         result = execute(tool_call)         ← YOUR code runs
+                                            (errors → {"error": ...}, never a crash)
         append result to messages
 
     go back to top of loop                  ← model sees the result
@@ -443,7 +474,7 @@ Agents can be powerful but also unpredictable. Real-world agents need
 |:--|:--|:--|
 | **Infinite loop** | Agent keeps calling tools forever | `max_steps` parameter |
 | **Wrong tool** | Agent calls `delete_file` when it meant `read_file` | Require user confirmation for dangerous tools |
-| **Hallucinated args** | `get_weather("Narnia")` | Validate arguments before execution |
+| **Hallucinated args** | `get_weather("Narnia")` | Validate args; send `{"error": ...}` back, don't crash |
 | **Cost explosion** | Agent makes 1000 API calls | Budget / rate limiting |
 
 Our `max_steps=5` parameter is the simplest guardrail. Production agents

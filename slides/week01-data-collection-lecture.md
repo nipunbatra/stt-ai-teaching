@@ -13,6 +13,43 @@ paginate: true
 **Prof. Nipun Batra**
 *IIT Gandhinagar*
 
+
+<!-- BEGIN thread-map -->
+
+---
+
+<!-- _class: thread-slide -->
+
+# Where we are · Week 1 of 14
+
+<div class="thread-map">
+<div class="tm-parts"><span class="tm-part data" style="flex:5">Data</span><span class="tm-part models" style="flex:3">Models</span><span class="tm-part eng" style="flex:6">Engineering</span></div>
+<ol class="tm-track">
+<li class="now data"><b>1</b><span>Collect</span></li>
+<li class="next data"><b>2</b><span>Validate</span></li>
+<li class="next data"><b>3</b><span>Label</span></li>
+<li class="next data"><b>4</b><span>Label smarter</span></li>
+<li class="next data"><b>5</b><span>Augment</span></li>
+<li class="next models"><b>6</b><span>LLM APIs</span></li>
+<li class="next models"><b>7</b><span>Evaluate</span></li>
+<li class="next models"><b>8</b><span>Tune & track</span></li>
+<li class="next eng"><b>9</b><span>Git & tests</span></li>
+<li class="next eng"><b>10</b><span>Reproduce</span></li>
+<li class="next eng"><b>11</b><span>Drift</span></li>
+<li class="next eng"><b>12</b><span>Profile & shrink</span></li>
+<li class="next eng"><b>13</b><span>Agents</span></li>
+<li class="next eng"><b>14</b><span>Wrap-up</span></li>
+</ol>
+</div>
+
+<div class="tm-cards">
+<div class="tm-card q"><small>Today's question</small><p>Where does the data come from, and how do we get it?</p></div>
+<div class="tm-card gain"><small>What our project gains today</small><p>Raw movie records pulled from an API and scraped pages</p></div>
+<div class="tm-card next"><small>Next</small><p>Week 2 · Validate: Can we trust this data?</p></div>
+</div>
+
+<!-- END thread-map -->
+
 ---
 
 <!-- _class: section-divider -->
@@ -84,7 +121,7 @@ Why do we need to collect data?
 ![width:900px](../figures/data_pipeline_flow.png)
 
 **The uncomfortable truth**:
-- 80% of ML work is data engineering
+- Most of the work is data: collecting, cleaning, labeling
 - Models are the easy part
 - **Garbage In = Garbage Out**
 
@@ -354,7 +391,7 @@ DELETE /movies/123     → Delete movie 123
 # Anatomy of an API Call
 
 ```
-https://api.omdbapi.com/?apikey=abc123&t=Inception&y=2010
+https://www.omdbapi.com/?apikey=abc123&t=Inception&y=2010
 └─┬─┘  └──────┬──────┘ └─┬─┘└──────────┬───────────────┘
   │           │          │             │
 Protocol    Domain     Path     Query Parameters
@@ -415,6 +452,8 @@ Authorization: Bearer YOUR_TOKEN
 **Strategy 1: Simple delay**
 
 ```python
+import time
+
 for movie in movies:
     response = requests.get(api_url, params={"t": movie})
     time.sleep(1)  # Wait 1 second between requests
@@ -530,7 +569,7 @@ Accept: */*
 # URL Anatomy
 
 ```
-https://api.omdbapi.com:443/v1/movies?t=Inception&y=2010
+https://www.omdbapi.com:443/v1/movies?t=Inception&y=2010
 └─┬──┘ └──────┬───────┘└┬─┘└───┬───┘└─────────┬────────┘
 Protocol    Host      Port   Path          Query
 ```
@@ -538,7 +577,7 @@ Protocol    Host      Port   Path          Query
 | Component | Example |
 |-----------|---------|
 | Protocol | `https://` (secure) |
-| Host | `api.omdbapi.com` |
+| Host | `www.omdbapi.com` |
 | Path | `/v1/movies` |
 | Query | `?t=Inception&y=2010` |
 
@@ -690,7 +729,7 @@ curl https://nipun-api-testing.hf.space/format/json
 }
 ```
 
-**Only 7 data types**: string, number, boolean, null, array, object
+**Only 6 value types**: string, number, boolean, null, array, object
 
 **Note**: No native date type! Dates are typically strings: `"2010-07-16"`
 
@@ -977,8 +1016,8 @@ curl -v "https://www.omdbapi.com/?t=Inception&apikey=[API_KEY]"
 
 **Shows everything (request AND response):**
 ```
-> GET /?apikey=demo&t=Inception HTTP/2
-> Host: api.omdbapi.com
+> GET /?t=Inception&apikey=[API_KEY] HTTP/2
+> Host: www.omdbapi.com
 > User-Agent: curl/7.79.1
 > Accept: */*
 >
@@ -1139,13 +1178,14 @@ pip install requests
 # requests: Simple GET
 
 ```python
+import os
 import requests
 
 # Make a GET request to OMDb API
 response = requests.get(
     "https://www.omdbapi.com/",
     params={
-        "apikey": "demo",   # replace with your real API key
+        "apikey": os.environ["OMDB_API_KEY"],  # key from env, not in code
         "t": "Inception"
     }
 )
@@ -1170,13 +1210,13 @@ print(data["Year"])   # 2010
 
 ```python
 # Bad (manual string building)
-url = "https://www.omdbapi.com/?apikey=demo&t=Inception&y=2010"
+url = f"https://www.omdbapi.com/?apikey={API_KEY}&t=Inception&y=2010"
 
 # Good (use params dict)
 response = requests.get(
     "https://www.omdbapi.com/",
     params={
-        "apikey": "demo",
+        "apikey": API_KEY,
         "t": "Inception",
         "y": 2010
     }
@@ -1218,7 +1258,7 @@ response.status_code        # 200
 response.headers["Content-Type"]  # 'application/json'
 response.text               # Raw text (string)
 response.json()             # Parsed as Python dict
-response.ok                 # True for 2xx status codes
+response.ok                 # True if status_code < 400
 ```
 
 ```python
@@ -1284,13 +1324,15 @@ except requests.exceptions.RequestException as e:
 # requests: Looping Over Multiple Items
 
 ```python
+import os, time, requests
+API_KEY = os.environ["OMDB_API_KEY"]
 movies = ["Inception", "Avatar", "The Matrix"]
 results = []
 
 for title in movies:
     response = requests.get(
         "https://www.omdbapi.com/",
-        params={"apikey": "YOUR_KEY", "t": title}, timeout=10
+        params={"apikey": API_KEY, "t": title}, timeout=10
     )
     if response.ok and response.json().get("Response") == "True":
         results.append(response.json())
@@ -1305,6 +1347,9 @@ print(f"Collected {len(results)} movies")
 # requests: Practical Example
 
 ```python
+import os, time, requests
+import pandas as pd
+
 def fetch_movies(titles, api_key):
     movies = []
     for title in titles:
@@ -1315,7 +1360,7 @@ def fetch_movies(titles, api_key):
         time.sleep(0.5)
     return pd.DataFrame(movies)
 
-df = fetch_movies(["Inception", "Avatar", "The Matrix"], "YOUR_KEY")
+df = fetch_movies(["Inception", "Avatar", "The Matrix"], os.environ["OMDB_API_KEY"])
 print(df[["Title", "Year", "Genre", "imdbRating"]])
 ```
 
@@ -1457,6 +1502,9 @@ pip install beautifulsoup4 requests
 ```
 
 ```python
+import requests
+from bs4 import BeautifulSoup
+
 # Fetch the hosted sample movie page
 url = "https://nipunbatra.github.io/stt-ai-teaching/html/sample-movie-website.html"
 response = requests.get(url)
@@ -1676,7 +1724,8 @@ Disallow: /gp/yourstore  # No personalized pages
 # Step 1: Collect from API
 
 ```python
-API_KEY = "your_omdb_key"  # Replace with your actual OMDb API key
+import os, requests
+API_KEY = os.environ["OMDB_API_KEY"]  # Never hard-code keys!
 movies_to_fetch = ["Inception", "Avatar", "The Matrix"]
 results = []
 
@@ -1686,12 +1735,9 @@ for title in movies_to_fetch:
         params={"apikey": API_KEY, "t": title},
         timeout=10  # Prevent hanging requests
     )
-
     if response.ok: # Check HTTP-level success
         data = response.json()
-
-        # Check API-level success
-        if data.get("Response") == "True":
+        if data.get("Response") == "True":  # Check API-level success
             results.append(data)
             print(f"Fetched: {title}")
         else:
@@ -1700,8 +1746,9 @@ for title in movies_to_fetch:
         print(f"HTTP error for {title}: {response.status_code}")
 
 print(f"\nCollected {len(results)} movies")
-
 ```
+
+**Why env vars?** Keys in code end up on GitHub, where bots scrape them. Use `export OMDB_API_KEY=...`, a git-ignored `.env` + `python-dotenv`, or Colab Secrets.
 
 ---
 
@@ -1737,7 +1784,7 @@ df = pd.DataFrame(movies)
 # Clean data
 df['year'] = pd.to_numeric(df['year'], errors='coerce')
 df['rating'] = pd.to_numeric(df['rating'], errors='coerce')
-df['votes'] = df['votes'].str.replace(',', '').astype(float)
+df['votes'] = pd.to_numeric(df['votes'].str.replace(',', ''), errors='coerce')  # "N/A" -> NaN
 
 # Save
 df.to_csv('netflix_movie_data.csv', index=False)
@@ -1802,6 +1849,7 @@ pip install requests beautifulsoup4 pandas
 
 # Get your API keys
 # OMDb: https://www.omdbapi.com/apikey.aspx (free tier)
+export OMDB_API_KEY="..."   # or .env file / Colab Secrets; never commit it
 
 # Verify installation
 python -c "import requests; print('Ready!')"
@@ -1825,7 +1873,7 @@ python -c "import requests; print('Ready!')"
 
 # Key Takeaways
 
-1. **Data collection is 80% of ML work** - don't underestimate it
+1. **Most ML work is data work** (collecting, cleaning, labeling) - don't underestimate it
 2. **DevTools reveals hidden APIs** - always check before scraping
 3. **curl for quick testing** - then convert to Python
 4. **requests for automation** - handle loops, errors, storage

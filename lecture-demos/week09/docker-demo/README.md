@@ -52,7 +52,7 @@ docker run train-model
 ```
 
 **What students see:** The accuracy is always exactly `0.9750` (or whatever it prints).
-Same Python 3.10, same sklearn 1.7.2, same random_state=42, same result. Always.
+Same Python 3.12, same sklearn 1.7.2, same random_state=42, same result. Always.
 
 **Teaching point:** `requirements.txt` with pinned versions (`scikit-learn==1.7.2`)
 ensures reproducibility. This is why we pin versions!
@@ -105,8 +105,9 @@ cd ..
 
 ## Demo 4: Volumes — The Amnesia Problem (10 min)
 
-**Concept:** Containers are disposable. Files created inside vanish when they stop.
-Volumes solve this.
+**Concept:** Containers are disposable. Files created inside live only in that
+container's filesystem: not on your laptop, and deleted for good when the container
+is removed (`docker rm`, or `docker run --rm`). Volumes solve this.
 
 ### Part A: Without a volume (data lost!)
 
@@ -122,7 +123,7 @@ docker run train-save
 # Check: is there an outputs/ folder on your laptop?
 ls outputs/
 # → No such file or directory! The model was saved INSIDE the container.
-# The container stopped → it's gone forever.
+# It is still in the stopped container, but gone for good once that container is removed.
 ```
 
 ### Part B: With a volume (data persists!)
@@ -143,7 +144,7 @@ cat outputs/training_log.txt
 - This is how you save trained models, logs, results from Docker runs
 
 **Discussion:** "You trained a model for 3 hours inside Docker. You stop the
-container. Where are your weights?" → Gone (unless you used `-v`!)
+container and `docker rm` it (or ran with `--rm`). Where are your weights?" → Gone (unless you used `-v`!)
 
 **Cleanup:**
 ```bash

@@ -13,6 +13,43 @@ paginate: true
 **Prof. Nipun Batra**
 *IIT Gandhinagar*
 
+
+<!-- BEGIN thread-map -->
+
+---
+
+<!-- _class: thread-slide -->
+
+# Where we are · Week 4 of 14
+
+<div class="thread-map">
+<div class="tm-parts"><span class="tm-part data" style="flex:5">Data</span><span class="tm-part models" style="flex:3">Models</span><span class="tm-part eng" style="flex:6">Engineering</span></div>
+<ol class="tm-track">
+<li class="done data"><b>1</b><span>Collect</span></li>
+<li class="done data"><b>2</b><span>Validate</span></li>
+<li class="done data"><b>3</b><span>Label</span></li>
+<li class="now data"><b>4</b><span>Label smarter</span></li>
+<li class="next data"><b>5</b><span>Augment</span></li>
+<li class="next models"><b>6</b><span>LLM APIs</span></li>
+<li class="next models"><b>7</b><span>Evaluate</span></li>
+<li class="next models"><b>8</b><span>Tune & track</span></li>
+<li class="next eng"><b>9</b><span>Git & tests</span></li>
+<li class="next eng"><b>10</b><span>Reproduce</span></li>
+<li class="next eng"><b>11</b><span>Drift</span></li>
+<li class="next eng"><b>12</b><span>Profile & shrink</span></li>
+<li class="next eng"><b>13</b><span>Agents</span></li>
+<li class="next eng"><b>14</b><span>Wrap-up</span></li>
+</ol>
+</div>
+
+<div class="tm-cards">
+<div class="tm-card q"><small>Today's question</small><p>Can we get labels for a fraction of the cost?</p></div>
+<div class="tm-card gain"><small>What our project gains today</small><p>Many more labels via active learning, weak supervision and LLMs</p></div>
+<div class="tm-card next"><small>Next</small><p>Week 5 · Augment: Can we get more training data for free?</p></div>
+</div>
+
+<!-- END thread-map -->
+
 ---
 
 <!-- _class: lead -->
@@ -65,7 +102,7 @@ What if we could label *smarter* instead of labeling *everything*?
 |----------|--------------|---------|
 | **Active Learning** | Model picks hardest examples for humans | 2-10x fewer labels |
 | **Weak Supervision** | Write labeling functions (code) instead of manual labels | 10-100x faster |
-| **LLM Labeling** | Use GPT/Claude as cheap annotators | 10-50x cost reduction |
+| **LLM Labeling** | Use LLMs as cheap annotators | 100x+ cost reduction |
 | **Noisy Label Handling** | Detect and fix label errors | +10-20% accuracy |
 
 **Today**: All four techniques + how to combine them!
@@ -84,7 +121,7 @@ What if we could label *smarter* instead of labeling *everything*?
 
 **Core Idea**: Let the model choose which examples to label.
 
-![w:480](images/week04/passive_vs_active_learning.png)
+![w:480](images/week04/passive_vs_active_learning.jpg)
 
 | Passive Learning | Active Learning |
 |------------------|-----------------|
@@ -155,7 +192,7 @@ reviews = [
 
 **Example**: Classifying handwritten digits 3 vs 5
 
-![w:550](images/week04/decision_boundary_3vs5.png)
+![w:550](images/week04/decision_boundary_3vs5.jpg)
 
 - Far from boundary → Easy to classify (don't need labels)
 - Near boundary → **Ambiguous** (model confused) → **Label these!**
@@ -166,7 +203,7 @@ reviews = [
 
 # The Active Learning Loop
 
-![w:700](images/week04/active_learning_loop.png)
+![w:700](images/week04/active_learning_loop.jpg)
 
 **Repeat until budget exhausted or accuracy target reached**
 
@@ -180,9 +217,9 @@ reviews = [
 |---------|--------|--------|--------|-----------------|
 | "Amazing film!" | 0.95 | 0.03 | 0.02 | ✗ Confident |
 | "Terrible movie" | 0.02 | 0.03 | 0.95 | ✗ Confident |
-| "It was okay" | 0.35 | 0.40 | 0.25 | ✓ Uncertain |
-| "Interesting..." | 0.45 | 0.10 | 0.45 | ✓ Very uncertain |
-| "Not bad" | 0.48 | 0.04 | 0.48 | ✓ Most uncertain |
+| "It was okay" | 0.35 | 0.40 | 0.25 | ✓ Uncertain (lowest max) |
+| "Interesting..." | 0.45 | 0.10 | 0.45 | ✓ Uncertain (top-2 tied) |
+| "Not bad" | 0.48 | 0.04 | 0.48 | ✓ Uncertain (top-2 tied) |
 
 **Three ways to measure "uncertainty":**
 
@@ -190,7 +227,7 @@ reviews = [
 |----------|---------|----------------------|
 | **Uncertainty** | 1 - max(P) | Lowest max probability |
 | **Margin** | P₁ - P₂ | Smallest gap between top 2 |
-| **Entropy** | -Σ P·log(P) | Most spread distribution |
+| **Entropy** | -Σ P·log₂(P) | Most spread distribution |
 
 ---
 
@@ -204,12 +241,14 @@ reviews = [
 
 # Query Strategies: 3-Class Comparison
 
-| Example | Probs [A, B, C] | 1-max(P) | P₁-P₂ | Entropy | Picked by |
+| Example | Probs [A, B, C] | 1-max(P) | P₁-P₂ | Entropy (bits) | Picked by |
 |---------|-----------------|----------|-------|---------|-----------|
 | Ex 1 | [0.80, 0.10, 0.10] | 0.20 | 0.70 | 0.92 | — |
-| Ex 2 | [0.50, 0.49, 0.01] | 0.50 | **0.01** | 0.69 | **Margin** |
-| Ex 3 | [0.40, 0.35, 0.25] | **0.60** | 0.05 | 1.53 | **Uncertainty** |
-| Ex 4 | [0.34, 0.33, 0.33] | 0.66 | 0.01 | **1.58** | **Entropy** |
+| Ex 2 | [0.50, 0.49, 0.01] | 0.50 | **0.01** | 1.07 | **Margin** |
+| Ex 3 | [0.40, 0.38, 0.22] | **0.60** | 0.02 | 1.54 | **Uncertainty** |
+| Ex 4 | [0.42, 0.29, 0.29] | 0.58 | 0.13 | **1.56** | **Entropy** |
+
+Entropy uses log₂ (max for 3 classes = log₂3 ≈ 1.58). The three strategies can pick **different** examples.
 
 | Strategy | What it finds | Best for |
 |----------|---------------|----------|
@@ -433,7 +472,7 @@ Each example covers a **different confusion** — each label teaches something n
 
 # AL for NER: Token-Level Uncertainty
 
-![w:800](images/week04/al_ner_example.png)
+![w:800](images/week04/al_ner_example.jpg)
 
 **Aggregate strategies**: Query sentence if *any* token is uncertain, or by *average* uncertainty.
 
@@ -441,7 +480,7 @@ Each example covers a **different confusion** — each label teaches something n
 
 # AL for Object Detection
 
-![w:800](images/week04/al_object_detection.png)
+![w:800](images/week04/al_object_detection.jpg)
 
 **Query images where**: detector unsure if object exists, confused about class, or uncertain about box location.
 
@@ -449,7 +488,7 @@ Each example covers a **different confusion** — each label teaches something n
 
 # AL for Semantic Segmentation
 
-![w:800](images/week04/al_segmentation.png)
+![w:800](images/week04/al_segmentation.jpg)
 
 **Query pixels/regions at boundaries** — clear sky and buildings don't need more labels!
 
@@ -503,7 +542,7 @@ pip install label-studio-ml
 
 # Weak Supervision: The Big Picture
 
-![w:800](images/week04/weak_supervision_pipeline.png)
+![w:800](images/week04/weak_supervision_pipeline.jpg)
 
 Write **labeling functions** (heuristics) → Snorkel combines noisy votes → probabilistic labels
 
@@ -550,45 +589,38 @@ def lf_exclamation_count(text):
 
 ---
 
-# Labeling Functions: Netflix Example (using Snorkel)
+# Labeling Functions: Netflix Example
 
 ```python
-# Snorkel labeling functions for movie sentiment
+# A labeling function is just a Python function: vote or abstain
+POSITIVE, NEGATIVE, ABSTAIN = 1, 0, -1
 
-@labeling_function()
 def lf_high_rating(movie):
-    """Movies rated > 8 on IMDB are usually good."""
+    """Movies rated > 8 on IMDb are usually good."""
     if movie.imdb_rating and movie.imdb_rating > 8.0:
         return POSITIVE
     return ABSTAIN
 
-@labeling_function()
 def lf_oscar_winner(movie):
     """Oscar winners are good movies."""
-    if "Oscar" in str(movie.awards) and "Won" in str(movie.awards):
+    if "Won" in str(movie.awards) and "Oscar" in str(movie.awards):
         return POSITIVE
     return ABSTAIN
 
-@labeling_function()
 def lf_low_box_office(movie):
-    """Very low box office often means bad movie."""
+    """Very low box office often means a bad movie."""
     if movie.box_office and movie.box_office < 1_000_000:
         return NEGATIVE
     return ABSTAIN
-
-@labeling_function()
-def lf_sequel_fatigue(movie):
-    """Sequels numbered > 3 are often worse."""
-    if re.search(r'\b[4-9]\b|10|11|12', movie.title):
-        return NEGATIVE
-    return ABSTAIN
 ```
+
+Libraries such as Snorkel add a `@labeling_function` decorator, but the idea is the same.
 
 ---
 
 # Labeling Functions: Characteristics
 
-![w:700](images/week04/lf_characteristics.png)
+![w:700](images/week04/lf_characteristics.jpg)
 
 **Key tradeoff**: Each LF may be weak alone, but combining many gives coverage + accuracy!
 
@@ -732,10 +764,10 @@ def lf_high_rating(x):
 | LF₁ fires on | 300 reviews (30%) |
 | LF₂ fires on | 250 reviews (25%) |
 | **Both fire on** | **100 reviews** (overlaps) |
-| Both agree | 85 reviews |
-| Both disagree | 15 reviews |
+| Both agree | 74 reviews |
+| Both disagree | 26 reviews |
 
-**Observed agreement rate** = 85/100 = **85%**
+**Observed agreement rate** = 74/100 = **74%**
 
 ---
 
@@ -748,9 +780,9 @@ def lf_high_rating(x):
 
 $$P(\text{agree}) = \alpha_1 \alpha_2 + (1-\alpha_1)(1-\alpha_2)$$
 
-**We observed 85% agreement**, so:
+**We observed 74% agreement**, so:
 
-$$0.85 = \alpha_1 \alpha_2 + (1-\alpha_1)(1-\alpha_2)$$
+$$0.74 = \alpha_1 \alpha_2 + (1-\alpha_1)(1-\alpha_2)$$
 
 One equation, two unknowns (α₁, α₂). Need a 3rd LF!
 
@@ -758,15 +790,15 @@ One equation, two unknowns (α₁, α₂). Need a 3rd LF!
 
 # Step 3d: Solving with 3 LFs
 
-**Add LF₃**: rating < 4 → NEG. Now we have 3 pairwise agreements:
+**Add LF₃**: "great"/"loved" → POS; "boring"/"waste" → NEG (a new signal). Now we have 3 pairwise agreements:
 
 | Pair | Agreement | Equation |
 |------|-----------|----------|
-| LF₁, LF₂ | 85% | α₁α₂ + (1-α₁)(1-α₂) = 0.85 |
-| LF₁, LF₃ | 80% | α₁α₃ + (1-α₁)(1-α₃) = 0.80 |
-| LF₂, LF₃ | 90% | α₂α₃ + (1-α₂)(1-α₃) = 0.90 |
+| LF₁, LF₂ | 74% | α₁α₂ + (1-α₁)(1-α₂) = 0.74 |
+| LF₁, LF₃ | 71% | α₁α₃ + (1-α₁)(1-α₃) = 0.71 |
+| LF₂, LF₃ | 78% | α₂α₃ + (1-α₂)(1-α₃) = 0.78 |
 
-**3 equations, 3 unknowns** → Can solve!
+**3 equations, 3 unknowns** → Can solve! (Answer: α₁ = 0.80, α₂ = 0.90, α₃ = 0.85; check: 0.8·0.9 + 0.2·0.1 = 0.74 ✓)
 
 ---
 
@@ -824,25 +856,27 @@ One equation, two unknowns (α₁, α₂). Need a 3rd LF!
 ```python
 import torch
 # Observed agreement rates
-obs = torch.tensor([0.85, 0.80, 0.90])  # LF pairs: (1,2), (1,3), (2,3)
+obs = torch.tensor([0.74, 0.71, 0.78])  # LF pairs: (1,2), (1,3), (2,3)
 
 # Initialize α's as learnable parameters
 α = torch.tensor([0.7, 0.7, 0.7], requires_grad=True)
 
-for i in range(100):
+for i in range(200):
     # Predicted agreement: αᵢαⱼ + (1-αᵢ)(1-αⱼ)
-    pred = torch.tensor([
+    pred = torch.stack([   # stack (not torch.tensor) keeps the gradient graph
         α[0]*α[1] + (1-α[0])*(1-α[1]),  # LF1, LF2
         α[0]*α[2] + (1-α[0])*(1-α[2]),  # LF1, LF3
         α[1]*α[2] + (1-α[1])*(1-α[2])   # LF2, LF3
     ])
     loss = ((pred - obs)**2).sum()
-    loss.backward(); α.data -= 0.1 * α.grad; α.grad.zero_()
-    α.data.clamp_(0.5, 1.0)  # keep in valid range
+    loss.backward()
+    with torch.no_grad():
+        α -= 0.5 * α.grad; α.grad.zero_()
+        α.clamp_(0.5, 1.0)  # keep in valid range
 ```
 ```
-Iter 10:  α=[0.798, 0.899, 0.849], loss=0.0001
-Iter 50:  α=[0.800, 0.900, 0.850], loss=0.0000 ✓
+Iter 10:  α=[0.811, 0.909, 0.861], loss=0.0008
+Iter 200: α=[0.800, 0.900, 0.850], loss=0.0000 ✓
 ```
 
 📁 **Notebook**: `lecture-demos/week04/solve_lf_accuracy_torch.ipynb`
@@ -868,7 +902,7 @@ $$w = \log\frac{\alpha}{1-\alpha}$$
 
 Using learned weights: **w₁ = 1.39** (α₁=0.80), **w₂ = 2.20** (α₂=0.90)
 
-**Formula**: $P(\text{POS}) = \text{softmax}\left(\sum_{\text{LFs voting POS}} w_i - \sum_{\text{LFs voting NEG}} w_i\right)$
+**Formula**: $P(\text{POS}) = \sigma(S_{\text{POS}} - S_{\text{NEG}}) = \frac{e^{S_{\text{POS}}}}{e^{S_{\text{POS}}} + e^{S_{\text{NEG}}}}$, where $S = \sum w_i$ over LFs voting that class
 
 | # | Review Text | LF₁ Vote | LF₂ Vote | Score POS | Score NEG |
 |---|-------------|----------|----------|-----------|-----------|
@@ -904,27 +938,27 @@ What if LFs **disagree**? The more accurate LF wins!
 
 | # | Review | LF₁ (w=1.39) | LF₂ (w=2.20) | Score POS | Score NEG | **P(POS)** |
 |---|--------|--------------|--------------|-----------|-----------|------------|
-| 5 | "good acting, bad plot" | ✓ POS | ✓ NEG | 1.39 | 2.20 | **31%** |
-| 6 | "poor quality, great story" | ✓ NEG | ✓ POS | 2.20 | 1.39 | **69%** |
+| 5 | "good acting, bad plot" (3.0) | ✓ POS | ✓ NEG | 1.39 | 2.20 | **31%** |
+| 6 | "poor quality, great story" (8.5) | — (no "good") | ✓ POS | 2.20 | 0 | **90%** |
 
 **Calculation for Review 5:**
 $$P(\text{POS}) = \frac{e^{1.39}}{e^{1.39} + e^{2.20}} = \frac{4.0}{4.0 + 9.0} = \frac{4.0}{13.0} = 31\%$$
 
-→ LF₂ has higher accuracy (α₂=0.90 > α₁=0.80), so its vote dominates!
+→ LF₂ has higher accuracy (α₂=0.90 > α₁=0.80), so its vote dominates! (Review 6: LF₁ only ever votes POS, so it abstains; no conflict.)
 
 ---
 
 # Worked Example: Step 5 — Train Final Model
 
 ```python
-# Get probabilistic labels from Snorkel
-probs = label_model.predict_proba(L_train)  # e.g., [0.92, 0.35, 0.87, ...]
+p = label_model.predict_proba(L_train)[:, 1]   # P(POS), e.g. [0.97, 0.80, 0.10, ...]
 
-# Train any classifier on these soft labels
-from sklearn.linear_model import LogisticRegression
-model = LogisticRegression()
-model.fit(X_features, (probs[:, 1] > 0.5).astype(int))
+# Soft labels: each review appears twice, as POS (weight p) and NEG (weight 1-p)
+n = len(X)
+X2 = np.vstack([X, X]); y2 = np.r_[np.ones(n), np.zeros(n)]
+model = LogisticRegression().fit(X2, y2, sample_weight=np.r_[p, 1 - p])
 ```
+(Simpler but lossy: hard labels `(p > 0.5).astype(int)` throw away the confidence.)
 
 **Full pipeline summary:**
 1. Write 10-20 labeling functions (heuristics)
@@ -932,7 +966,7 @@ model.fit(X_features, (probs[:, 1] > 0.5).astype(int))
 3. Train Label Model → learn LF reliabilities
 4. Get probabilistic labels → train your real model
 
-📁 **Complete code**: `demos/snorkel_weak_supervision.py`
+📁 **Complete code**: `lecture-demos/week04/snorkel_weak_supervision.py`
 
 ---
 
@@ -970,12 +1004,12 @@ cost_per_label = 0.30  # USD
 human_labels = 10000
 total_cost = 3000  # USD
 
-# Now: Use GPT-4 / Claude
-cost_per_label = 0.002  # USD (roughly)
+# Now: Use a small LLM (Flash-Lite class)
+cost_per_label = 0.0001  # USD (short review, Nov 2026)
 llm_labels = 10000
-total_cost = 20  # USD
+total_cost = 1  # USD
 
-# 150x cost reduction!
+# ~3000x cheaper (but is it as good?)
 ```
 
 **But**: Are LLM labels as good as human labels?
@@ -984,7 +1018,7 @@ total_cost = 20  # USD
 
 # Why LLMs Can Label Data
 
-![w:800](images/week04/why_llms_can_label.png)
+![w:800](images/week04/why_llms_can_label.jpg)
 
 **LLMs = Crowdsourced human knowledge, distilled into a model**
 
@@ -992,7 +1026,7 @@ total_cost = 20  # USD
 
 # LLM Labeling: ChatGPT Interface
 
-![w:700](images/week04/llm_chatgpt_labeling.png)
+![w:700](images/week04/llm_chatgpt_labeling.jpg)
 
 **It's this simple!** Just ask the LLM to classify text. But how do we scale this to 10,000 reviews?
 
@@ -1018,19 +1052,18 @@ messages = [
 # LLM Labeling: API for Scale
 
 ```python
-from openai import OpenAI
-client = OpenAI()
+from google import genai
+client = genai.Client()           # reads GEMINI_API_KEY from env
+MODEL = "gemini-flash-latest"
 
 def label_review(review):
-    response = client.chat.completions.create(
-        model="gpt-4",
-        messages=[
-            {"role": "system", "content": "Classify as POSITIVE/NEGATIVE/NEUTRAL. Reply with only the label."},
-            {"role": "user", "content": f"Review: {review}"}
-        ],
-        max_tokens=10
+    response = client.models.generate_content(
+        model=MODEL,
+        contents=f"Review: {review}",
+        config={"system_instruction":
+                "Classify as POSITIVE/NEGATIVE/NEUTRAL. Reply with only the label."},
     )
-    return response.choices[0].message.content.strip()
+    return response.text.strip()
 
 # Label 1000 reviews
 labels = [label_review(r) for r in reviews]
@@ -1064,7 +1097,7 @@ Label:"""
 
 # LLM Labeling Quality Control
 
-![w:750](images/week04/llm_quality_control.png)
+![w:750](images/week04/llm_quality_control.jpg)
 
 **Always validate!** Sample 50-100 labels and check human-LLM agreement before trusting the full batch.
 
@@ -1129,12 +1162,13 @@ def hybrid_labeling(texts, confidence_threshold=0.8):
 |--------|------------------|----------|---------|-------|
 | Expert humans | $300-500 | ₹25,000-42,000 | Highest | Slow |
 | Crowdsourcing | $50-100 | ₹4,200-8,400 | Medium | Medium |
-| GPT-4 | $20-50 | ₹1,700-4,200 | Good | Fast |
-| GPT-3.5 | $2-5 | ₹170-420 | Moderate | Very Fast |
-| Claude Haiku | $1-3 | ₹85-250 | Moderate | Very Fast |
+| Large frontier LLM | ~$0.30-2 | ~₹25-170 | Good | Fast |
+| Small LLM (Gemini Flash-Lite class) | ~$0.01-0.10 | ~₹1-10 | Moderate-Good | Very Fast |
 | Open source LLM | ~$0 | ~₹0 (compute) | Varies | Depends |
 
-**Sweet spot**: GPT-3.5/Claude Haiku for first pass, humans for validation
+LLM rows: short reviews (~100 tokens), API prices as of Nov 2026; prices fall fast, so check the provider's pricing page.
+
+**Sweet spot**: small LLM for first pass, humans for validation
 
 ---
 
@@ -1170,10 +1204,11 @@ def hybrid_labeling(texts, confidence_threshold=0.8):
 | "Meh, it was fine" | NEG | 60% NEG | ✅ No |
 
 ```python
-from cleanlab import Datalab
-lab = Datalab(data={"X": X, "y": y}, label_name="y")
-lab.find_issues(pred_probs=model.predict_proba(X))
-mislabeled = lab.get_issues()[lab.get_issues()['is_label_issue']].index
+from cleanlab.filter import find_label_issues
+from sklearn.model_selection import cross_val_predict
+# Out-of-sample probabilities: each row is predicted by a model that never saw it
+pred_probs = cross_val_predict(LogisticRegression(), X, y, cv=5, method="predict_proba")
+mislabeled = find_label_issues(labels=y, pred_probs=pred_probs)  # boolean mask, one per row
 ```
 
 📁 **Notebook**: `lecture-demos/week04/cleanlab_noisy_labels.ipynb`
@@ -1184,7 +1219,7 @@ mislabeled = lab.get_issues()[lab.get_issues()['is_label_issue']].index
 
 | Strategy | When to use | Code |
 |----------|-------------|------|
-| **Remove** | Few errors, enough data | `X_clean = X[~mislabeled]` |
+| **Remove** | Few errors, enough data | `X_clean, y_clean = X[~mislabeled], y[~mislabeled]` |
 | **Re-label** | Important examples | Send back to humans |
 | **Label smoothing** | Many errors | `y = [0.9, 0.05, 0.05]` instead of `[1,0,0]` |
 
@@ -1247,7 +1282,7 @@ mislabeled = lab.get_issues()[lab.get_issues()['is_label_issue']].index
 
 2. **Weak Supervision** - Write labeling functions (10-100x savings)
 
-3. **LLM Labeling** - Use GPT/Claude as annotators (10-50x cost reduction)
+3. **LLM Labeling** - Use LLMs as annotators (100x+ cheaper than humans)
 
 4. **Noisy Labels** - Detect and handle with cleanlab
 
@@ -1269,22 +1304,11 @@ mislabeled = lab.get_issues()[lab.get_issues()['is_label_issue']].index
 
 # This Week's Lab
 
-**Hands-on Practice:**
-
-1. **Active Learning from scratch**
-   - Implement uncertainty sampling
-   - Compare to random sampling
-   - Visualize learning curves
-
-2. **Weak Supervision with Snorkel**
-   - Write labeling functions
-   - Train label model
-   - Analyze LF quality
-
-3. **LLM Labeling**
-   - Prompt engineering for annotation
-   - Compare GPT-3.5 vs GPT-4 quality
-   - Calculate cost savings
+| Part | What you build |
+|:--|:--|
+| **1. Active learning from scratch** | Uncertainty sampling vs random sampling; plot learning curves |
+| **2. Weak supervision from scratch** | Labeling functions, majority vote + accuracy-weighted vote, LF quality |
+| **3. LLM labeling (Gemini)** | Prompt for annotation, compare with ground truth, compute cost savings |
 
 ---
 
@@ -1292,12 +1316,10 @@ mislabeled = lab.get_issues()[lab.get_issues()['is_label_issue']].index
 
 ```bash
 # Install required packages
-pip install snorkel
-pip install cleanlab
-pip install openai scikit-learn
+pip install cleanlab google-genai scikit-learn
 
 # Verify installations
-python -c "import snorkel; print('Snorkel OK')"
+python -c "from google import genai; print('google-genai OK')"
 python -c "import cleanlab; print('cleanlab OK')"
 python -c "import sklearn; print('sklearn OK')"
 ```

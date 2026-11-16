@@ -9,10 +9,47 @@ paginate: true
 
 # Course Summary & What's Next
 
-## Week 13: CS 203 — Software Tools and Techniques for AI
+## Week 14 · CS 203: Software Tools and Techniques for AI
 
 **Prof. Nipun Batra**
 *IIT Gandhinagar · Spring 2026*
+
+
+<!-- BEGIN thread-map -->
+
+---
+
+<!-- _class: thread-slide -->
+
+# Where we are · Week 14 of 14
+
+<div class="thread-map">
+<div class="tm-parts"><span class="tm-part data" style="flex:5">Data</span><span class="tm-part models" style="flex:3">Models</span><span class="tm-part eng" style="flex:6">Engineering</span></div>
+<ol class="tm-track">
+<li class="done data"><b>1</b><span>Collect</span></li>
+<li class="done data"><b>2</b><span>Validate</span></li>
+<li class="done data"><b>3</b><span>Label</span></li>
+<li class="done data"><b>4</b><span>Label smarter</span></li>
+<li class="done data"><b>5</b><span>Augment</span></li>
+<li class="done models"><b>6</b><span>LLM APIs</span></li>
+<li class="done models"><b>7</b><span>Evaluate</span></li>
+<li class="done models"><b>8</b><span>Tune & track</span></li>
+<li class="done eng"><b>9</b><span>Git & tests</span></li>
+<li class="done eng"><b>10</b><span>Reproduce</span></li>
+<li class="done eng"><b>11</b><span>Drift</span></li>
+<li class="done eng"><b>12</b><span>Profile & shrink</span></li>
+<li class="done eng"><b>13</b><span>Agents</span></li>
+<li class="now eng"><b>14</b><span>Wrap-up</span></li>
+</ol>
+</div>
+
+<div class="tm-cards">
+<div class="tm-card q"><small>Today's question</small><p>What did we build, and what comes next?</p></div>
+<div class="tm-card gain"><small>What our project gains today</small><p>The whole pipeline, end to end</p></div>
+<div class="tm-card next"><small>Next</small><p>Your own projects. Keep the pipeline habits.</p></div>
+</div>
+
+<!-- END thread-map -->
 
 ---
 
@@ -32,6 +69,7 @@ In January, you could write a Python script. Now you can:
 - **Call LLMs** with structured outputs, multimodal inputs
 - **Evaluate** properly — not just accuracy
 - **Tune & track** hyperparameters
+- **Version & test** code with Git, GitHub, pytest, and CI
 - **Reproduce** runs across machines (Docker, seeds)
 - **Monitor** drift in production
 - **Profile & quantize** for real-world constraints
@@ -65,10 +103,11 @@ In January, you could write a Python script. Now you can:
 
 | # | Week | Takeaway |
 |:-:|:-:|:--|
-| 9 | Reproducibility | *Fix the machine, the math, and the memory — all three.* |
-| 10 | Data Drift | *Monitor distributions, not just metrics.* |
-| 11 | Profiling + Quantization | *Profile first; INT8 is ~4× free compression.* |
-| 12 | AI Agents | *LLM + tools + while-loop = Claude Code, Cursor, Devin.* |
+| 9 | Git, GitHub & Testing | *Commit small, branch freely, let pytest + CI catch breakage.* |
+| 10 | Reproducibility | *Fix the machine, the math, and the memory — all three.* |
+| 11 | Data Drift | *Monitor distributions, not just metrics.* |
+| 12 | Profiling + Quantization | *Profile first; INT8 is ~4× free compression.* |
+| 13 | AI Agents | *LLM + tools + while-loop = Claude Code, Cursor, Devin.* |
 | — | Web Apps / CI/CD / APIs | *If it doesn't run in 5 minutes, it doesn't exist.* |
 
 ---
@@ -85,10 +124,11 @@ Raw Data
   ├── LLM APIs   (Gemini, prompts)            ← Week 6
   ├── Evaluate   (CV, bias-variance)          ← Week 7
   ├── Tune/Track (Optuna, TrackIO)            ← Week 8
-  ├── Reproduce  (Docker, seeds)              ← Week 9
-  ├── Monitor    (drift detection)            ← Week 10
-  ├── Profile    (INT8, ONNX, pruning)        ← Week 11
-  └── Agent      (tools, loops)               ← Week 12
+  ├── Version    (Git, GitHub, pytest, CI)    ← Week 9
+  ├── Reproduce  (Docker, seeds)              ← Week 10
+  ├── Monitor    (drift detection)            ← Week 11
+  ├── Profile    (INT8, ONNX, pruning)        ← Week 12
+  └── Agent      (tools, loops)               ← Week 13
 ```
 
 Each layer depends on the ones above. Skip one, ship a bug.
@@ -184,7 +224,8 @@ def lf_negative(text):
     return 0 if any(w in text for w in ["bad", "terrible"]) else -1
 
 labels = [lf_positive(t), lf_negative(t)]
-noisy_label = Counter(l for l in labels if l != -1).most_common(1)[0][0]
+votes = [l for l in labels if l != -1]               # drop abstains (-1)
+noisy_label = Counter(votes).most_common(1)[0][0] if votes else -1  # all abstain → -1
 ```
 
 **Key insight:** 70–90% of manual-labeling accuracy from hand-written
@@ -218,11 +259,12 @@ Always ask: *does this transform preserve the label?*
 # LLM APIs
 
 ```python
-from google import genai
-client = genai.Client()
+from google import genai                 # pip install google-genai
+client = genai.Client()                  # reads GEMINI_API_KEY from the env
+MODEL = "gemini-flash-latest"
 
 response = client.models.generate_content(
-    model="gemini-2.0-flash",
+    model=MODEL,
     contents=prompt,
     config={"response_mime_type": "application/json",
             "response_schema": ReviewSentiment},
@@ -322,7 +364,7 @@ re-running experiments by hand.
 <!-- _class: lead -->
 <!-- _paginate: false -->
 
-# Part III — Production (Weeks 9–11)
+# Part III — Production (Weeks 9–12)
 
 *"A model in a notebook is not a model."*
 
@@ -384,11 +426,11 @@ later if the input distribution shifts.
 # Profiling — Find Before You Fix
 
 ```
-print(time.time() - t0)   # first check: how slow?
-cProfile                  # which function?
-line_profiler             # which line?
-memory_profiler           # which allocation?
-torch.profiler            # GPU timing & kernel breakdown
+print(time.perf_counter() - t0)  # first check: how slow?
+cProfile                         # which function?
+line_profiler                    # which line?
+memory_profiler                  # which allocation?
+torch.profiler                   # GPU timing & kernel breakdown
 ```
 
 **Key insight:** the #1 speedup in student projects this semester was
@@ -406,7 +448,8 @@ $$
 
 ```python
 def quantize_tensor(x):
-    s = x.abs().max().item() / 127.0
+    max_abs = x.abs().max().item()
+    s = max_abs / 127.0 if max_abs > 0 else 1.0   # all-zero x: avoid ÷0
     q = torch.round(x / s).clamp(-127, 127).to(torch.int8)
     return q, s
 ```
@@ -467,14 +510,17 @@ def predict(body: Input) -> Output: ...
 
 ```yaml
 # .github/workflows/ci.yml
-on: [push]
+on: [push, pull_request]
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: pip install -r requirements.txt
-      - run: pytest
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pytest
+      - run: pytest -q
       - run: docker build -t app .
 ```
 
@@ -486,7 +532,7 @@ you find out in 30 seconds, not two weeks later.**
 <!-- _class: lead -->
 <!-- _paginate: false -->
 
-# Part IV — Agents (Week 12)
+# Part IV — Agents (Week 13)
 
 *"The same pattern that builds Claude Code builds yours."*
 
@@ -528,10 +574,10 @@ Bigger tools, same architecture. Claude Code, Cursor, Devin, Perplexity — all 
 # Advanced Calculator — Why It's Not a Toy
 
 The lab exercise: upgrade `calculate` to handle `sqrt, sin, log,
-factorial, np.mean, np.dot, matmul`, and keep `eval()` safe.
+factorial, np.mean, np.dot, matmul` — safely, without raw `eval()`.
 
 - **Exposes** that "tool = Python function" scales to arbitrary math
-- **Teaches** sandboxing (`{"__builtins__": {}}`, AST walking)
+- **Teaches** sandboxing: `{"__builtins__": {}}` is not enough — walk the AST with a whitelist
 - **Shows** that an LLM + numpy tool beats any LLM doing arithmetic alone
 
 *This is the real-world recipe:* LLM + expert tool >> LLM alone.

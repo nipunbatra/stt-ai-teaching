@@ -9,10 +9,47 @@ paginate: true
 
 # Reproducibility in Practice
 
-## Week 9: CS 203 - Software Tools and Techniques for AI
+## Week 10 · CS 203: Software Tools and Techniques for AI
 
 **Prof. Nipun Batra**
 *IIT Gandhinagar*
+
+
+<!-- BEGIN thread-map -->
+
+---
+
+<!-- _class: thread-slide -->
+
+# Where we are · Week 10 of 14
+
+<div class="thread-map">
+<div class="tm-parts"><span class="tm-part data" style="flex:5">Data</span><span class="tm-part models" style="flex:3">Models</span><span class="tm-part eng" style="flex:6">Engineering</span></div>
+<ol class="tm-track">
+<li class="done data"><b>1</b><span>Collect</span></li>
+<li class="done data"><b>2</b><span>Validate</span></li>
+<li class="done data"><b>3</b><span>Label</span></li>
+<li class="done data"><b>4</b><span>Label smarter</span></li>
+<li class="done data"><b>5</b><span>Augment</span></li>
+<li class="done models"><b>6</b><span>LLM APIs</span></li>
+<li class="done models"><b>7</b><span>Evaluate</span></li>
+<li class="done models"><b>8</b><span>Tune & track</span></li>
+<li class="done eng"><b>9</b><span>Git & tests</span></li>
+<li class="now eng"><b>10</b><span>Reproduce</span></li>
+<li class="next eng"><b>11</b><span>Drift</span></li>
+<li class="next eng"><b>12</b><span>Profile & shrink</span></li>
+<li class="next eng"><b>13</b><span>Agents</span></li>
+<li class="next eng"><b>14</b><span>Wrap-up</span></li>
+</ol>
+</div>
+
+<div class="tm-cards">
+<div class="tm-card q"><small>Today's question</small><p>Can anyone re-run it, on any machine?</p></div>
+<div class="tm-card gain"><small>What our project gains today</small><p>Pinned environment, fixed seeds and a Docker image</p></div>
+<div class="tm-card next"><small>Next</small><p>Week 11 · Drift: Is the model still good next month?</p></div>
+</div>
+
+<!-- END thread-map -->
 
 ---
 
@@ -59,19 +96,15 @@ Today we fix all three &mdash; starting with the biggest headache.
 
 # "Works on My Machine" &mdash; The Most Famous Lie in CS
 
-You shared your code AND `requirements.txt`. Your friend installs everything.
+LightGBM works on your Mac. On a Linux server, `pip install -r requirements.txt` succeeds, then:
 
 ```
-$ python train.py
 OSError: libgomp.so.1: cannot open shared object file
 ```
 
-**What happened?** Your code depends on a system library on your Mac that doesn't exist on their Windows laptop.
+**Why?** LightGBM needs `libgomp` (OpenMP), a **Linux system library** pip can't install. Fix: `apt-get install libgomp1`.
 
-Virtual environments isolate **Python packages**. They **don't** isolate:
-- Operating system (Mac vs Windows vs Linux)
-- System libraries (C compilers, CUDA)
-- Python version itself
+Virtual environments isolate **Python packages**, not the OS, system libraries, or the Python version.
 
 **We need to ship the entire computer, not just the package list.**
 
@@ -79,7 +112,7 @@ Virtual environments isolate **Python packages**. They **don't** isolate:
 
 # The Shipping Container Analogy
 
-![w:900](images/week09/shipping_container_analogy.png)
+![w:900](images/week09/shipping_container_analogy.jpg)
 
 ---
 
@@ -137,7 +170,7 @@ If Image is a **class**, Container is an **object** (instance).
 
 # Image vs Container
 
-![w:750](images/week09/docker_image_vs_container.png)
+![w:670](images/week09/docker_image_vs_container.jpg)
 
 - One image &rarr; many containers (like one **class** &rarr; many **objects**)
 - `docker build` creates images &bull; `docker run` creates containers
@@ -147,9 +180,9 @@ If Image is a **class**, Container is an **object** (instance).
 
 # Dockerfile, Image, Container &mdash; The Flow
 
-![w:700](images/week09/docker_build_pipeline.png)
+![w:700](images/week09/docker_build_pipeline.jpg)
 
-**Docker Hub** is where you download pre-built images (`python:3.10-slim`, `ubuntu:22.04`).
+**Docker Hub** is where you download pre-built images (`python:3.12-slim`, `ubuntu:22.04`).
 
 **Volumes** (`-v`) let containers share a folder with your laptop so files survive.
 
@@ -183,12 +216,12 @@ VMs run a **full guest OS** (Windows inside Mac). Docker shares the host kernel 
 
 # Docker Hub: The App Store for Images
 
-`FROM python:3.10-slim` &mdash; where does this come from?
+`FROM python:3.12-slim` &mdash; where does this come from?
 
 **Docker Hub** (hub.docker.com) &mdash; a public registry of pre-built images.
 
 ```bash
-docker pull python:3.10-slim    # download an image
+docker pull python:3.12-slim    # download an image
 docker images                    # list images on your machine
 ```
 
@@ -200,9 +233,9 @@ Anyone can publish images. Official ones (Python, Ubuntu, nginx) are verified.
 
 | Image | What's Inside | Size |
 |:------|:-------------|:-----|
-| `python:3.10` | Full Debian + Python + compilers | ~1 GB |
-| `python:3.10-slim` | Minimal Debian + Python | ~150 MB |
-| `python:3.10-alpine` | Alpine Linux + Python | ~50 MB |
+| `python:3.12` | Full Debian + Python + compilers | ~1 GB |
+| `python:3.12-slim` | Minimal Debian + Python | ~150 MB |
+| `python:3.12-alpine` | Alpine Linux + Python | ~50 MB |
 | `ubuntu:22.04` | Just Ubuntu, no Python | ~77 MB |
 
 **Always use `-slim`** unless you need C compilers.
@@ -214,21 +247,24 @@ Anyone can publish images. Official ones (Python, Ubuntu, nginx) are verified.
 # The Dockerfile: Line by Line
 
 ```dockerfile
-FROM python:3.10-slim              # 1. Start with Python + Linux
-
-WORKDIR /app                       # 2. Create a workspace folder
-
-COPY requirements.txt .            # 3. Bring the ingredient list
-RUN pip install -r requirements.txt # 4. Install packages
-
-COPY app.py spam_model.pkl ./      # 5. Bring our code + model
-
-ENV GRADIO_SERVER_NAME="0.0.0.0"   # 6. Let the outside world connect
-
-EXPOSE 7860                        # 7. Document the port
-
-CMD ["python", "app.py"]           # 8. What runs when container starts
+# 1. Start with Python + Linux
+FROM python:3.12-slim
+# 2. Create a workspace folder
+WORKDIR /app
+# 3. Bring the ingredient list, 4. install packages
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+# 5. Bring our code + model
+COPY app.py spam_model.pkl ./
+# 6. Let the outside world connect
+ENV GRADIO_SERVER_NAME="0.0.0.0"
+# 7. Document the port
+EXPOSE 7860
+# 8. What runs when container starts
+CMD ["python", "app.py"]
 ```
+
+Comments go on **their own line**: `#` after an instruction is not a comment in a Dockerfile.
 
 **Line 6 is critical:** Gradio defaults to `127.0.0.1` (container talks to itself only). `0.0.0.0` says "accept connections from outside."
 
@@ -240,7 +276,7 @@ Docker caches each step. If nothing changed, it reuses the cache:
 
 ```bash
 $ docker build -t spam-app .
-=> CACHED [1/5] FROM python:3.10-slim      # already downloaded
+=> CACHED [1/5] FROM python:3.12-slim      # already downloaded
 => CACHED [2/5] WORKDIR /app               # nothing changed
 => CACHED [3/5] COPY requirements.txt .    # file unchanged
 => CACHED [4/5] RUN pip install ...        # packages cached!
@@ -327,7 +363,7 @@ Open **http://localhost:7861** &mdash; a spam classifier is live!
 cd ../4-volumes
 docker build -t train-save .
 docker run train-save               # model saved... inside container
-ls outputs/                          # → No such file! Gone forever.
+ls outputs/                          # → No such file! (it's in the container)
 
 docker run -v $(pwd)/outputs:/app/outputs train-save
 ls outputs/                          # → model.pkl, training_log.txt!
@@ -335,7 +371,7 @@ ls outputs/                          # → model.pkl, training_log.txt!
 
 `-v` mounts a folder from your laptop into the container &mdash; like plugging in a USB drive.
 
-Without `-v`, files created inside the container vanish when it stops. **By design.**
+Without `-v`, files stay in the container's own filesystem: invisible to your laptop, and **deleted for good when the container is removed** (`docker rm`, or `docker run --rm`). Volumes keep data outside the container.
 
 ---
 
@@ -363,8 +399,8 @@ In Python: `os.environ.get("MODEL_TYPE", "rf")`
 
 # Common Docker Errors
 
-**1. `docker: command not found`**
-&rarr; Docker Desktop isn't running. Open the app first!
+**1. `docker: command not found`** &rarr; Docker isn't installed (or not on your PATH).
+`Cannot connect to the Docker daemon` &rarr; Docker Desktop isn't running. Open the app first!
 
 **2. `port is already allocated`**
 &rarr; Something else is using that port. Pick a different one: `-p 7862:7860`
@@ -373,7 +409,7 @@ In Python: `os.environ.get("MODEL_TYPE", "rf")`
 &rarr; The file isn't in the same folder as your Dockerfile. Check with `ls`.
 
 **4. Image is 3GB!**
-&rarr; Use `FROM python:3.10-slim` instead of `python:3.10`
+&rarr; Use `FROM python:3.12-slim` instead of `python:3.12`
 
 ```bash
 docker system prune   # clean up old images eating your disk
@@ -431,7 +467,7 @@ Sources of randomness in ML:
 
 # The Minecraft Seed
 
-![w:900](images/week09/minecraft_seed_concept.png)
+![w:900](images/week09/minecraft_seed_concept.jpg)
 
 ---
 
@@ -536,7 +572,7 @@ You had **the** best model last Tuesday. Now you can't find it.
 import trackio
 
 # 1. Start a run
-trackio.init(project="cs203-week08-demo", name="RandomForest",
+trackio.init(project="cs203-trackio-demo", name="RandomForest",
              config={"model": "RF", "n_estimators": 100, "max_depth": 10})
 
 # 2. Log metrics
@@ -557,7 +593,7 @@ Everything stored locally in SQLite &mdash; no account, no cloud, no cost.
 Log metrics at each step &rarr; dashboard shows curves:
 
 ```python
-trackio.init(project="cs203-week08-demo", name="gb-training",
+trackio.init(project="cs203-trackio-demo", name="gb-training",
              config={"model": "GradientBoosting", "lr": 0.1})
 
 for n_est in range(10, 310, 10):
@@ -583,7 +619,7 @@ Run the same model with 3 learning rates &rarr; dashboard **overlays** them:
 
 ```python
 for lr in [0.01, 0.1, 0.5]:
-    trackio.init(project="cs203-week08-demo", name=f"lr-{lr}",
+    trackio.init(project="cs203-trackio-demo", name=f"lr-{lr}",
                  config={"learning_rate": lr})
 
     for n_est in range(10, 210, 10):
@@ -653,7 +689,7 @@ for depth in range(1, 30):
 
 ```bash
 pip install trackio
-trackio show --project cs203-week08-demo
+trackio show --project cs203-trackio-demo
 ```
 
 | Tab | What You See |

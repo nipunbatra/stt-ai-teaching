@@ -8,10 +8,47 @@ paginate: true
 <!-- _paginate: false -->
 
 # Data Drift and Model Monitoring
-## Week 10: CS 203 - Software Tools and Techniques for AI
+## Week 11 · CS 203: Software Tools and Techniques for AI
 
 **Prof. Nipun Batra**
 *IIT Gandhinagar*
+
+
+<!-- BEGIN thread-map -->
+
+---
+
+<!-- _class: thread-slide -->
+
+# Where we are · Week 11 of 14
+
+<div class="thread-map">
+<div class="tm-parts"><span class="tm-part data" style="flex:5">Data</span><span class="tm-part models" style="flex:3">Models</span><span class="tm-part eng" style="flex:6">Engineering</span></div>
+<ol class="tm-track">
+<li class="done data"><b>1</b><span>Collect</span></li>
+<li class="done data"><b>2</b><span>Validate</span></li>
+<li class="done data"><b>3</b><span>Label</span></li>
+<li class="done data"><b>4</b><span>Label smarter</span></li>
+<li class="done data"><b>5</b><span>Augment</span></li>
+<li class="done models"><b>6</b><span>LLM APIs</span></li>
+<li class="done models"><b>7</b><span>Evaluate</span></li>
+<li class="done models"><b>8</b><span>Tune & track</span></li>
+<li class="done eng"><b>9</b><span>Git & tests</span></li>
+<li class="done eng"><b>10</b><span>Reproduce</span></li>
+<li class="now eng"><b>11</b><span>Drift</span></li>
+<li class="next eng"><b>12</b><span>Profile & shrink</span></li>
+<li class="next eng"><b>13</b><span>Agents</span></li>
+<li class="next eng"><b>14</b><span>Wrap-up</span></li>
+</ol>
+</div>
+
+<div class="tm-cards">
+<div class="tm-card q"><small>Today's question</small><p>Is the model still good next month?</p></div>
+<div class="tm-card gain"><small>What our project gains today</small><p>A drift report with alert thresholds</p></div>
+<div class="tm-card next"><small>Next</small><p>Week 12 · Profile & shrink: Is it fast enough and small enough?</p></div>
+</div>
+
+<!-- END thread-map -->
 
 ---
 
@@ -301,7 +338,7 @@ Only one thing changed between the two evaluations:
 
 # The Same Idea Appears in Images
 
-![w:800](images/week10/image_drift_example.png)
+![w:710](images/week10/image_drift_example.png)
 
 Train on clean scanned digits.
 Deploy on darker, noisier phone-camera images.
@@ -349,7 +386,7 @@ The representation we use to measure that change can be raw pixels or learned fe
 
 # The Same Idea Appears in Text
 
-![w:800](images/week10/text_drift_example.png)
+![w:470](images/week10/text_drift_example.png)
 
 Train on formal office emails.
 Deploy on short chat messages.
@@ -1004,12 +1041,7 @@ Companion notebook:
 
 # Kolmogorov-Smirnov (KS) Test: From Samples to `D`
 
-Yes, KS still starts with **samples of numbers**.
-
-Example:
-
-- training sample: many mileage values
-- production sample: many mileage values
+Yes, KS still starts with **samples of numbers**: many mileage values from training, many from production.
 
 Then KS does one extra step:
 
@@ -1140,17 +1172,9 @@ Companion notebook:
 
 # Categorical Features Need a Different Test
 
-Suppose one input row looks like this:
+Suppose one input row is `X = (city, income, age)` with label `Y` = loan approved or rejected.
 
-- `X = (city, income, age)`
-- `Y = loan approved or rejected`
-
-Here we are checking only **one input column inside `X`**:
-
-- the `city` column
-
-So we ignore `income`, `age`, and even `Y` for the moment.
-We just ask:
+We check only **one input column inside `X`**: `city`. Ignore `income`, `age`, and `Y` for now and ask:
 
 > "Did the mix of cities in the input data change?"
 
@@ -1160,9 +1184,11 @@ We just ask:
 | Rajkot | 350 | 200 |
 | Surat | 250 | 600 |
 
-This is not a job for KS test.
+This is not a job for KS test. Why not?
 
-Why not?
+---
+
+# Why Not KS? Use Chi-Squared
 
 - KS expects **numeric values** such as mileage or apartment size
 - `Ahmedabad`, `Rajkot`, and `Surat` are **categories**, not numbers with a natural CDF order
@@ -1182,21 +1208,13 @@ For label counts, we will come back to the same idea later.
 
 For numeric features, KS compared **distributions of numbers**.
 
-Here the feature is categorical, so we do not compare:
-
-- means
-- histograms of numeric values
-- CDF curves
+Here the feature is categorical, so we do not compare means, numeric histograms, or CDF curves.
 
 Instead we ask:
 
 > "Did the counts in each category change so much that it is hard to explain by chance?"
 
-So chi-squared is the natural choice when the input is:
-
-- a name
-- a type
-- a category
+So chi-squared is the natural choice when the input is a name, a type, or a category.
 
 ---
 
@@ -1248,17 +1266,9 @@ Now add them:
 
 # Chi-Squared (`chi^2`) Test: How Does This Connect to p-value?
 
-It is the same p-value logic as before.
-Only the statistic changed.
+Same p-value logic as before; only the statistic changed: **mean gap** (toy) -> **`D`** (KS) -> **`chi^2`** (chi-squared).
 
-- toy example -> statistic was the **mean gap**
-- KS test -> statistic was **`D`**
-- chi-squared test -> statistic is **`chi^2`**
-
-Here the two samples are:
-
-- `1000` city labels from training
-- `1000` city labels from production
+Here the two samples are `1000` city labels from training and `1000` from production.
 
 Under the **no-change** story, we could imagine:
 
@@ -1317,8 +1327,9 @@ Quick rule:
 - categorical feature -> chi-squared (`chi^2`)
 - labels are also categories, so the same test can also compare old vs new label counts
 
-Companion notebook:
-`lecture-demos/week10/chi_squared_tiny_companion.ipynb`
+Two samples (train vs prod counts): `chi2_contingency`. Fixed reference mix `p_train`: `chisquare(observed, f_exp=n_prod * p_train)`.
+
+Companion notebook: `lecture-demos/week10/chi_squared_tiny_companion.ipynb`
 
 ---
 
@@ -1340,7 +1351,7 @@ So PSI is useful when you want a very dashboard-friendly summary:
 
 # PSI Step 1: Compare the Bin Percentages
 
-![w:850](images/week10/psi_bins_only.png)
+![w:620](images/week10/psi_bins_only.png)
 
 Read this gently:
 
@@ -1354,7 +1365,7 @@ If many bins change a lot, drift is larger.
 
 # PSI Step 2: Add the Mismatches into One Score
 
-![w:760](images/week10/psi_step_by_step.png)
+![w:500](images/week10/psi_step_by_step.png)
 
 Think of PSI like this:
 
@@ -1484,6 +1495,8 @@ This is **significant drift**.
 - works naturally with bins
 - gives one score per feature
 
+**Coding tip:** make the outer bins open-ended (`edges[0] = -np.inf`, `edges[-1] = np.inf`). Otherwise production values outside the training range fall out of every bin and silently vanish.
+
 Companion notebook:
 `lecture-demos/week10/psi_tiny_companion.ipynb`
 
@@ -1509,19 +1522,19 @@ You are just automating the checks.
 # Evidently: Minimal Demo
 
 ```python
-from evidently.report import Report
-from evidently.metric_preset import DataDriftPreset
+from evidently import Report
+from evidently.presets import DataDriftPreset
 
-report = Report(metrics=[DataDriftPreset()])
-report.run(reference_data=df_train, current_data=df_prod)
-report.save_html("drift_report.html")
+report = Report([DataDriftPreset()])
+my_eval = report.run(reference_data=df_train, current_data=df_prod)
+my_eval.save_html("drift_report.html")
 ```
 
 Companion notebook:
 `lecture-demos/week10/evidently_tiny_companion.ipynb`
 
 Note:
-this notebook may need `pip install evidently` first.
+this notebook may need `pip install "evidently>=0.7"` first (older tutorials use the legacy `evidently.report` API).
 
 ---
 

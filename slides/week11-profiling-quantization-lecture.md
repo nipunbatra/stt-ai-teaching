@@ -9,22 +9,51 @@ paginate: true
 
 # Profiling, Quantization & Model Optimization
 
-## Week 11: CS 203 - Software Tools and Techniques for AI
+## Week 12 · CS 203: Software Tools and Techniques for AI
 
 **Prof. Nipun Batra**
 *IIT Gandhinagar*
 
+
+<!-- BEGIN thread-map -->
+
 ---
 
-# Where We Are in the Course
+<!-- _class: thread-slide -->
 
-```
-Week 7-8:   Build and tune the model     → Is it good?
-Week 9:     Reproducibility               → Can someone re-run it?
-Week 10:    Data drift                    → Is it STILL good?
-Week 11:    Profiling & Quantization      → Is it FAST and SMALL?  ← today
-Week 12:    APIs & Deployment             → Can the world use it?
-```
+# Where we are · Week 12 of 14
+
+<div class="thread-map">
+<div class="tm-parts"><span class="tm-part data" style="flex:5">Data</span><span class="tm-part models" style="flex:3">Models</span><span class="tm-part eng" style="flex:6">Engineering</span></div>
+<ol class="tm-track">
+<li class="done data"><b>1</b><span>Collect</span></li>
+<li class="done data"><b>2</b><span>Validate</span></li>
+<li class="done data"><b>3</b><span>Label</span></li>
+<li class="done data"><b>4</b><span>Label smarter</span></li>
+<li class="done data"><b>5</b><span>Augment</span></li>
+<li class="done models"><b>6</b><span>LLM APIs</span></li>
+<li class="done models"><b>7</b><span>Evaluate</span></li>
+<li class="done models"><b>8</b><span>Tune & track</span></li>
+<li class="done eng"><b>9</b><span>Git & tests</span></li>
+<li class="done eng"><b>10</b><span>Reproduce</span></li>
+<li class="done eng"><b>11</b><span>Drift</span></li>
+<li class="now eng"><b>12</b><span>Profile & shrink</span></li>
+<li class="next eng"><b>13</b><span>Agents</span></li>
+<li class="next eng"><b>14</b><span>Wrap-up</span></li>
+</ol>
+</div>
+
+<div class="tm-cards">
+<div class="tm-card q"><small>Today's question</small><p>Is it fast enough and small enough?</p></div>
+<div class="tm-card gain"><small>What our project gains today</small><p>A profiled, INT8-quantised model</p></div>
+<div class="tm-card next"><small>Next</small><p>Week 13 · Agents: Can it take actions, not just answer?</p></div>
+</div>
+
+<!-- END thread-map -->
+
+---
+
+# Today's Question
 
 So far, we have **made models that work**. Today we ask:
 
@@ -302,11 +331,13 @@ Every non-zero number fits the `1.xxx × 2ⁿ` pattern. But **zero does not**:
 0.0 = 1.? × 2^?       ← no values of ? can make this work
 ```
 
-FP32 handles this with a **special rule**: if all 8 exponent bits are `0`,
-the number is interpreted as **zero** (regardless of the mantissa).
+FP32 handles this with a **special rule**: when all 8 exponent bits are `0`,
+the "implicit leading one" trick is turned off:
 
-That's the *one* place the "implicit leading one" trick is turned off.
-You don't need to remember the detail — just know that zero is a special case.
+- exponent all `0` **and** mantissa all `0` → **±0** (the sign bit picks +0 or −0)
+- exponent all `0`, mantissa **non-zero** → a **subnormal**: a tiny number below `2⁻¹²⁶`
+
+You don't need to remember the detail — just know that zero (and the tiniest numbers) are a special case.
 
 ---
 
@@ -481,7 +512,7 @@ That's like saying *"I spent too much money."* You need the **itemized receipt**
 
 A **profiler** gives you that receipt.
 
-![w:920](images/week11/profile_loop.png)
+![w:720](images/week11/profile_loop.png)
 
 > *"Premature optimization is the root of all evil."* — Donald Knuth
 
@@ -491,7 +522,7 @@ A **profiler** gives you that receipt.
 
 Think of a restaurant kitchen:
 
-![w:780](images/week11/compute_vs_memory.png)
+![w:780](images/week11/compute_vs_memory.jpg)
 
 ---
 
@@ -513,7 +544,7 @@ Think of a restaurant kitchen:
 
 | Tool | What it tells you | Analogy |
 |:--|:--|:--|
-| `time.time()` | Total runtime | "The meal took 90 minutes" |
+| `time.perf_counter()` | Total runtime | "The meal took 90 minutes" |
 | `%%timeit` | Average over many runs | "85 ± 5 minutes per meal" |
 | `cProfile` | Time per **function** | "60 min on the main course" |
 | `line_profiler` | Time per **line** | "45 min just chopping onions" |
@@ -527,9 +558,9 @@ For first use: focus on `timeit` and `cProfile`. The other two are good to know 
 ```python
 import time
 
-start = time.time()
+start = time.perf_counter()
 model.predict(X_test)
-print(f"Took {time.time() - start:.3f} s")
+print(f"Took {time.perf_counter() - start:.3f} s")
 ```
 
 One run is noisy. Average many runs:
@@ -628,7 +659,7 @@ A 500 MB file ends up using **1.5 GB of RAM**. Every operation can secretly copy
 
 ```
 1. "Is my code slow?"
-   → time.time() or %%timeit
+   → time.perf_counter() or %%timeit
 
 2. "Which function is slow?"
    → cProfile.run('my_function()')
@@ -759,7 +790,7 @@ float arithmetic (or in special INT8 kernels that internally rescale). The
 
 # Quantization on a Number Line
 
-![w:920](images/week11/quantization_number_line.png)
+![w:740](images/week11/quantization_number_line.png)
 
 Many nearby FP32 values **snap to the same INT8 level**. You lose the fine
 detail between snap points, but the overall shape of the weight distribution
@@ -791,8 +822,9 @@ import torch.nn as nn
 model = MyModel()
 model.eval()
 
-# One line. That's it.
-quantized_model = torch.quantization.quantize_dynamic(
+# One line. (torch.quantization is a deprecated alias of torch.ao.quantization;
+# for new projects, see the torchao library.)
+quantized_model = torch.ao.quantization.quantize_dynamic(
     model,
     {nn.Linear},        # which layers to quantize
     dtype=torch.qint8,  # target precision
@@ -931,10 +963,11 @@ small "ONNX Runtime" library, **without ever installing PyTorch**.
 # ONNX in Code
 
 ```python
-# Export (3 lines)  — one-time, on your training machine
+# Export — one-time, on your training machine  (pip install onnx onnxscript)
 import torch
 dummy_input = torch.randn(1, 3, 32, 32)
-torch.onnx.export(model, dummy_input, "model.onnx")
+torch.onnx.export(model, dummy_input, "model.onnx",
+                  input_names=["image"], output_names=["logits"])
 
 # Run anywhere (3 lines) — no PyTorch needed at runtime
 import onnxruntime as ort
@@ -942,7 +975,9 @@ session = ort.InferenceSession("model.onnx")
 result = session.run(None, {"image": input_array})
 ```
 
-Bonus: ONNX Runtime auto-fuses operations, picks the best CPU/GPU kernels, and
+Name the input at export time — `session.run` looks it up by that name. Recent PyTorch's
+default exporter (`dynamo=True`) needs the `onnxscript` package.
+ONNX Runtime auto-fuses operations, picks the best CPU/GPU kernels, and
 exposes the same `quantize_dynamic` we saw in Part 5 — so the *same* `.onnx`
 file can be shrunk to INT8 without retouching the training code.
 
@@ -1016,7 +1051,7 @@ suffix** on a Hugging Face model name and know "it's already quantized, ready to
 | Name you'll see on Hugging Face | What it means |
 |:--|:--|
 | `llama-3-8b.Q4_K_M.gguf`         | GGUF file, 4-bit, for `llama.cpp` / Ollama / LM Studio |
-| `Llama-3-8B-Instruct-GPTQ`       | GPTQ-quantized, load via `transformers` + `auto-gptq` |
+| `Llama-3-8B-Instruct-GPTQ`       | GPTQ-quantized, load via `transformers` + `gptqmodel` (AutoGPTQ is archived) |
 | `Mistral-7B-Instruct-v0.2-AWQ`   | AWQ-quantized, served with vLLM / TGI |
 
 **Rule of thumb for this course:**
@@ -1035,7 +1070,7 @@ and trust that someone else did the quantization work correctly.
 
 # Pruning — Two Flavours
 
-![w:700](images/week11/pruning_edges_vs_nodes.png)
+![w:700](images/week11/pruning_edges_vs_nodes.jpg)
 
 A trained network has many weights near zero. Remove the unimportant ones and
 it keeps working — but *which* things do you remove?
@@ -1069,13 +1104,14 @@ prune.global_unstructured(
     amount=0.4,
 )
 
-# (b) Structured — drop entire output channels (rows) of a layer
+# (b) Structured — zero out entire output channels (rows) of a layer
 prune.ln_structured(model.fc1, name="weight", amount=0.3, n=2, dim=0)
 ```
 
 - `amount=0.4` = remove 40%.
 - `L1Unstructured` picks weights with the smallest absolute value.
-- `ln_structured(dim=0)` removes whole *rows* (= output neurons) of `fc1`.
+- `ln_structured(dim=0)` **masks** whole *rows* (output neurons) of `fc1` to zero — same
+  shape, so no speed-up until you slice those rows out into a smaller `nn.Linear`.
 
 > ▶ **Run now — Notebook 07: Pruning basics**
 > [Open in Colab](https://colab.research.google.com/github/nipunbatra/stt-ai-teaching/blob/master/lecture-demos/week11/colab-notebooks/07-pruning-basics.ipynb)
@@ -1086,7 +1122,7 @@ prune.ln_structured(model.fc1, name="weight", amount=0.3, n=2, dim=0)
 
 # Distillation — Teacher Trains Student
 
-![w:680](images/week11/distillation_soft_labels.png)
+![w:630](images/week11/distillation_soft_labels.jpg)
 
 A **big teacher** and a **small student** see the same input. The student is
 trained to match the teacher's **output probabilities**, not just the label:
@@ -1251,7 +1287,7 @@ For this course these are **recognition-level** — you should know they exist, 
 
 ```
 1. PROFILE first
-   → time.time(), %%timeit, cProfile
+   → time.perf_counter(), %%timeit, cProfile
    → find the actual bottleneck (it's never where you think)
 
 2. Fix the obvious things
@@ -1259,7 +1295,7 @@ For this course these are **recognition-level** — you should know they exist, 
    → batch your inputs
 
 3. Quantize
-   → torch.quantization.quantize_dynamic(...)
+   → torch.ao.quantization.quantize_dynamic(...)
    → or export to ONNX and quantize there
 
 4. MEASURE everything

@@ -109,6 +109,11 @@ The result is *very close* to `0.3`, but not exactly `0.3`.
 
 A 32-bit float is stored as a sign bit, an exponent, and a mantissa. We can
 peek at the bit pattern using Python's `struct` module.
+
+> Python's own `float` is actually **FP64** (1 sign, 11 exponent, **52** mantissa
+> bits) — that is what produced the result above. We show the **FP32** (23-bit
+> mantissa) version below only because it is shorter to read. In both formats
+> `0.1` is a repeating binary fraction, so it gets rounded.
 """
         ),
         code_cell(
@@ -1131,18 +1136,21 @@ pd.DataFrame(
 
 ## Step 3 — Structured pruning
 
-*Structured* pruning removes whole **rows** (output neurons) or **columns**
-(input connections) of a weight matrix, so the matrix is *literally* smaller
-afterwards. The matmul is smaller → real speedup on any hardware.
+*Structured* pruning targets whole **rows** (output neurons) or **columns**
+(input connections) of a weight matrix. Careful: `prune.ln_structured` only
+**masks** those rows to zero — the tensor keeps its shape, so there is **no
+speed-up by itself**. Because whole rows are zero, you *can* then physically
+slice them out into a smaller `nn.Linear`; that smaller matmul is what gives a
+real speedup on any hardware.
 
-We use `ln_structured` which ranks rows by their L2 norm and drops the 30%
-smallest.
+We use `ln_structured` which ranks rows by their L2 norm and zeroes (masks) the
+30% smallest.
 """
         ),
         code_cell(
             """structured_model = copy.deepcopy(model)
 
-# Drop 30% of the OUTPUT channels (rows) of fc1 — dim=0 means along rows
+# Mask (zero out) 30% of the OUTPUT channels (rows) of fc1 — dim=0 means along rows
 prune.ln_structured(
     structured_model.fc1,
     name="weight",
@@ -1458,7 +1466,7 @@ loads the digits dataset, and defines helpers used throughout the lab.
 """
         ),
         code_cell(
-            """%pip install -q onnx onnxruntime skl2onnx
+            """%pip install -q onnx onnxscript onnxruntime skl2onnx   # onnxscript: needed by torch.onnx.export in recent PyTorch
 """
         ),
         code_cell(
@@ -1509,8 +1517,9 @@ Three quick tasks to build intuition about how decimals are stored.
             """### Task A1 — Why is `0.1 + 0.2` not `0.3`?
 
 Run the cell. In the markdown cell after it, **write one or two sentences**
-explaining the printed result in your own words (hint: look back at the FP32
-slides — 23 bits of mantissa can't represent `0.1` exactly).
+explaining the printed result in your own words (hint: a Python `float` is
+FP64 — 52 stored mantissa bits, not FP32's 23 — but `0.1` is a repeating
+fraction in binary, so *no* finite number of bits can store it exactly).
 """
         ),
         code_cell(
@@ -1580,7 +1589,7 @@ Then run the check cell to see the maximum error.
     x = np.asarray(x, dtype=np.float32)
     # TODO — replace the three "None" lines
     scale   = None
-    q_int8  = None     # step 2 and 3 combined: round, cast to int8, clamp
+    q_int8  = None     # step 2 and 3 combined: round, clamp, cast to np.int8
     x_back  = None     # step 4: back to float
     return x_back, scale
 """
@@ -1591,12 +1600,21 @@ rng = np.random.default_rng(0)
 w   = rng.normal(0, 0.3, size=500).astype(np.float32)
 
 w_back, scale = fake_int8_quantize(w)
+w_back = np.asarray(w_back, dtype=np.float32)
 
 max_err = float(np.max(np.abs(w - w_back)))
 print(f"scale     : {scale:.6f}")
 print(f"max error : {max_err:.6f}")
 print(f"mean error: {float(np.mean(np.abs(w - w_back))):.6f}")
-assert max_err < 0.02, "error too large — did you forget to multiply back by the scale?"
+print(f"distinct values after quantization: {len(np.unique(w_back))}")
+
+# A real INT8 quantizer must snap every value onto a grid of integer * scale
+assert np.isclose(scale, np.max(np.abs(w)) / 127, rtol=1e-4), "scale should be max(|x|) / 127"
+levels = w_back / scale
+assert np.allclose(levels, np.round(levels), atol=1e-3), "values are not on the INT8 grid — did you round?"
+assert np.all(np.abs(np.round(levels)) <= 127), "integers must be clamped into [-127, 127]"
+assert len(np.unique(w_back)) <= 255, "more distinct values than INT8 can hold"
+assert max_err <= scale / 2 + 1e-6, "error bigger than scale/2 — did you forget to multiply back by the scale?"
 print("PASS")
 """
         ),

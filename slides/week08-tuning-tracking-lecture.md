@@ -10,10 +10,47 @@ math: mathjax
 
 # Tuning, AutoML & Experiment Tracking
 
-## Week 8: CS 203 - Software Tools and Techniques for AI
+## Week 8 · CS 203: Software Tools and Techniques for AI
 
 **Prof. Nipun Batra**
 *IIT Gandhinagar*
+
+
+<!-- BEGIN thread-map -->
+
+---
+
+<!-- _class: thread-slide -->
+
+# Where we are · Week 8 of 14
+
+<div class="thread-map">
+<div class="tm-parts"><span class="tm-part data" style="flex:5">Data</span><span class="tm-part models" style="flex:3">Models</span><span class="tm-part eng" style="flex:6">Engineering</span></div>
+<ol class="tm-track">
+<li class="done data"><b>1</b><span>Collect</span></li>
+<li class="done data"><b>2</b><span>Validate</span></li>
+<li class="done data"><b>3</b><span>Label</span></li>
+<li class="done data"><b>4</b><span>Label smarter</span></li>
+<li class="done data"><b>5</b><span>Augment</span></li>
+<li class="done models"><b>6</b><span>LLM APIs</span></li>
+<li class="done models"><b>7</b><span>Evaluate</span></li>
+<li class="now models"><b>8</b><span>Tune & track</span></li>
+<li class="next eng"><b>9</b><span>Git & tests</span></li>
+<li class="next eng"><b>10</b><span>Reproduce</span></li>
+<li class="next eng"><b>11</b><span>Drift</span></li>
+<li class="next eng"><b>12</b><span>Profile & shrink</span></li>
+<li class="next eng"><b>13</b><span>Agents</span></li>
+<li class="next eng"><b>14</b><span>Wrap-up</span></li>
+</ol>
+</div>
+
+<div class="tm-cards">
+<div class="tm-card q"><small>Today's question</small><p>Is this the best we can do, and can we prove it?</p></div>
+<div class="tm-card gain"><small>What our project gains today</small><p>A tuned model and a logged history of every run</p></div>
+<div class="tm-card next"><small>Next</small><p>Week 9 · Git & tests: Can a team change the code without breaking it?</p></div>
+</div>
+
+<!-- END thread-map -->
 
 ---
 
@@ -41,20 +78,6 @@ math: mathjax
 **Part 1 finds the best. Parts 2-3 make it trustworthy. Part 4 automates it all.**
 
 **Companion notebook**: [Week 8 Tuning & Tracking Notebook](../lecture-demos/week08/tuning_tracking_notebook.html)
-
----
-
-# Where We Are
-
-```
-Week 7:  Evaluate models properly    (CV, complexity, bias-variance)   ✓
-Week 8:  Tune, AutoML & track        ← you are here
-Week 9:  Version your CODE           (Git)
-Week 10: Version your ENVIRONMENT    (venv, Docker)
-Week 11: Automate everything         (CI/CD)
-Week 12: Ship it                     (APIs, demos)
-Week 13: Make it fast and small      (profiling, quantization)
-```
 
 ---
 
@@ -341,7 +364,7 @@ Back to gold mining: if drill #3 struck gold, wouldn't you drill **nearby** next
 
 Before we start searching, let's peek at what's hidden:
 
-![w:700](images/week08/distill_gold_gt.svg)
+![w:510](images/week08/distill_gold_gt.svg)
 
 This is the **true gold concentration** — but we don't know this! We can only discover it by drilling (evaluating hyperparameters).
 
@@ -381,7 +404,7 @@ This is typically a **Gaussian Process (GP)** — but any model that outputs mea
 
 Before any evaluations, we know nothing. Our map is a **flat guess with wide uncertainty**:
 
-![w:700](images/week08/distill_prior.svg)
+![w:590](images/week08/distill_prior.svg)
 
 - **Dark line**: our best guess (the mean) — flat, because we have no information
 - **Shaded band**: how unsure we are — wide everywhere
@@ -394,7 +417,7 @@ Before any evaluations, we know nothing. Our map is a **flat guess with wide unc
 
 After a few evaluations, the map **learns** the landscape:
 
-![w:700](images/week08/distill_posterior.svg)
+![w:500](images/week08/distill_posterior.svg)
 
 - Near drill sites: uncertainty **shrinks** (we know what's there)
 - Far from drill sites: uncertainty **stays wide** (unexplored territory)
@@ -598,11 +621,11 @@ It naturally balances explore vs exploit:
 
 EI is the most popular, but there are other strategies. **You don't need to memorize these** — just know they all balance explore vs exploit differently:
 
-- **Expected Improvement (EI)**: "How much better than my best could this be?" — *the default*
+- **Expected Improvement (EI)**: "How much better than my best could this be?" — *the usual choice with a GP*
 - **Upper Confidence Bound (UCB)**: "Be optimistic — assume the best case"
 - **Thompson Sampling**: "Imagine one possible world, pick the best point in it"
 
-**For this course**: EI works well and is the default in Optuna. That's all you need to know.
+**For this course**: GP + EI is the intuition. Optuna's default sampler is **TPE** (Tree-structured Parzen Estimator): same idea, a different model of "where is good", no GP.
 
 ---
 
@@ -860,7 +883,7 @@ The same BayesOpt idea works — we just can't visualize it. That's why we use *
 
 # Optuna: The Concept
 
-You define the knobs. Optuna picks smart values based on past trials.
+You define the knobs. Optuna picks smart values based on past trials (default sampler: TPE).
 
 | Gold mining concept | Optuna equivalent |
 |-----------------|---------------|
@@ -1017,7 +1040,7 @@ Tracking this manually in a spreadsheet breaks down after 10 runs.
 import trackio
 
 # 1. Start a run
-trackio.init(project="cs203-week08-demo", name="RandomForest",
+trackio.init(project="cs203-trackio-demo", name="RandomForest",
              config={"model": "RandomForest", "experiment": "model-comparison"})
 
 # 2. Log metrics
@@ -1045,7 +1068,7 @@ models = [
 ]
 
 for name, model in models:
-    trackio.init(project="cs203-week08-demo", name=name,
+    trackio.init(project="cs203-trackio-demo", name=name,
                  config={"model": name, "experiment": "model-comparison"})
 
     model.fit(X_train, y_train)
@@ -1064,7 +1087,7 @@ Each `log()` call is **non-blocking** — a background thread writes to SQLite.
 # Trackio: Logging a Hyperparameter Sweep
 
 ```python
-trackio.init(project="cs203-week08-demo", name="rf-n-estimators-sweep",
+trackio.init(project="cs203-trackio-demo", name="rf-n-estimators-sweep",
              config={"model": "RandomForest", "experiment": "n_estimators_sweep",
                      "max_depth": 10})
 
@@ -1091,7 +1114,7 @@ One run, 30 logged steps — the dashboard shows these as a **line chart**.
 
 ```python
 for lr in [0.01, 0.1, 0.5]:
-    trackio.init(project="cs203-week08-demo", name=f"gb-lr-{lr}",
+    trackio.init(project="cs203-trackio-demo", name=f"gb-lr-{lr}",
                  config={"model": "GradientBoosting", "experiment": "lr_comparison",
                          "learning_rate": lr})
 
@@ -1118,10 +1141,10 @@ Three runs with different LRs → dashboard **overlays** them for comparison.
 
 ```bash
 pip install trackio
-trackio show --project cs203-week08-demo
+trackio show --project cs203-trackio-demo
 ```
 
-![w:1100 center](images/week08/trackio_dashboard_runs.png)
+![w:750 center](images/week08/trackio_dashboard_runs.png)
 
 ---
 
@@ -1129,7 +1152,7 @@ trackio show --project cs203-week08-demo
 
 The dashboard **overlays all runs** so you can compare at a glance:
 
-![w:1100 center](images/week08/trackio_dashboard_charts.png)
+![w:790 center](images/week08/trackio_dashboard_charts.png)
 
 ---
 
@@ -1137,7 +1160,7 @@ The dashboard **overlays all runs** so you can compare at a glance:
 
 Click the **Runs** tab to see all configs and final metrics in a table:
 
-![w:1100 center](images/week08/trackio_dashboard_runs_table.png)
+![w:790 center](images/week08/trackio_dashboard_runs_table.png)
 
 ---
 
@@ -1148,10 +1171,10 @@ Click the **Runs** tab to see all configs and final metrics in a table:
 trackio list projects
 
 # List runs in a project
-trackio list runs --project cs203-week08-demo
+trackio list runs --project cs203-trackio-demo
 
 # Launch dashboard
-trackio show --project cs203-week08-demo
+trackio show --project cs203-trackio-demo
 ```
 
 > **Demo**: `./trackio_04_dashboard.sh`

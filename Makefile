@@ -36,7 +36,7 @@ dirs:
 # Pattern rule for PDF
 $(PDF_DIR)/%.pdf: $(SLIDES_DIR)/%.md $(THEME) | dirs
 	@echo "Building PDF: $< -> $@"
-	@npx marp $< -o $@ --pdf --allow-local-files --theme-set $(THEME)
+	@npx marp $< -o $@ --pdf --html --allow-local-files --theme-set $(THEME)
 
 # Pattern rule for HTML
 $(HTML_DIR)/%.html: $(SLIDES_DIR)/%.md $(THEME) | dirs
@@ -64,7 +64,7 @@ week%: dirs
 			echo "  HTML: $$f -> $(HTML_DIR)/$$name.html"; \
 			npx marp "$$f" -o "$(HTML_DIR)/$$name.html" --html --allow-local-files --theme-set $(THEME); \
 			echo "  PDF:  $$f -> $(PDF_DIR)/$$name.pdf"; \
-			npx marp "$$f" -o "$(PDF_DIR)/$$name.pdf" --pdf --allow-local-files --theme-set $(THEME) 2>/dev/null || echo "  (PDF skipped - needs Chrome)"; \
+			npx marp "$$f" -o "$(PDF_DIR)/$$name.pdf" --pdf --html --allow-local-files --theme-set $(THEME) 2>/dev/null || echo "  (PDF skipped - needs Chrome)"; \
 		fi \
 	done
 	@echo "✓ week$* done"

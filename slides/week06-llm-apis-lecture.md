@@ -10,10 +10,47 @@ math: mathjax
 
 # Foundation Models in Practice
 
-## Week 6: CS 203 - Software Tools and Techniques for AI
+## Week 6 · CS 203: Software Tools and Techniques for AI
 
 **Prof. Nipun Batra**
 *IIT Gandhinagar*
+
+
+<!-- BEGIN thread-map -->
+
+---
+
+<!-- _class: thread-slide -->
+
+# Where we are · Week 6 of 14
+
+<div class="thread-map">
+<div class="tm-parts"><span class="tm-part data" style="flex:5">Data</span><span class="tm-part models" style="flex:3">Models</span><span class="tm-part eng" style="flex:6">Engineering</span></div>
+<ol class="tm-track">
+<li class="done data"><b>1</b><span>Collect</span></li>
+<li class="done data"><b>2</b><span>Validate</span></li>
+<li class="done data"><b>3</b><span>Label</span></li>
+<li class="done data"><b>4</b><span>Label smarter</span></li>
+<li class="done data"><b>5</b><span>Augment</span></li>
+<li class="now models"><b>6</b><span>LLM APIs</span></li>
+<li class="next models"><b>7</b><span>Evaluate</span></li>
+<li class="next models"><b>8</b><span>Tune & track</span></li>
+<li class="next eng"><b>9</b><span>Git & tests</span></li>
+<li class="next eng"><b>10</b><span>Reproduce</span></li>
+<li class="next eng"><b>11</b><span>Drift</span></li>
+<li class="next eng"><b>12</b><span>Profile & shrink</span></li>
+<li class="next eng"><b>13</b><span>Agents</span></li>
+<li class="next eng"><b>14</b><span>Wrap-up</span></li>
+</ol>
+</div>
+
+<div class="tm-cards">
+<div class="tm-card q"><small>Today's question</small><p>Can a foundation model just do the task?</p></div>
+<div class="tm-card gain"><small>What our project gains today</small><p>An LLM baseline with structured (JSON) outputs</p></div>
+<div class="tm-card next"><small>Next</small><p>Week 7 · Evaluate: Is the model actually good, or did we get lucky?</p></div>
+</div>
+
+<!-- END thread-map -->
 
 ---
 
@@ -25,7 +62,7 @@ math: mathjax
 | Week 2 | Validated and cleaned the data | `pandas`, `great_expectations` |
 | Week 3 | Labeled movies for success/failure | Label Studio, annotation guides |
 | Week 4 | Optimized labeling (AL + weak supervision) | `modAL`, Snorkel |
-| Week 5 | Augmented the dataset | `imgaug`, `nlpaug`, `audiomentations` |
+| Week 5 | Augmented the dataset | `albumentations`, `nlpaug`, `audiomentations` |
 
 **5 weeks. 6+ libraries. Thousands of lines of code.**
 
@@ -66,11 +103,11 @@ You'd need to build **separate pipelines** for each:
 
 ```python
 from google import genai
-client = genai.Client(api_key="...")
+client = genai.Client()  # reads GEMINI_API_KEY from the environment
 
-# Task 1: Movie success prediction
+# Task 1: Features for a box-office model (not the number itself)
 client.models.generate_content(model=MODEL,
-    contents="Will this movie succeed? Budget: $200M, Genre: Action, Stars: A-list")
+    contents=f"Return genre and tone of this plot as JSON: {plot}")
 
 # Task 2: Poster object detection
 client.models.generate_content(model=MODEL,
@@ -85,13 +122,13 @@ client.models.generate_content(model=MODEL,
     contents=["Extract parties, dates, amounts as JSON.", contract_pdf])
 ```
 
-**Same model. Same API. Same 3 lines. All four tasks.**
+**Same model. Same API. All four tasks.** But LLMs are poor at numeric regression: let the LLM extract features (genre, sentiment), and a regular model (Week 7) predict the box-office number.
 
 ---
 
 # What Changed?
 
-![w:850](images/week06/effort_vs_foundation.png)
+![w:850](images/week06/effort_vs_foundation.jpg)
 
 ---
 
@@ -112,7 +149,7 @@ These models have seen so much data that they develop **general capabilities** -
 
 # One Model, Many Modalities
 
-<img src="images/week06/multimodal_capabilities.png" width="700" style="display: block; margin: 0 auto;">
+<img src="images/week06/multimodal_capabilities.jpg" width="700" style="display: block; margin: 0 auto;">
 
 Text, images, audio, video, code -- **a single model** understands and generates across all of them.
 
@@ -127,7 +164,7 @@ Text, images, audio, video, code -- **a single model** understands and generates
 - They're expensive at scale. Your **active learning** intuition -- knowing when a few examples beat brute force -- applies directly.
 - They work best combined with your data. **Augmentation** + LLMs = even better.
 
-<img src="images/week06/llm_pipeline_integration.png" width="650" style="display: block; margin: 0 auto;">
+<img src="images/week06/llm_pipeline_integration.jpg" width="450" style="display: block; margin: 0 auto;">
 
 The pipeline skills you built are **more relevant than ever** -- the tools just got more powerful.
 
@@ -135,7 +172,7 @@ The pipeline skills you built are **more relevant than ever** -- the tools just 
 
 # Today: Hands-On with Gemini API
 
-We'll use Google's **Gemini 2.0 Flash** -- a multimodal model you can call for free.
+We'll use Google's **Gemini Flash** (`gemini-flash-latest`) -- multimodal, with a free tier.
 
 | Capability | What We'll Do |
 |------------|---------------|
@@ -155,15 +192,14 @@ We'll use Google's **Gemini 2.0 Flash** -- a multimodal model you can call for f
 
 ```python
 from google import genai
-import os
 
-client = genai.Client(api_key=os.environ['GEMINI_API_KEY'])
-MODEL = "gemini-2.0-flash"
+client = genai.Client()  # reads GEMINI_API_KEY from env (never hard-code keys)
+MODEL = "gemini-flash-latest"  # alias for the current Flash model
 ```
 
 ```bash
 pip install google-genai pillow
-export GEMINI_API_KEY='your-key-here'
+export GEMINI_API_KEY='your-key-here'   # on Colab: use Secrets (key icon)
 ```
 
 **First call:**
@@ -258,7 +294,7 @@ response = client.models.generate_content(
 print(response.text)
 ```
 
-<img src="images/week06/vision_capabilities.png" width="600" style="display: block; margin: 0 auto;">
+<img src="images/week06/vision_capabilities.jpg" width="600" style="display: block; margin: 0 auto;">
 
 ---
 
@@ -342,8 +378,9 @@ Files need processing time. See notebook for wait loop.
 # Temperature
 
 ```python
-# Deterministic - same output every time
-config = {"temperature": 0}
+# Most repeatable - NOT guaranteed identical (batching/hardware
+# nondeterminism); set "seed" where supported and cache results
+config = {"temperature": 0, "seed": 42}
 
 # Creative - varied outputs
 config = {"temperature": 1.0}
@@ -355,29 +392,29 @@ config = {"temperature": 1.0}
 | 0.7 | General tasks |
 | 1.0+ | Creative writing |
 
-<img src="images/week06/temperature_sampling.png" width="550" style="display: block; margin: 0 auto;">
+<img src="images/week06/temperature_sampling.jpg" width="550" style="display: block; margin: 0 auto;">
 
 ---
 
 # Structured JSON Output
 
 ```python
+from typing import Literal
 from pydantic import BaseModel
 
-class Person(BaseModel):
-    name: str
-    age: int
+class Review(BaseModel):
+    sentiment: Literal["Positive", "Negative", "Neutral"]  # enum, not a hint
+    confidence: float
 
 response = client.models.generate_content(
     model=MODEL,
-    contents="Extract: Sarah is 34 years old",
-    config={
-        "response_mime_type": "application/json",
-        "response_schema": Person
-    }
-)
-# Guaranteed valid JSON matching schema
+    contents="Classify: 'Great acting, dull plot.'",
+    config={"response_mime_type": "application/json",
+            "response_schema": Review})
+review = response.parsed  # a Review object: review.sentiment, review.confidence
 ```
+
+The API constrains output to the schema. "Return JSON" in a prompt is only a request; `Field(description=...)` is only a hint.
 
 ---
 
@@ -391,7 +428,7 @@ response = client.models.generate_content(
 
 4. **Chain of thought**: "Let's solve step by step"
 
-<img src="images/week06/prompt_engineering_concept.png" width="500" style="display: block; margin: 0 auto;">
+<img src="images/week06/prompt_engineering_concept.jpg" width="500" style="display: block; margin: 0 auto;">
 
 ---
 
@@ -408,13 +445,11 @@ response = client.models.generate_content(
 | 3-4 | Data Labeling | Auto-label 10-100x faster |
 | 5 | Augmentation | Generate paraphrases |
 
-**Batch labeling** - 50 items in one API call:
+**Batch labeling** - many items in one call, matched **by id** (never by position):
 ```python
-prompt = f"""Classify each as Positive/Negative/Neutral:
-1. {reviews[0]}
-2. {reviews[1]}
-...
-Return JSON array."""
+items = [{"id": i, "text": r} for i, r in enumerate(reviews)]
+prompt = f"Label each as Positive/Negative/Neutral. Return [{{id, sentiment}}]: {items}"
+# parse JSON (or response_schema=list[Item]) -> {id: label}; check every id came back
 ```
 
 **Text augmentation** - generate variations:
@@ -426,10 +461,10 @@ prompt = f'Generate 3 paraphrases of: "{text}"'
 
 # Cost and Rate Limits
 
-**Free tier**: 15 requests/minute, 1M tokens/day
+**Free tier**: exists, with per-minute and per-day limits that change -- check [ai.google.dev/pricing](https://ai.google.dev/pricing). Over the limit → **HTTP 429**: wait and retry with exponential backoff (2s, 4s, 8s...).
 
 **Cost tips:**
-- Use `gemini-2.0-flash` (fast, cheap) vs `gemini-2.0-pro`
+- Use `gemini-flash-latest` (fast, cheap); `gemini-pro-latest` only when you need it
 - Batch multiple items per request
 - Keep prompts concise
 - Cache identical requests

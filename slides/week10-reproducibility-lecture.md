@@ -393,7 +393,7 @@ Before shipping containers, moving cargo was chaos — different ports, differen
 
 The shipping container standardized everything: **pack once, ship anywhere.**
 
-<img src="images/week10/docker_concepts.png" width="700" style="display: block; margin: 0 auto;">
+<img src="images/week10/docker_concepts.jpg" width="700" style="display: block; margin: 0 auto;">
 
 Docker does the same for software. Don't send the equipment list — **send the whole studio, soundproofing included.**
 

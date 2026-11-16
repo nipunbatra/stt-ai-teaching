@@ -20,7 +20,7 @@ X_train, X_test, y_train, y_test = train_test_split(
     digits.data, digits.target, test_size=0.2, random_state=42)
 
 for lr in [0.01, 0.1, 0.5]:
-    trackio.init(project="cs203-week08-demo", name=f"lr-{lr}",
+    trackio.init(project="cs203-trackio-demo", name=f"lr-{lr}",
                  space_id="nipunbatra/cs203-week08-demo",
                  group="lr-sweep",
                  config={"model": "GradientBoosting", "learning_rate": lr})

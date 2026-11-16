@@ -10,12 +10,49 @@ math: mathjax
 
 # Model Evaluation
 
-## Week 7: CS 203 - Software Tools and Techniques for AI
+## Week 7 · CS 203: Software Tools and Techniques for AI
 
 **Estimating Model Performance · Model Complexity · Cross-Validation**
 
 **Prof. Nipun Batra**
 *IIT Gandhinagar*
+
+
+<!-- BEGIN thread-map -->
+
+---
+
+<!-- _class: thread-slide -->
+
+# Where we are · Week 7 of 14
+
+<div class="thread-map">
+<div class="tm-parts"><span class="tm-part data" style="flex:5">Data</span><span class="tm-part models" style="flex:3">Models</span><span class="tm-part eng" style="flex:6">Engineering</span></div>
+<ol class="tm-track">
+<li class="done data"><b>1</b><span>Collect</span></li>
+<li class="done data"><b>2</b><span>Validate</span></li>
+<li class="done data"><b>3</b><span>Label</span></li>
+<li class="done data"><b>4</b><span>Label smarter</span></li>
+<li class="done data"><b>5</b><span>Augment</span></li>
+<li class="done models"><b>6</b><span>LLM APIs</span></li>
+<li class="now models"><b>7</b><span>Evaluate</span></li>
+<li class="next models"><b>8</b><span>Tune & track</span></li>
+<li class="next eng"><b>9</b><span>Git & tests</span></li>
+<li class="next eng"><b>10</b><span>Reproduce</span></li>
+<li class="next eng"><b>11</b><span>Drift</span></li>
+<li class="next eng"><b>12</b><span>Profile & shrink</span></li>
+<li class="next eng"><b>13</b><span>Agents</span></li>
+<li class="next eng"><b>14</b><span>Wrap-up</span></li>
+</ol>
+</div>
+
+<div class="tm-cards">
+<div class="tm-card q"><small>Today's question</small><p>Is the model actually good, or did we get lucky?</p></div>
+<div class="tm-card gain"><small>What our project gains today</small><p>A trustworthy cross-validated score with its spread</p></div>
+<div class="tm-card next"><small>Next</small><p>Week 8 · Tune & track: Is this the best we can do, and can we prove it?</p></div>
+</div>
+
+<!-- END thread-map -->
 
 ---
 
@@ -27,12 +64,6 @@ math: mathjax
 | 6 | Used foundation models (LLM APIs, multimodal AI) |
 
 **We have clean, labeled, augmented data and models. Now what?**
-
-```
-Data (Weeks 1-5)  →  Models (Weeks 6-8)  →  Engineering (Weeks 9-13)
-                         ↑
-                    You are here
-```
 
 **This week**: How do we know if a model is good? How do we trust a number like "92% accuracy"?
 
@@ -112,17 +143,17 @@ We assume our data points are **i.i.d.**: **independent and identically distribu
 # i.i.d. in Code: Sampling from a Distribution
 
 ```python
-import torch
+import numpy as np
+rng = np.random.default_rng(0)
 
-# The "true" distribution (unknown in real life, we define it here)
-D = torch.distributions.Normal(loc=5.0, std=2.0)
-
+# The "true" distribution D = Normal(mean 5, std 2)
+# (unknown in real life, we define it here)
 # Draw i.i.d. samples — each draw is independent, same distribution
-sample1 = D.sample((100,))  # 100 training samples
-sample2 = D.sample((50,))   # 50 test samples
+sample1 = rng.normal(loc=5.0, scale=2.0, size=100)  # 100 training samples
+sample2 = rng.normal(loc=5.0, scale=2.0, size=50)   # 50 test samples
 
-print(f"Training mean: {sample1.mean():.2f}")  # ≈ 5.0
-print(f"Test mean:     {sample2.mean():.2f}")  # ≈ 5.0
+print(f"Training mean: {sample1.mean():.2f}")  # 5.16 (≈ 5.0)
+print(f"Test mean:     {sample2.mean():.2f}")  # 5.05 (≈ 5.0)
 ```
 
 Both sets are drawn from the **same** $D$. This is why we can use training data to learn patterns that apply to test data.
@@ -331,7 +362,7 @@ Every model has **knobs** that control how flexible it is:
 
 # Polynomial Fits: Degree 1, 3, and 15
 
-![w:800](images/week07/polynomial_complexity.png)
+![w:800](images/week07/polynomial_complexity.jpg)
 
 **Degree 1**: Misses the curve entirely (**underfitting**)
 **Degree 3**: Captures the pattern, ignores noise (**good fit**)
@@ -394,7 +425,7 @@ As complexity increases: **training error always goes down**, but **test error g
 
 # Bias-Variance Tradeoff
 
-![w:600](images/week07/bias_variance_curve.png)
+![w:600](images/week07/bias_variance_curve.jpg)
 
 $$\text{Total Error} = \text{Bias}^2 + \text{Variance} + \text{Irreducible Noise}$$
 
@@ -454,7 +485,7 @@ Validation set (20%) → choose best hyperparameters
 Test set       (20%) → final one-time evaluation
 ```
 
-![w:650](images/week07/train_validate_test.png)
+![w:650](images/week07/train_validate_test.jpg)
 
 **The test set is a sealed envelope.** Open it once, at the end.
 
@@ -653,7 +684,7 @@ How? Separate samples by class, then deal them round-robin into folds.
 
 # Stratified K-Fold: From Scratch (Diagram)
 
-![w:900](images/week07/stratified_kfold_scratch.png)
+![w:730](images/week07/stratified_kfold_scratch.png)
 
 **Key idea**: Separate by class → shuffle within each class → deal round-robin into K folds.
 Each fold preserves the original class ratio.
@@ -695,7 +726,7 @@ skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 scores = cross_val_score(model, X, y, cv=skf)
 
 # Option 2: It's already the default for classifiers!
-scores = cross_val_score(model, X, y, cv=5)  # stratified automatically
+scores = cross_val_score(model, X, y, cv=5)  # stratified automatically (but NOT shuffled)
 ```
 
 **Why did we implement it from scratch?** So you understand *what* stratification does and *why* it matters — not just how to call it.
@@ -728,12 +759,13 @@ for train_idx, test_idx in tscv.split(X_stock):
 ```
 
 ```
-Train: [0..38]    → Test: [39..65]
-Train: [0..65]    → Test: [66..98]
-Train: [0..98]    → Test: [99..131]
-Train: [0..131]   → Test: [132..164]
-Train: [0..164]   → Test: [165..197]
+Train: [0..80]    → Test: [81..158]
+Train: [0..158]   → Test: [159..236]
+Train: [0..236]   → Test: [237..314]
+Train: [0..314]   → Test: [315..392]
+Train: [0..392]   → Test: [393..470]
 ```
+<small>Real output for the 471-day `X_stock` on the next slide.</small>
 
 **Training window grows. Always: past predicts future.**
 
@@ -742,22 +774,22 @@ Train: [0..164]   → Test: [165..197]
 # Time Series Example: Stock Prices
 
 ```python
-# Simple stock prediction: will tomorrow be up or down?
-np.random.seed(42)
-prices = np.cumsum(np.random.randn(200)) + 100  # random walk
-returns = np.diff(prices)
-X_stock = returns[:-1].reshape(-1, 1)  # today's return
-y_stock = (returns[1:] > 0).astype(int)  # tomorrow up?
+rng = np.random.default_rng(0)
+price = 100 + np.cumsum(rng.normal(0, 1, 500))            # random walk: unpredictable
+ma20 = np.convolve(price, np.ones(20) / 20, mode="valid")  # 20-day average
+t = np.arange(19, 490)
+X_stock = np.column_stack([price[t], ma20[t - 19]])        # today's price, 20-day avg
+y_stock = (price[t + 10] > price[t]).astype(int)           # up over next 10 days?
 
-# WRONG: random split
-wrong_cv = cross_val_score(model, X_stock, y_stock, cv=5)
-
-# RIGHT: time series split
-right_cv = cross_val_score(model, X_stock, y_stock,
-                           cv=TimeSeriesSplit(n_splits=5))
-print(f"Random CV:      {wrong_cv.mean():.3f}  ← optimistic!")
-print(f"TimeSeries CV:  {right_cv.mean():.3f}  ← realistic")
+model = RandomForestClassifier(random_state=0)
+wrong = cross_val_score(model, X_stock, y_stock,                    # shuffled KFold
+                        cv=KFold(n_splits=5, shuffle=True, random_state=0))
+right = cross_val_score(model, X_stock, y_stock, cv=TimeSeriesSplit(n_splits=5))
+print(f"Shuffled KFold:  {wrong.mean():.3f}")   # 0.786  ← optimistic!
+print(f"TimeSeriesSplit: {right.mean():.3f}")   # 0.479  ← ≈ chance, the truth
 ```
+
+Shuffling puts day t±1 (nearly the same features, overlapping 10-day label) in train.
 
 > Notebook Section 10: Run both CV types on stock data and see the difference.
 

@@ -266,7 +266,7 @@ Create a Dockerfile:
 
 ```bash
 $ cat > Dockerfile << 'EOF'
-FROM python:3.10-slim
+FROM python:3.12-slim
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
@@ -295,7 +295,7 @@ Explore inside the container:
 ```bash
 $ docker run -it movie-predictor /bin/bash
 >> root@abc123:/app# python --version
->> Python 3.10.x
+>> Python 3.12.x
 >> root@abc123:/app# exit
 ```
 

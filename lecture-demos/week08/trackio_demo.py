@@ -5,12 +5,12 @@ Clears old data and runs all 5 demo scripts in sequence.
 
 Usage:
     python trackio_demo.py
-    trackio show --project cs203-week08-demo
+    trackio show --project cs203-trackio-demo
 """
 from pathlib import Path
 import subprocess, sys
 
-PROJECT = "cs203-week08-demo"
+PROJECT = "cs203-trackio-demo"
 
 # ── Clean slate ──
 cache_dir = Path.home() / ".cache" / "huggingface" / "trackio"

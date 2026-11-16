@@ -37,7 +37,7 @@ jobs:
           for f in slides/*.md; do
             filename=$(basename "$f" .md)
             echo "Building HTML: $f"
-            npx marp "$f" -o "html/${filename}.html" --allow-local-files --theme-set slides/iitgn-modern.css
+            npx marp "$f" -o "html/${filename}.html" --html --allow-local-files --theme-set slides/iitgn-modern.css
           done
           cp -r slides/images html/
 
@@ -50,7 +50,7 @@ jobs:
           ls slides/*.md | xargs -P 4 -I {} sh -c '
             filename=$(basename "{}" .md)
             echo "Building PDF: {}"
-            npx marp "{}" -o "pdf/${filename}.pdf" --allow-local-files --theme-set slides/iitgn-modern.css || echo "Warning: PDF build failed for {}"
+            npx marp "{}" -o "pdf/${filename}.pdf" --pdf --html --allow-local-files --theme-set slides/iitgn-modern.css || echo "Warning: PDF build failed for {}"
           '
 
       - name: Setup Quarto

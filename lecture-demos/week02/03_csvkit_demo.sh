@@ -160,9 +160,10 @@ echo ""
 echo "=== csvclean: Check for Issues ==="
 echo ""
 
-# Dry run - check for problems
+# csvkit 2.x: enable checks explicitly (-a = all checks).
+# Clean rows go to stdout, errors (with line numbers) go to stderr.
 echo "--- Check for structural issues ---"
-csvclean -n movies.csv 2>&1 || echo "(no issues found)"
+csvclean -a movies.csv > /dev/null && echo "(no issues found)"
 
 # =============================================================================
 # PART 9: Combined Pipeline

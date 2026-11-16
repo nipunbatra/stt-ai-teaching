@@ -60,7 +60,7 @@ def nb_agents() -> list[dict]:
         markdown_cell(
             """# Building AI Agents from Scratch with Gemma 4
 
-> **Week 12 Lab** — CS 203: Software Tools and Techniques for AI
+> **Week 13 Lab** — CS 203: Software Tools and Techniques for AI
 
 ## What is an agent?
 
@@ -78,7 +78,7 @@ An **agent** = LLM + tools + a loop.
 
 By the end of this notebook you will have:
 
-1. Loaded **Gemma 4 E2B** (a 2B-parameter open model) on a free Colab T4 GPU
+1. Loaded **Gemma 4 E2B** (an open model with ≈2B *effective* parameters) on a free Colab T4 GPU
 2. Made it answer a simple question (standard LLM usage)
 3. Defined **four tools** (calculator, weather, unit converter, course notes)
 4. Watched the model **choose** the right tool and use it
@@ -98,13 +98,15 @@ By the end of this notebook you will have:
 
 We need two key packages:
 - **`transformers`** — Hugging Face's library for loading and running LLMs
-- **`bitsandbytes`** — enables 4-bit quantization so Gemma 4 fits on a free T4 GPU (remember Week 11!)
+- **`bitsandbytes`** — enables 4-bit quantization so Gemma 4 fits on a free T4 GPU (remember Week 12!)
 
 This cell takes ~1 minute.
 """
         ),
         code_cell(
-            """!pip install -U transformers accelerate bitsandbytes -q
+            """# transformers is pinned: Gemma 4 support and processor.parse_response() arrived in 5.5.0,
+# and this notebook was written against 5.5.x (newer 5.x releases should also work).
+!pip install -q "transformers==5.5.4" accelerate bitsandbytes
 """
         ),
         code_cell(
@@ -126,17 +128,17 @@ if torch.cuda.is_available():
 
 ### What is Gemma 4 E2B?
 
-[**Gemma 4 E2B**](https://huggingface.co/google/gemma-4-e2b-it) is a 2-billion parameter open model from Google, released under the Apache 2.0 license. The **"E2B"** means it's part of the efficient model family, and **"it"** means it's instruction-tuned (trained to follow instructions and have conversations).
+[**Gemma 4 E2B**](https://huggingface.co/google/gemma-4-e2b-it) is an open model from Google with **≈2B effective parameters** (more if you count its large embedding tables — check the model card), released under the Apache 2.0 license. The **"E2B"** means it's part of the efficient model family, and **"it"** means it's instruction-tuned (trained to follow instructions and have conversations).
 
 Most importantly for us: Gemma 4 has **native tool-calling support** — it was trained to output structured JSON tool calls, not just free-form text. This makes it ideal for building agents.
 
 ### Why 4-bit quantization?
 
-At full precision (FP16), Gemma 4 E2B needs ~4 GB of VRAM. With **4-bit quantization** (using `bitsandbytes`), we cut that to ~1.5 GB — well within the free T4's 15 GB.
+With **4-bit quantization** (using `bitsandbytes`), each weight takes roughly a quarter of its FP16 size, so the model fits comfortably within the free T4's ~15 GB. Don't trust round numbers from slides — **measure**: the loading cell below prints `torch.cuda.max_memory_allocated()`.
 
-If you did Week 11, this is the same idea: represent each weight with fewer bits to shrink the model. We use the `nf4` (NormalFloat4) format with double quantization for the best quality-size tradeoff.
+If you did Week 12, this is the same idea: represent each weight with fewer bits to shrink the model. We use the `nf4` (NormalFloat4) format with double quantization for the best quality-size tradeoff.
 
-This cell takes ~60 seconds the first time (downloading ~1.5 GB) and ~15 seconds on subsequent runs (loading from cache).
+This cell takes a minute or two the first time (downloading the weights) and is much faster on later runs (loading from cache).
 """
         ),
         code_cell(
@@ -156,6 +158,8 @@ model = AutoModelForCausalLM.from_pretrained(
     device_map="auto",
 )
 print("Model loaded!")
+if torch.cuda.is_available():
+    print(f"Peak GPU memory so far: {torch.cuda.max_memory_allocated() / 1e9:.2f} GB")
 """
         ),
         markdown_cell(
@@ -172,7 +176,7 @@ This function wraps a lot of boilerplate into one call. Here's what each part do
 1. **`apply_chat_template`** — converts our Python list of messages (user, assistant, tool) into the specific token format Gemma 4 expects. When we pass `tools=...`, it also injects the tool descriptions into the prompt so the model knows what's available.
 2. **`model.generate`** — runs the model and produces output tokens.
 3. **Decode** — converts tokens back to text. We decode twice: once *with* special tokens (for parsing tool calls) and once *without* (for clean display).
-4. **`parse_response`** — extracts structured tool calls from the raw output, if any. This is Gemma 4's built-in parser that turns the model's JSON output into a Python dict.
+4. **`parse_response`** — extracts structured tool calls from the raw output, if any. This is Gemma 4's built-in parser that turns the model's JSON output into a Python dict. It needs a recent `transformers` (≥ 5.5); if it is missing we fall back to the plain decoded text (no tool calls).
 """
         ),
         code_cell(
@@ -192,7 +196,11 @@ This function wraps a lot of boilerplate into one call. Here's what each part do
     gen_ids = output[0][inputs.input_ids.shape[-1]:]
     raw = processor.decode(gen_ids, skip_special_tokens=False)
     text = processor.decode(gen_ids, skip_special_tokens=True)
-    parsed = processor.parse_response(raw)
+    try:
+        parsed = processor.parse_response(raw)   # needs transformers >= 5.5
+    except (AttributeError, ValueError) as e:     # older/newer API: fall back to plain text
+        print(f"[parse_response unavailable: {e}] — returning plain text, no tool calls")
+        parsed = {"role": "assistant", "content": text}
     return {"raw": raw, "text": text, "parsed": parsed}
 """
         ),
@@ -269,14 +277,43 @@ Think of it like a restaurant menu: the diner (model) reads the menu (schema) an
 """
         ),
         code_cell(
-            """# Part 1: The actual function
+            """import ast
+import math
+import operator
+
+# Part 1: The actual function — a tiny SAFE calculator.
+# We never call eval() on model output. Instead we parse the expression into a
+# syntax tree and only allow numbers, + - * / % **, and a few math functions.
+SAFE_FUNCS  = {"sqrt": math.sqrt, "log": math.log, "exp": math.exp,
+               "sin": math.sin, "cos": math.cos}
+SAFE_CONSTS = {"pi": math.pi, "e": math.e}
+BIN_OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
+           ast.Div: operator.truediv, ast.Mod: operator.mod, ast.Pow: operator.pow}
+UNARY_OPS = {ast.UAdd: operator.pos, ast.USub: operator.neg}
+
+
+def _eval(node):
+    if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+        return node.value
+    if isinstance(node, ast.Name) and node.id in SAFE_CONSTS:
+        return SAFE_CONSTS[node.id]
+    if isinstance(node, ast.BinOp) and type(node.op) in BIN_OPS:
+        left, right = _eval(node.left), _eval(node.right)
+        if isinstance(node.op, ast.Pow) and (abs(right) > 100 or abs(left) > 1e100):
+            raise ValueError("number too large")      # stop 9**9**9-style hangs
+        return BIN_OPS[type(node.op)](left, right)
+    if isinstance(node, ast.UnaryOp) and type(node.op) in UNARY_OPS:
+        return UNARY_OPS[type(node.op)](_eval(node.operand))
+    if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+            and node.func.id in SAFE_FUNCS and not node.keywords):
+        return SAFE_FUNCS[node.func.id](*[_eval(arg) for arg in node.args])
+    raise ValueError(f"'{type(node).__name__}' is not allowed")   # names, attributes, imports, ...
+
+
 def calculate(expression: str) -> str:
-    \"\"\"Evaluate a math expression. Only allows numbers and basic operators.\"\"\"
-    allowed = set("0123456789+-*/.(). ")
-    if not all(c in allowed for c in expression):
-        return "Error: only numbers and +-*/() are allowed"
+    \"\"\"Safely evaluate a math expression: numbers, + - * / % ** (), sqrt, log, exp, sin, cos, pi, e.\"\"\"
     try:
-        return str(round(eval(expression), 10))
+        return str(round(_eval(ast.parse(expression, mode="eval").body), 10))
     except Exception as e:
         return f"Error: {e}"
 
@@ -286,7 +323,7 @@ calculator_tool = {
     "type": "function",
     "function": {
         "name": "calculate",
-        "description": "Evaluate a mathematical expression. Use Python syntax: + - * / ** () sqrt() etc. Examples: '4729 * 8314', '(50 + 30) / 4', '144 ** 0.5'",
+        "description": "Evaluate a mathematical expression. Supports numbers, + - * / % ** (), sqrt(), log(), exp(), sin(), cos(), and the constants pi and e. Examples: '4729 * 8314', '(50 + 30) / 4', 'sqrt(144)'",
         "parameters": {
             "type": "object",
             "properties": {
@@ -302,7 +339,8 @@ calculator_tool = {
 
 # Quick test: does the function work?
 print(calculate("4729 * 8314"))
-print(calculate("144 ** 0.5"))
+print(calculate("sqrt(144)"))
+print(calculate("__import__('os').system('ls')"))   # rejected — not a math expression
 """
         ),
         markdown_cell(
@@ -360,7 +398,7 @@ print(f"\\nFinal answer: {final['text']}")
 """
         ),
         markdown_cell(
-            """The model now gives the **exact** answer: 39,317,006.
+            """The model now gives the **exact** answer: 39,316,906.
 
 ### What just happened — step by step
 
@@ -370,12 +408,12 @@ Let's slow down and really understand the message flow:
 messages = [
   {"role": "user",      "content": [{"type": "text", "text": "..."}]}                  # ① You ask
   {"role": "assistant", "content": [...], "tool_calls": [{"function": {...}}]}          # ② Model requests
-  {"role": "tool",      "content": [{"type": "text", "text": "39317006"}], "name": …}  # ③ You execute
+  {"role": "tool",      "content": [{"type": "text", "text": "39316906"}], "name": …}  # ③ You execute
   # Now the model sees all three messages and writes a final answer                    # ④ Model responds
 ]
 ```
 
-This is the **entire mechanism** behind function calling. Every agent — Claude Code, ChatGPT with browsing, Google Assistant — works this way. The rest of this notebook is just making it more powerful.
+This is the **entire mechanism** behind function calling. Every agent — Claude Code, a chat assistant calling its web-search tool, Google Assistant — works this way. The rest of this notebook is just making it more powerful.
 
 ---
 
@@ -488,21 +526,21 @@ print("Converter tool OK:", convert_units(100, "celsius", "fahrenheit"))
 def search_notes(query: str) -> str:
     \"\"\"Search CS 203 course topics by keyword.\"\"\"
     topics = {
-        "data drift":     "Week 10: detecting distribution shift with KS test, PSI, chi-squared test",
-        "profiling":      "Week 11: cProfile, timeit, finding bottlenecks in ML code",
-        "quantization":   "Week 11: INT8 / FP16, dynamic quantization, ONNX, model compression",
-        "pruning":        "Week 11: unstructured and structured pruning, removing weights",
-        "distillation":   "Week 11: teacher-student training, soft labels, knowledge transfer",
+        "data drift":     "Week 11: detecting distribution shift with KS test, PSI, chi-squared test",
+        "profiling":      "Week 12: cProfile, timeit, finding bottlenecks in ML code",
+        "quantization":   "Week 12: INT8 / FP16, dynamic quantization, ONNX, model compression",
+        "pruning":        "Week 12: unstructured and structured pruning, removing weights",
+        "distillation":   "Week 12: teacher-student training, soft labels, knowledge transfer",
         "docker":         "Week 10: containerization, Dockerfiles, reproducible environments",
-        "fastapi":        "Week 12: building REST APIs, Pydantic validation, /predict endpoints",
-        "agents":         "Week 12: tool calling, Gemma 4, the agent loop, function calling",
-        "git":            "Week 9: version control, commits, branches, merge conflicts",
-        "experiment tracking": "Week 8: MLflow, Weights & Biases, hyperparameter tuning",
+        "labeling":       "Week 3: annotation tasks, label quality, inter-annotator agreement",
+        "agents":         "Week 13: tool calling, Gemma 4, the agent loop, function calling",
+        "git":            "Week 9: version control, branches, merge conflicts, pytest, GitHub Actions",
+        "experiment tracking": "Week 8: hyperparameter tuning, Trackio / MLflow / W&B",
         "cross validation":    "Week 7: k-fold CV, train/val/test splits, bias-variance tradeoff",
-        "gradio":         "Week 12: building demo UIs for ML models, share=True for public link",
-        "streamlit":      "Week 12: building dashboard-style ML apps with Python",
-        "batching":       "Week 11: processing multiple inputs at once for throughput",
-        "onnx":           "Week 11: portable model format, export once run anywhere",
+        "augmentation":   "Week 5: data augmentation for images, text, audio",
+        "llm apis":       "Week 6: calling foundation-model APIs, prompting, structured output",
+        "batching":       "Week 12: processing multiple inputs at once for throughput",
+        "onnx":           "Week 12: portable model format, export once run anywhere",
     }
     query_lower = query.lower()
     matches = {k: v for k, v in topics.items() if query_lower in k or query_lower in v.lower()}
@@ -597,6 +635,7 @@ repeat (up to max_steps):
 
     for each tool_call in response:
         result = execute(tool_call)         ← YOUR code runs
+                                            (errors → {"error": ...}, never a crash)
         append result to messages
 
     go back to top of loop                  ← model sees the result
@@ -651,11 +690,16 @@ That's the entire architecture. Let's implement it:
             if verbose:
                 print(f"  Tool call: {name}({json.dumps(args)})")
 
-            # Execute the function
-            if name in tool_functions:
+            # Execute the function — a bad tool call must never crash the loop.
+            # Errors go back to the model as {"error": ...} so it can retry.
+            try:
+                if isinstance(args, str):                  # some parsers return JSON text
+                    args = json.loads(args)
+                if name not in tool_functions:
+                    raise KeyError(f"unknown tool '{name}'")
                 tool_result = tool_functions[name](**args)
-            else:
-                tool_result = f"Error: unknown tool '{name}'"
+            except Exception as e:                         # bad JSON, wrong args, tool crash
+                tool_result = json.dumps({"error": f"{type(e).__name__}: {e}"})
 
             if verbose:
                 print(f"  Result:    {tool_result}")
@@ -838,7 +882,7 @@ Our `max_steps=5` parameter is the simplest guardrail. Real-world agents also ne
 |:--|:--|:--|
 | **Infinite loop** | Agent keeps calling tools forever | `max_steps` parameter |
 | **Wrong tool** | Agent calls `delete_file` when it meant `read_file` | Require user confirmation for dangerous tools |
-| **Hallucinated args** | `get_weather("Narnia")` | Validate arguments before execution |
+| **Hallucinated args** | `get_weather("Narnia")` | Validate arguments; return `{"error": ...}` to the model instead of crashing |
 | **Cost explosion** | Agent makes 1000 API calls | Budget / rate limiting |
 
 ### Reflection questions

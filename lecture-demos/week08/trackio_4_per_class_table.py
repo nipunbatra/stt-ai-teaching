@@ -34,7 +34,7 @@ def digit_to_rgb(flat_pixels, scale=2):
 
 
 # ── Per-class accuracy table ──
-trackio.init(project="cs203-week08-demo", name="per-class-breakdown",
+trackio.init(project="cs203-trackio-demo", name="per-class-breakdown",
              space_id="nipunbatra/cs203-week08-demo",
              config={"model": "RandomForest", "experiment": "analysis"})
 

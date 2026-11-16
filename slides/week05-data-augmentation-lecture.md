@@ -14,6 +14,43 @@ math: mathjax
 **Prof. Nipun Batra**
 *IIT Gandhinagar*
 
+
+<!-- BEGIN thread-map -->
+
+---
+
+<!-- _class: thread-slide -->
+
+# Where we are · Week 5 of 14
+
+<div class="thread-map">
+<div class="tm-parts"><span class="tm-part data" style="flex:5">Data</span><span class="tm-part models" style="flex:3">Models</span><span class="tm-part eng" style="flex:6">Engineering</span></div>
+<ol class="tm-track">
+<li class="done data"><b>1</b><span>Collect</span></li>
+<li class="done data"><b>2</b><span>Validate</span></li>
+<li class="done data"><b>3</b><span>Label</span></li>
+<li class="done data"><b>4</b><span>Label smarter</span></li>
+<li class="now data"><b>5</b><span>Augment</span></li>
+<li class="next models"><b>6</b><span>LLM APIs</span></li>
+<li class="next models"><b>7</b><span>Evaluate</span></li>
+<li class="next models"><b>8</b><span>Tune & track</span></li>
+<li class="next eng"><b>9</b><span>Git & tests</span></li>
+<li class="next eng"><b>10</b><span>Reproduce</span></li>
+<li class="next eng"><b>11</b><span>Drift</span></li>
+<li class="next eng"><b>12</b><span>Profile & shrink</span></li>
+<li class="next eng"><b>13</b><span>Agents</span></li>
+<li class="next eng"><b>14</b><span>Wrap-up</span></li>
+</ol>
+</div>
+
+<div class="tm-cards">
+<div class="tm-card q"><small>Today's question</small><p>Can we get more training data for free?</p></div>
+<div class="tm-card gain"><small>What our project gains today</small><p>An augmented training split (never the test split)</p></div>
+<div class="tm-card next"><small>Next</small><p>Week 6 · LLM APIs: Can a foundation model just do the task?</p></div>
+</div>
+
+<!-- END thread-map -->
+
 ---
 
 <!-- _class: lead -->
@@ -44,7 +81,7 @@ math: mathjax
 
 # The Problem & Solution
 
-![w:750](images/week05/data_multiplier_effect.png)
+![w:750](images/week05/data_multiplier_effect.jpg)
 
 **Key Rule**: Only use transforms that **preserve the label**!
 
@@ -52,7 +89,7 @@ math: mathjax
 
 # What is Data Augmentation?
 
-![w:750](images/week05/cat_augmentation_example.png)
+![w:750](images/week05/cat_augmentation_example.jpg)
 
 **1 image → 8 training examples** (all still clearly a cat!)
 
@@ -60,7 +97,7 @@ math: mathjax
 
 # The Invariance Problem
 
-![w:750](images/week05/brain_invariance_gemini.png)
+![w:750](images/week05/brain_invariance_gemini.jpg)
 
 **Human vision** is naturally invariant to rotation, lighting, position.
 **Neural networks** must learn this invariance from data → augmentation helps!
@@ -69,7 +106,7 @@ math: mathjax
 
 # You Already Use Augmentation Daily!
 
-![w:750](images/week05/instagram_filters_analogy.png)
+![w:750](images/week05/instagram_filters_analogy.jpg)
 
 Instagram filters = color augmentation. Your brain still recognizes the scene!
 
@@ -77,7 +114,7 @@ Instagram filters = color augmentation. Your brain still recognizes the scene!
 
 # MNIST: 1 Digit → 10 Training Examples
 
-![w:750](images/week05/digit_augmentation_examples.png)
+![w:750](images/week05/digit_augmentation_examples.jpg)
 
 Each transform simulates real-world variation (tilted writing, different pens, lighting, etc.)
 
@@ -85,15 +122,15 @@ Each transform simulates real-world variation (tilted writing, different pens, l
 
 # Published Results: Augmentation Works!
 
-**CIFAR-10 Test Error Rates** (lower is better):
+**CIFAR-10 Test Error Rates** (lower is better; rows use different backbones):
 
 | Method | Error Rate | Improvement |
 |--------|-----------|-------------|
 | Baseline (no augmentation) | ~6.3% | - |
 | + Basic augmentation (flip, crop) | ~4.5% | 1.8% |
 | + Cutout | 2.56% | 3.7% |
-| + AutoAugment | 1.48% | 4.8% |
-| + RICAP | **2.19%** | 4.1% |
+| + RICAP | 2.19% | 4.1% |
+| + AutoAugment | **1.48%** | 4.8% |
 
 **ImageNet Top-1 Error**: AutoAugment achieves 16.5% (vs ~23% baseline)
 
@@ -103,7 +140,7 @@ Source: [Shorten & Khoshgoftaar, "A Survey on Image Data Augmentation" (2019)](h
 
 # Why Augmentation Reduces Overfitting
 
-![w:750](images/week05/overfitting_decision_boundary.png)
+![w:750](images/week05/overfitting_decision_boundary.jpg)
 
 **Without augmentation**: Complex boundary fits training data tightly (memorization)
 **With augmentation**: Smooth boundary generalizes better
@@ -132,7 +169,7 @@ Source: [Shorten & Khoshgoftaar, "A Survey on Image Data Augmentation" (2019)](h
 
 # Geometric Transforms
 
-![w:750](images/week05/geometric_transforms.png)
+![w:750](images/week05/geometric_transforms.jpg)
 
 Rotation, flip, translation, scaling, cropping - all preserve the label!
 
@@ -140,7 +177,7 @@ Rotation, flip, translation, scaling, cropping - all preserve the label!
 
 # Color/Intensity Transforms
 
-![w:750](images/week05/color_transforms.png)
+![w:750](images/week05/color_transforms.jpg)
 
 Brightness, contrast, inversion - simulates different lighting conditions
 
@@ -148,7 +185,7 @@ Brightness, contrast, inversion - simulates different lighting conditions
 
 # Elastic Deformation
 
-![w:750](images/week05/elastic_deformation_explained.png)
+![w:750](images/week05/elastic_deformation_explained.jpg)
 
 **How it works**: Apply smooth random displacement to a grid overlay. From Simard et al. (2003).
 
@@ -156,7 +193,7 @@ Brightness, contrast, inversion - simulates different lighting conditions
 
 # Weather Augmentation
 
-![w:750](images/week05/weather_augmentation_gemini.png)
+![w:750](images/week05/weather_augmentation_gemini.jpg)
 
 **Critical for autonomous vehicles** - must work in all weather!
 
@@ -164,15 +201,16 @@ Brightness, contrast, inversion - simulates different lighting conditions
 
 # The "b vs d" Problem
 
-![w:700](images/week05/bad_augmentation_6_vs_9.png)
+![w:680](images/week05/bad_augmentation_6_vs_9.jpg)
 
+A horizontal flip turns "b" into "d"; rotating a "6" by 180° makes a "9" (a vertical flip gives a mirrored 9).
 **Critical Rule**: Only augment if the transformation preserves the label!
 
 ---
 
 # Good vs Bad Augmentation
 
-![w:750](images/week05/good_vs_bad_augmentation.png)
+![w:750](images/week05/good_vs_bad_augmentation.jpg)
 
 **Always ask**: Does this transformation change what the image represents?
 
@@ -180,7 +218,7 @@ Brightness, contrast, inversion - simulates different lighting conditions
 
 # Noise Augmentation
 
-![w:750](images/week05/noise_augmentation.png)
+![w:750](images/week05/noise_augmentation.jpg)
 
 Trains model to be robust to sensor noise and image compression
 
@@ -188,7 +226,7 @@ Trains model to be robust to sensor noise and image compression
 
 # Blur Augmentation
 
-![w:750](images/week05/blur_augmentation.png)
+![w:750](images/week05/blur_augmentation.jpg)
 
 Light blur is OK, heavy blur loses information!
 
@@ -196,7 +234,7 @@ Light blur is OK, heavy blur loses information!
 
 # Advanced: Cutout
 
-![w:700](images/week05/cutout_example.png)
+![w:700](images/week05/cutout_example.jpg)
 
 **Idea**: Randomly mask patches → forces model to use ALL features, not just one
 
@@ -204,7 +242,7 @@ Light blur is OK, heavy blur loses information!
 
 # Advanced: Mixup
 
-![w:750](images/week05/mixup_example.png)
+![w:750](images/week05/mixup_example.jpg)
 
 **Idea**: Blend two images AND their labels → smoother decision boundaries
 
@@ -212,7 +250,7 @@ Light blur is OK, heavy blur loses information!
 
 # Advanced: CutMix
 
-![w:750](images/week05/cutmix_explained.png)
+![w:750](images/week05/cutmix_explained.jpg)
 
 **Idea**: Cut & paste regions + mix labels proportionally to area
 
@@ -247,13 +285,13 @@ mixed_label = area_ratio * label_A + (1 - area_ratio) * label_B
 
 # Augmentation by Task: Overview
 
-![w:800](images/week05/task_augmentation_grid.png)
+![w:800](images/week05/task_augmentation_grid.jpg)
 
 ---
 
 # Object Detection: Transform BBoxes Too!
 
-![w:750](images/week05/object_detection_augmentation.png)
+![w:750](images/week05/object_detection_augmentation.jpg)
 
 **Critical**: Bounding box coordinates must transform with the image!
 
@@ -287,7 +325,7 @@ augmented = transform(
 
 # Segmentation: Transform Masks Too!
 
-![w:750](images/week05/segmentation_augmentation.png)
+![w:750](images/week05/segmentation_augmentation.jpg)
 
 **Rule**: Apply EXACT same transform to image AND mask!
 
@@ -315,7 +353,7 @@ aug_mask = augmented['mask']  # Same transform applied!
 
 # NER: Protect Entity Tokens!
 
-![w:750](images/week05/ner_augmentation.png)
+![w:750](images/week05/ner_augmentation.jpg)
 
 **Never replace or modify named entity tokens!**
 
@@ -333,7 +371,7 @@ aug = naw.SynonymAug(
 )
 
 text = "John Smith works at Google in New York."
-augmented = aug.augment(text)
+augmented = aug.augment(text)[0]  # augment() returns a list
 # "John Smith is employed at Google in New York."  ← Entities preserved!
 ```
 
@@ -343,7 +381,7 @@ augmented = aug.augment(text)
 
 # Pose Estimation: Transform Keypoints
 
-![w:750](images/week05/pose_estimation_keypoints.png)
+![w:750](images/week05/pose_estimation_keypoints.jpg)
 
 **Left/right keypoints must swap labels on horizontal flip!**
 
@@ -379,7 +417,7 @@ Albumentations handles keypoint transformation, but you must relabel left/right!
 transform = A.Compose([
     A.Perspective(scale=(0.02, 0.05), p=0.3),  # Very mild
     A.RandomBrightnessContrast(brightness_limit=0.1, p=0.3),
-    A.GaussNoise(var_limit=(5, 15), p=0.2),  # Light noise
+    A.GaussNoise(std_range=(0.01, 0.02), p=0.2),  # Light noise (Albumentations 2.x)
 ])
 ```
 
@@ -410,7 +448,7 @@ augmented = transform(image=image)['image']
 
 # The Augmentation Pipeline
 
-![w:800](images/week05/augmentation_pipeline_gemini.png)
+![w:800](images/week05/augmentation_pipeline_gemini.jpg)
 
 Each transform is applied with probability `p` - stochastic augmentation!
 
@@ -418,7 +456,7 @@ Each transform is applied with probability `p` - stochastic augmentation!
 
 # Medical Imaging: Be VERY Careful!
 
-![w:750](images/week05/medical_chest_xray_danger.png)
+![w:750](images/week05/medical_chest_xray_danger.jpg)
 
 **Flipping a chest X-ray puts the heart on the wrong side!**
 
@@ -459,7 +497,7 @@ Each transform is applied with probability `p` - stochastic augmentation!
 |-------------|-------|------|
 | Horizontal flip | ✓ Yes | Dogs/cats can face either direction |
 | Vertical flip | ✗ No | Dogs/cats don't hang upside down |
-| 180° rotation | ✗ No | Same as vertical flip |
+| 180° rotation | ✗ No | Upside-down animals (and turns a 6 into a 9) |
 | Color jitter | ✓ Yes | Dogs/cats exist in all lighting |
 | Grayscale | ✓ Yes | Shape matters more than color |
 
@@ -487,7 +525,7 @@ Each transform is applied with probability `p` - stochastic augmentation!
 
 # Text Augmentation Examples
 
-![w:750](images/week05/text_augmentation_examples.png)
+![w:750](images/week05/text_augmentation_examples.jpg)
 
 ---
 
@@ -507,14 +545,14 @@ import nlpaug.augmenter.word as naw
 
 aug = naw.SynonymAug(aug_src='wordnet')
 text = "The movie was fantastic"
-augmented = aug.augment(text)  # "The film was fantastic"
+augmented = aug.augment(text)[0]  # list → str: "The film was fantastic"
 ```
 
 ---
 
 # Back-Translation
 
-**Idea**: Translate to another language and back
+**Idea**: Translate to another language and back -- translation models rephrase naturally
 
 ```
 English:  "I love machine learning"
@@ -524,16 +562,16 @@ German:   "Ich liebe maschinelles Lernen"
 English:  "I love automated learning"  ← Natural variation!
 ```
 
-**Why it works**: Translation models rephrase naturally
-
 ```python
-from transformers import pipeline
+from transformers import MarianMTModel, MarianTokenizer  # ~300 MB per model
 
-en_de = pipeline("translation", model="Helsinki-NLP/opus-mt-en-de")
-de_en = pipeline("translation", model="Helsinki-NLP/opus-mt-de-en")
+def translate(text, name):
+    tok = MarianTokenizer.from_pretrained(name)
+    out = MarianMTModel.from_pretrained(name).generate(**tok([text], return_tensors="pt"))
+    return tok.decode(out[0], skip_special_tokens=True)
 
-german = en_de("I love this movie")[0]['translation_text']
-back = de_en(german)[0]['translation_text']
+german = translate("I love this movie", "Helsinki-NLP/opus-mt-en-de")
+back = translate(german, "Helsinki-NLP/opus-mt-de-en")
 ```
 
 ---
@@ -649,7 +687,7 @@ Text: "The model achieved 95% accuracy on the test set."
 
 **SpecAugment** masks parts of the spectrogram during training:
 
-![w:750](images/week05/specaugment_example.png)
+![w:750](images/week05/specaugment_example.jpg)
 
 **Used by Google's speech recognition and Wav2Vec** - simple but very effective!
 
@@ -715,7 +753,7 @@ augmented = augment(samples=audio, sample_rate=sr)
 
 # The Golden Rule
 
-![w:750](images/week05/golden_rule_augmentation.png)
+![w:750](images/week05/golden_rule_augmentation.jpg)
 
 Test your pipeline: Generate 100 samples, label them yourself. If accuracy < 95%, too strong!
 
@@ -766,7 +804,7 @@ A.Rotate(limit=15, p=0.3)
 
 # RandAugment: Automatic Selection
 
-![w:700](images/week05/randaugment_example.png)
+![w:700](images/week05/randaugment_example.jpg)
 
 **Idea**: Randomly pick N augmentations with magnitude M
 
@@ -782,7 +820,7 @@ Simple, effective, widely used!
 
 # Test-Time Augmentation (TTA)
 
-![w:750](images/week05/tta_diagram.png)
+![w:750](images/week05/tta_diagram.jpg)
 
 **Benefit**: +1-2% accuracy | **Cost**: N× slower inference
 
@@ -818,6 +856,8 @@ val_transform = A.Compose([])  # No random augmentation!
 ```
 
 **Why?** Validation must measure performance on the REAL data distribution.
+
+**Split first, then augment only the training split.** Augmenting before splitting puts near-copies of test images into train (leakage).
 
 **Note**: TTA is different - it's a deliberate inference technique where you average predictions from multiple augmented views of the SAME image.
 
@@ -862,12 +902,12 @@ val_transform = A.Compose([])  # No random augmentation!
 
 | Notebook | Topic | Key Learning |
 |----------|-------|--------------|
-| `augmentation_impact_cifar10_mlx.ipynb` | Image Classification | See 10%+ accuracy gain (fast on Mac!) |
+| `augmentation_impact_cifar10.ipynb` | Image Classification | See 10%+ accuracy gain (Colab) |
 | `text_augmentation_demo.ipynb` | NLP | EDA, back-translation |
 | `audio_augmentation_demo.ipynb` | Speech/Audio | SpecAugment visualization |
 | `object_detection_augmentation_demo.ipynb` | Object Detection | Bbox transformation |
 
-All in `lecture-demos/week05/`. **MLX version runs 5-10× faster on Apple Silicon!**
+All in `lecture-demos/week05/`. *Apple-silicon Mac? Try the faster `_mlx` version.*
 
 ---
 
@@ -884,7 +924,7 @@ python augmentation_demo_app.py
 - Sample images pre-loaded (cat, MNIST digit, shapes)
 - Interactive sliders for all augmentation types
 - Batch mode: generate 9 random augmentations
-- Dangerous transforms demo (flip digit 6 → 9)
+- Dangerous transforms demo (rotate digit 6 by 180° → 9)
 
 ---
 
@@ -966,7 +1006,7 @@ augmented = augment(samples=audio, sample_rate=16000)
    - Same data, different views → better generalization
 
 2. **Preserve the label**
-   - Flip a cat? Still a cat. Flip a "6"? Now it's a "9"!
+   - Flip a cat? Still a cat. Rotate a "6" by 180°? Now it's a "9"!
 
 3. **Domain-specific choices matter**
    - Images: geometric + color
@@ -989,7 +1029,7 @@ augmented = augment(samples=audio, sample_rate=16000)
 
 | Notebook | What it covers |
 |----------|---------------|
-| `augmentation_impact_cifar10_mlx.ipynb` | Fast training comparison (MLX) |
+| `augmentation_impact_cifar10.ipynb` | Training comparison (PyTorch) |
 | `text_augmentation_demo.ipynb` | EDA, back-translation, NER-safe augmentation |
 | `audio_augmentation_demo.ipynb` | Time/frequency transforms, SpecAugment |
 | `object_detection_augmentation_demo.ipynb` | Bbox transformation with Albumentations |

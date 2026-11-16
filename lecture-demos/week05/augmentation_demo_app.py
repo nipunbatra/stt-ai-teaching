@@ -195,7 +195,8 @@ with gr.Blocks(title="Data Augmentation Demo") as demo:
 
             Some augmentations can **change the meaning** of an image!
 
-            **Try it**: Select the digit "6" and apply vertical flip → it becomes "9"!
+            **Try it**: Select the digit "6" and apply a 180° rotation → it becomes a "9"!
+            (A vertical flip gives a mirror-image "9"; a horizontal flip leaves it a mirrored "6".)
             """)
 
             with gr.Row():
@@ -208,8 +209,8 @@ with gr.Blocks(title="Data Augmentation Demo") as demo:
                 danger_output = gr.Image(type="pil", label="After")
 
             with gr.Row():
-                danger_vflip = gr.Checkbox(label="Vertical Flip", value=True)
-                danger_rotate = gr.Checkbox(label="180° Rotation", value=False)
+                danger_vflip = gr.Checkbox(label="Vertical Flip", value=False)
+                danger_rotate = gr.Checkbox(label="180° Rotation", value=True)
 
             danger_btn = gr.Button("Apply Dangerous Transform", variant="stop", size="lg")
 

@@ -1,5 +1,5 @@
 # 1. Start with Python + Linux
-FROM python:3.10-slim
+FROM python:3.12-slim
 
 # 2. Create a workspace folder
 WORKDIR /app

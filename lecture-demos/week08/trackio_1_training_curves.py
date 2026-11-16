@@ -17,7 +17,7 @@ digits = load_digits()
 X_train, X_test, y_train, y_test = train_test_split(
     digits.data, digits.target, test_size=0.2, random_state=42)
 
-trackio.init(project="cs203-week08-demo", name="gb-training",
+trackio.init(project="cs203-trackio-demo", name="gb-training",
              space_id="nipunbatra/cs203-week08-demo",
              config={"model": "GradientBoosting", "lr": 0.1, "max_depth": 3})
 

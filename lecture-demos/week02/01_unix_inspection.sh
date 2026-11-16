@@ -18,8 +18,8 @@ file movie.json
 
 # Check encoding specifically
 echo ""
-echo "--- With MIME type ---"
-file -i movies.csv
+echo "--- Encoding (portable: works on macOS and Linux) ---"
+file --mime-encoding movies.csv
 
 # =============================================================================
 # PART 2: wc - Word count (lines, words, bytes)
