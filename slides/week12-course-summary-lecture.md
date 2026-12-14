@@ -1,6 +1,6 @@
 ---
 marp: true
-theme: iitgn-modern
+theme: lecture-hall
 paginate: true
 ---
 
@@ -266,6 +266,8 @@ Augmentation  TrackIO       FastAPI       ONNX
 You don't need all of these for every project. But you need to know they exist so you can pick the right tool for the job.
 
 ---
+
+<!-- _class: tight -->
 
 # The Minimum Viable ML Project
 

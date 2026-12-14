@@ -1,6 +1,6 @@
 ---
 marp: true
-theme: iitgn-modern
+theme: lecture-hall
 paginate: true
 math: mathjax
 ---
@@ -141,6 +141,8 @@ model.fit(X_train, y_train)   # then training learns the parameters
 **The entire lecture is about choosing hyperparameters wisely.**
 
 ---
+
+<!-- _class: tight -->
 
 # Motivating Example: Which Polynomial Degree?
 
@@ -294,6 +296,8 @@ In 1D: grid evaluates at fixed intervals and can **miss the peak entirely** if i
 
 ---
 
+<!-- _class: tight -->
+
 # Why Random Beats Grid in 2D
 
 In 2D, the waste becomes dramatic:
@@ -305,6 +309,8 @@ Grid only explores **5 unique values** of the important parameter (repeating eac
 **Key insight** (Bergstra & Bengio, 2012): Not all hyperparameters matter equally. Grid wastes evaluations varying unimportant parameters.
 
 ---
+
+<!-- _class: tight -->
 
 # Random Search in Code
 
@@ -359,6 +365,8 @@ Back to gold mining: if drill #3 struck gold, wouldn't you drill **nearby** next
 *Based on: [Exploring Bayesian Optimization](https://distill.pub/2020/bayesian-optimization/) (Agnihotri & Batra, Distill, 2020)*
 
 ---
+
+<!-- _class: tight -->
 
 # The Gold Field: What's Really Underground
 
@@ -448,67 +456,67 @@ This is the same GP/model with uncertainty, but we ask: *"Where do I know the le
 
 # Active Learning: Iteration 0
 
-![w:600](images/week08/distill_al_0.png)
+![w:840](images/week08/distill_al_0.png)
 
-With just 2 initial samples, uncertainty is wide everywhere. AL picks the point with the **widest band**.
+The shaded band shows uncertainty. **Where is it widest?** The red dot marks the next query.
 
 ---
 
 # Active Learning: Iteration 1
 
-![w:600](images/week08/distill_al_1.png)
+![w:840](images/week08/distill_al_1.png)
 
 ---
 
 # Active Learning: Iteration 2
 
-![w:600](images/week08/distill_al_2.png)
+![w:840](images/week08/distill_al_2.png)
 
 ---
 
 # Active Learning: Iteration 3
 
-![w:600](images/week08/distill_al_3.png)
+![w:840](images/week08/distill_al_3.png)
 
 ---
 
 # Active Learning: Iteration 4
 
-![w:600](images/week08/distill_al_4.png)
+![w:840](images/week08/distill_al_4.png)
 
 ---
 
 # Active Learning: Iteration 5
 
-![w:600](images/week08/distill_al_5.png)
+![w:840](images/week08/distill_al_5.png)
 
-Uncertainty is **evenly reduced** — AL spreads samples across the domain.
+Which gaps still have **high uncertainty**?
 
 ---
 
 # Active Learning: Iteration 6
 
-![w:600](images/week08/distill_al_6.png)
+![w:840](images/week08/distill_al_6.png)
 
 ---
 
 # Active Learning: Iteration 7
 
-![w:600](images/week08/distill_al_7.png)
+![w:840](images/week08/distill_al_7.png)
 
 ---
 
 # Active Learning: Iteration 8
 
-![w:600](images/week08/distill_al_8.png)
+![w:840](images/week08/distill_al_8.png)
 
 ---
 
 # Active Learning: Iteration 9
 
-![w:600](images/week08/distill_al_9.png)
+![w:840](images/week08/distill_al_9.png)
 
-After 10 samples, AL knows the function well **everywhere** — but spent samples in boring flat regions too. **If we only cared about the peak, those samples were wasted!**
+The samples cover both peaks and flat regions. Would we make the same choices if we only wanted the maximum?
 
 ---
 
@@ -631,7 +639,7 @@ EI is the most popular, but there are other strategies. **You don't need to memo
 
 # BayesOpt in Action: Iteration 0
 
-![w:600](images/week08/distill_ei_0.png)
+![w:900](images/week08/distill_ei_0.png)
 
 **Top**: GP posterior with initial observations. **Bottom**: EI — the peak shows **where to drill next**.
 
@@ -639,19 +647,19 @@ EI is the most popular, but there are other strategies. **You don't need to memo
 
 # BayesOpt: Iteration 1
 
-![w:600](images/week08/distill_ei_1.png)
+![w:900](images/week08/distill_ei_1.png)
 
 ---
 
 # BayesOpt: Iteration 2
 
-![w:600](images/week08/distill_ei_2.png)
+![w:900](images/week08/distill_ei_2.png)
 
 ---
 
 # BayesOpt: Iteration 3
 
-![w:600](images/week08/distill_ei_3.png)
+![w:900](images/week08/distill_ei_3.png)
 
 After 3 drills, the map is **zeroing in** on the rich vein. EI shifts to unexplored areas.
 
@@ -659,39 +667,39 @@ After 3 drills, the map is **zeroing in** on the rich vein. EI shifts to unexplo
 
 # BayesOpt: Iteration 4
 
-![w:600](images/week08/distill_ei_4.png)
+![w:900](images/week08/distill_ei_4.png)
 
 ---
 
 # BayesOpt: Iteration 5
 
-![w:600](images/week08/distill_ei_5.png)
+![w:900](images/week08/distill_ei_5.png)
 
 ---
 
 # BayesOpt: Iteration 6
 
-![w:600](images/week08/distill_ei_6.png)
+![w:900](images/week08/distill_ei_6.png)
 
 ---
 
 # BayesOpt: Iteration 7
 
-![w:600](images/week08/distill_ei_7.png)
+![w:900](images/week08/distill_ei_7.png)
 
 ---
 
 # BayesOpt: Iteration 8
 
-![w:600](images/week08/distill_ei_8.png)
+![w:900](images/week08/distill_ei_8.png)
 
 ---
 
 # BayesOpt: Iteration 9
 
-![w:600](images/week08/distill_ei_9.png)
+![w:900](images/week08/distill_ei_9.png)
 
-After 9 drills, we've **found the richest deposit**! The map closely matches reality near the peak. EI is nearly zero — we're confident we've found the best.
+The search has concentrated near the highest observed value. Low expected improvement depends on the fitted model and its uncertainty.
 
 ---
 
@@ -703,61 +711,61 @@ After 9 drills, we've **found the richest deposit**! The map closely matches rea
 
 # AL vs BayesOpt: Iteration 0
 
-![w:900](images/week08/al_vs_bo_0.png)
+![w:1160](images/week08/al_vs_bo_0.png)
 
 ---
 
 # AL vs BayesOpt: Iteration 1
 
-![w:900](images/week08/al_vs_bo_1.png)
+![w:1160](images/week08/al_vs_bo_1.png)
 
 ---
 
 # AL vs BayesOpt: Iteration 2
 
-![w:900](images/week08/al_vs_bo_2.png)
+![w:1160](images/week08/al_vs_bo_2.png)
 
 ---
 
 # AL vs BayesOpt: Iteration 3
 
-![w:900](images/week08/al_vs_bo_3.png)
+![w:1160](images/week08/al_vs_bo_3.png)
 
 ---
 
 # AL vs BayesOpt: Iteration 4
 
-![w:900](images/week08/al_vs_bo_4.png)
+![w:1160](images/week08/al_vs_bo_4.png)
 
 ---
 
 # AL vs BayesOpt: Iteration 5
 
-![w:900](images/week08/al_vs_bo_5.png)
+![w:1160](images/week08/al_vs_bo_5.png)
 
 ---
 
 # AL vs BayesOpt: Iteration 6
 
-![w:900](images/week08/al_vs_bo_6.png)
+![w:1160](images/week08/al_vs_bo_6.png)
 
 ---
 
 # AL vs BayesOpt: Iteration 7
 
-![w:900](images/week08/al_vs_bo_7.png)
+![w:1160](images/week08/al_vs_bo_7.png)
 
 ---
 
 # AL vs BayesOpt: Iteration 8
 
-![w:900](images/week08/al_vs_bo_8.png)
+![w:1160](images/week08/al_vs_bo_8.png)
 
 ---
 
 # AL vs BayesOpt: Iteration 9
 
-![w:900](images/week08/al_vs_bo_9.png)
+![w:1160](images/week08/al_vs_bo_9.png)
 
 ---
 
@@ -769,9 +777,9 @@ After 9 drills, we've **found the richest deposit**! The map closely matches rea
 | Spreads samples **evenly** | Focuses samples **near the peak** |
 | Great for **labeling data** | Great for **tuning hyperparameters** |
 
-**After 9 samples each:**
-- AL knows the whole function but wasted samples in boring flat regions
-- BayesOpt found the maximum quickly but doesn't know the flat regions
+**After the same number of iterations**
+- AL sampled across the domain, including flat regions
+- BayesOpt concentrated samples near the best values it found
 
 **The connection**: smart data labeling (Weeks 4-5) uses the **same math** as smart hyperparameter tuning!
 
@@ -799,7 +807,7 @@ Real tuning has **multiple hyperparameters** — like searching a 2D gold field:
 
 # BayesOpt in 2D: Iteration 0
 
-![w:500](images/week08/distill_ei3d_0.png)
+![w:980](images/week08/distill_ei3d_0.png)
 
 The map and EI work the same way in 2D — just harder to visualize.
 
@@ -807,57 +815,57 @@ The map and EI work the same way in 2D — just harder to visualize.
 
 # BayesOpt in 2D: Iteration 1
 
-![w:500](images/week08/distill_ei3d_1.png)
+![w:980](images/week08/distill_ei3d_1.png)
 
 ---
 
 # BayesOpt in 2D: Iteration 2
 
-![w:500](images/week08/distill_ei3d_2.png)
+![w:980](images/week08/distill_ei3d_2.png)
 
 ---
 
 # BayesOpt in 2D: Iteration 3
 
-![w:500](images/week08/distill_ei3d_3.png)
+![w:980](images/week08/distill_ei3d_3.png)
 
 ---
 
 # BayesOpt in 2D: Iteration 4
 
-![w:500](images/week08/distill_ei3d_4.png)
+![w:980](images/week08/distill_ei3d_4.png)
 
 ---
 
 # BayesOpt in 2D: Iteration 5
 
-![w:500](images/week08/distill_ei3d_5.png)
+![w:980](images/week08/distill_ei3d_5.png)
 
 ---
 
 # BayesOpt in 2D: Iteration 6
 
-![w:500](images/week08/distill_ei3d_6.png)
+![w:980](images/week08/distill_ei3d_6.png)
 
 ---
 
 # BayesOpt in 2D: Iteration 7
 
-![w:500](images/week08/distill_ei3d_7.png)
+![w:980](images/week08/distill_ei3d_7.png)
 
 ---
 
 # BayesOpt in 2D: Iteration 8
 
-![w:500](images/week08/distill_ei3d_8.png)
+![w:980](images/week08/distill_ei3d_8.png)
 
 ---
 
 # BayesOpt in 2D: Iteration 9
 
-![w:500](images/week08/distill_ei3d_9.png)
+![w:980](images/week08/distill_ei3d_9.png)
 
-After 9 drills, the EI surface has flattened — the search has converged on the peak.
+Compare the EI color scale with iteration 0. Where would you sample next?
 
 ---
 
@@ -1030,6 +1038,8 @@ Tracking this manually in a spreadsheet breaks down after 10 runs.
 
 ---
 
+<!-- _class: tight -->
+
 # Meet Trackio: Local-First Experiment Tracking
 
 **Trackio** (by Hugging Face / Gradio team) is a free, local-first tracking library.
@@ -1084,6 +1094,8 @@ Each `log()` call is **non-blocking** — a background thread writes to SQLite.
 
 ---
 
+<!-- _class: tight -->
+
 # Trackio: Logging a Hyperparameter Sweep
 
 ```python
@@ -1109,6 +1121,8 @@ One run, 30 logged steps — the dashboard shows these as a **line chart**.
 > **Demo**: `python trackio_02_sweep.py`
 
 ---
+
+<!-- _class: tight -->
 
 # Trackio: Comparing Learning Rates
 
@@ -1137,6 +1151,8 @@ Three runs with different LRs → dashboard **overlays** them for comparison.
 
 ---
 
+<!-- _class: tight -->
+
 # Trackio: The Dashboard
 
 ```bash
@@ -1148,6 +1164,8 @@ trackio show --project cs203-trackio-demo
 
 ---
 
+<!-- _class: tight -->
+
 # Trackio: Dashboard — Charts
 
 The dashboard **overlays all runs** so you can compare at a glance:
@@ -1155,6 +1173,8 @@ The dashboard **overlays all runs** so you can compare at a glance:
 ![w:790 center](images/week08/trackio_dashboard_charts.png)
 
 ---
+
+<!-- _class: tight -->
 
 # Trackio: Dashboard — Runs Table
 

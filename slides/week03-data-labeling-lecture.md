@@ -1,6 +1,6 @@
 ---
 marp: true
-theme: iitgn-modern
+theme: lecture-hall
 paginate: true
 ---
 
@@ -224,6 +224,8 @@ label-studio start
 
 ---
 
+<!-- _class: tight -->
+
 # Annotation Task Taxonomy
 
 | **TEXT** | **IMAGES** |
@@ -245,25 +247,25 @@ label-studio start
 
 # Text: Complexity Spectrum
 
-![w:800](images/week03/complexity_text.jpg)
+![w:1120](../figures/lecture-hall/tasks-text.svg)
 
 ---
 
 # Vision: Complexity Spectrum
 
-![w:800](images/week03/complexity_vision.jpg)
+![w:1120](../figures/lecture-hall/tasks-vision.svg)
 
 ---
 
 # Audio: Complexity Spectrum
 
-![w:800](images/week03/complexity_audio.jpg)
+![w:1120](../figures/lecture-hall/tasks-audio.svg)
 
 ---
 
 # Video: Complexity Spectrum
 
-![w:800](images/week03/complexity_video.jpg)
+![w:1120](../figures/lecture-hall/tasks-video.svg)
 
 ---
 
@@ -342,6 +344,8 @@ How do we extract drug names, dosages, symptoms automatically?
 
 ---
 
+<!-- _class: tight -->
+
 # The Solution: Named Entity Recognition (NER)
 
 **Task**: Identify and classify spans of text.
@@ -374,6 +378,8 @@ Entities:
 ![w:750](images/week03/ner_ui.jpg)
 
 ---
+
+<!-- _class: tight -->
 
 # NER: Common Challenges
 
@@ -586,6 +592,8 @@ Where are the pedestrians? The other cars? The traffic lights? We need bounding 
 
 ---
 
+<!-- _class: tight -->
+
 # Object Detection: Best Practices
 
 ![w:450](images/week03/bbox_tightness.jpg)
@@ -625,7 +633,7 @@ Where are the pedestrians? The other cars? The traffic lights? We need bounding 
 
 ![w:700](images/week03/semantic_segmentation.jpg)
 
-**Annotators must label every single pixel** — tumor (red), healthy tissue (green), background (blue)
+Each pixel gets a class label. In this street scene, the **person** is red and the **car** is blue. What happens to the pixels along their boundary?
 
 ---
 
@@ -665,6 +673,8 @@ Pixel values:
 
 ---
 
+<!-- _class: compact -->
+
 # Segmentation Formats: Binary Mask vs Polygon
 
 ![w:550](images/week03/binary_mask_vs_polygon.jpg)
@@ -679,6 +689,8 @@ Pixel values:
 **Trade-off**: Masks are precise but heavy; polygons are lightweight but approximate.
 
 ---
+
+<!-- _class: tight -->
 
 # Another Application: Urban Planning from Satellites
 
@@ -778,6 +790,8 @@ Is the patient doing the exercise correctly? Is their range of motion improving?
 **Start open source, scale to commercial when needed.**
 
 ---
+
+<!-- _class: tight -->
 
 # Label Studio: The Swiss Army Knife
 
@@ -911,6 +925,8 @@ docker-compose up -d
 
 ---
 
+<!-- _class: tight -->
+
 # The Quality Problem
 
 **Labels are created by humans. Humans disagree.**
@@ -951,6 +967,8 @@ Annotator 3 → NEGATIVE  (okay = disappointed)
 Low agreement → Noisy labels → Confused model → Poor predictions
 
 ---
+
+<!-- _class: compact -->
 
 # The Coin Flip Problem
 
@@ -1065,9 +1083,9 @@ kappa = cohen_kappa_score(ann_a, ann_b)  # 0.58
 
 # IoU for Spatial Annotations
 
-![w:700](images/week03/iou_diagram.jpg)
+![w:1090](../figures/lecture-hall/iou.svg)
 
-**IoU > 0.5**: Generally considered a match | **IoU > 0.7**: Good agreement
+**IoU = intersection area / union area = 2 / 22 ≈ 0.09.** Which cells would we wrongly count if we used the enclosing rectangle?
 
 ---
 
@@ -1321,6 +1339,8 @@ See you in the lab!
 
 ---
 
+<!-- _class: compact -->
+
 # Video: Temporal Segmentation
 
 **Task**: Divide video into meaningful segments.
@@ -1337,24 +1357,28 @@ See you in the lab!
 
 ---
 
+<!-- _class: compact -->
+
 # Span F1 for NER
 
-![w:700](images/week03/ner_span_agreement.jpg)
+![w:1040](../figures/lecture-hall/spans.svg)
 
 | Metric | Value |
 |--------|-------|
 | **Exact Match** | 2/3 = 0.67 (spans must match exactly) |
-| **Partial Match** | 3/3 = 1.0 (overlapping spans count) |
+| **Any overlap, same type** | 3/3 = 1.0 (one-to-one matches) |
 
-**Span F1** = Harmonic mean of Precision & Recall on entity spans
+Each side has three spans. With exact matching, **precision = recall = F1 = 2/3**.
 
 ---
 
+<!-- _class: tight -->
+
 # WER for Transcription
 
-![w:630](images/week03/wer_transcription.jpg)
+![w:1030](../figures/lecture-hall/wer.svg)
 
-$$\text{WER} = \frac{\text{Substitutions} + \text{Insertions} + \text{Deletions}}{\text{Total Words}}$$
+$$\text{WER} = \frac{\text{Substitutions} + \text{Insertions} + \text{Deletions}}{\text{Reference words}}$$
 
 ```python
 import jiwer

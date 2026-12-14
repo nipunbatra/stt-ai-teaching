@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 432" width="1100" height="432" role="img">
+<title>Commit B names A as its parent and reuses two unchanged file objects.</title>
+<rect x="8" y="35" width="450" height="310" rx="10" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<rect x="8" y="35" width="450" height="72" rx="8" fill="#112e43" stroke="none" stroke-width="2"/>
+<text x="233" y="82" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#ffffff">A   ·   First commit</text>
+<text x="34" y="161" text-anchor="start" font-family="monospace" font-size="25" font-weight="400" fill="#112e43">train.py</text>
+<text x="428" y="161" text-anchor="end" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#08695c">v1</text>
+<text x="34" y="231" text-anchor="start" font-family="monospace" font-size="25" font-weight="400" fill="#112e43">utils.py</text>
+<path d="M34 188L433 188" stroke="#bdcfd5" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="428" y="231" text-anchor="end" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#08695c">v1</text>
+<text x="34" y="301" text-anchor="start" font-family="monospace" font-size="25" font-weight="400" fill="#112e43">config.yaml</text>
+<path d="M34 258L433 258" stroke="#bdcfd5" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="428" y="301" text-anchor="end" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#08695c">v1</text>
+<rect x="641" y="35" width="450" height="310" rx="10" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<rect x="641" y="35" width="450" height="72" rx="8" fill="#112e43" stroke="none" stroke-width="2"/>
+<text x="866" y="82" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#ffffff">B   ·   Later commit</text>
+<text x="667" y="161" text-anchor="start" font-family="monospace" font-size="25" font-weight="400" fill="#112e43">train.py</text>
+<text x="1061" y="161" text-anchor="end" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#974507">v2 · changed</text>
+<text x="667" y="231" text-anchor="start" font-family="monospace" font-size="25" font-weight="400" fill="#112e43">utils.py</text>
+<path d="M667 188L1066 188" stroke="#bdcfd5" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="1061" y="231" text-anchor="end" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#08695c">v1 · reused</text>
+<text x="667" y="301" text-anchor="start" font-family="monospace" font-size="25" font-weight="400" fill="#112e43">config.yaml</text>
+<path d="M667 258L1066 258" stroke="#bdcfd5" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="1061" y="301" text-anchor="end" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#08695c">v1 · reused</text>
+<path d="M626 188L489 188" stroke="#08695c" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M474 188L490 179L490 197Z" fill="#08695c"/>
+<text x="550" y="160" text-anchor="middle" font-family="monospace" font-size="24" font-weight="700" fill="#08695c">parent</text>
+<text x="550" y="402" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#08695c">B points back to A. Only train.py has new content.</text>
+</svg>

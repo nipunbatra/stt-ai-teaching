@@ -27,35 +27,7 @@ def scrape_page(url):
 # PART 2: Example - Scrape Our Sample Movie Website
 # =============================================================================
 
-# Note: In actual lecture, use your hosted sample-movie-website.html
-# For demo, we'll parse a local HTML string simulating the page
-
-sample_html = """
-<html>
-<body>
-    <div class="movie-card">
-        <h2>Inception</h2>
-        <p class="year">2010</p>
-        <p class="genre">Sci-Fi, Action</p>
-        <p class="rating">8.8/10</p>
-    </div>
-    <div class="movie-card">
-        <h2>The Dark Knight</h2>
-        <p class="year">2008</p>
-        <p class="genre">Action, Crime</p>
-        <p class="rating">9.0/10</p>
-    </div>
-    <div class="movie-card">
-        <h2>Interstellar</h2>
-        <p class="year">2014</p>
-        <p class="genre">Sci-Fi, Drama</p>
-        <p class="rating">8.6/10</p>
-    </div>
-</body>
-</html>
-"""
-
-soup = BeautifulSoup(sample_html, "html.parser")
+soup = scrape_page("https://nipunbatra.github.io/stt-ai-teaching/html/sample-movie-website.html")
 
 # Extract all movies
 movies = []

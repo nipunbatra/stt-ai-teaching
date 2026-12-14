@@ -1,6 +1,6 @@
 ---
 marp: true
-theme: iitgn-modern
+theme: lecture-hall
 paginate: true
 ---
 
@@ -107,6 +107,8 @@ Flask: you write both. Streamlit/Gradio: they generate the frontend for you.
 
 ---
 
+<!-- _class: tight -->
+
 # Flask: The Backend (app.py)
 
 ```python
@@ -176,6 +178,8 @@ For a simple text box and button, we needed:
 *Pure Python. No HTML. Hot-reload.*
 
 ---
+
+<!-- _class: tight -->
 
 # Streamlit: The Entire App
 
@@ -247,6 +251,8 @@ def load_model():
 *Define inputs + outputs. That's it.*
 
 ---
+
+<!-- _class: compact -->
 
 # Gradio: The Entire App
 
@@ -345,6 +351,8 @@ POST /predict
 
 ---
 
+<!-- _class: tight -->
+
 # FastAPI: The Entire App
 
 ```python
@@ -437,6 +445,8 @@ That's it. No server setup, no domain name, no cloud billing.
 
 ---
 
+<!-- _class: tight -->
+
 # HuggingFace Spaces: How
 
 **Option A: Web upload**
@@ -458,6 +468,8 @@ git push
 ```
 
 ---
+
+<!-- _class: tight -->
 
 # HuggingFace Spaces: The Gotcha
 

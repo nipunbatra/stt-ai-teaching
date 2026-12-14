@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 455" width="1100" height="455" role="img">
+<title>Time flows down. The server looks up a row before responding to the client.</title>
+<rect x="8" y="3" width="254" height="62" rx="8" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="135.0" y="43.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#112e43">Client</text>
+<path d="M135 65L135 446" stroke="#bdcfd5" stroke-width="3" stroke-dasharray="8 6" fill="none"/>
+<rect x="423" y="3" width="254" height="62" rx="8" fill="#dff4ec" stroke="none" stroke-width="2"/>
+<text x="550.0" y="43.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#112e43">API server</text>
+<path d="M550 65L550 446" stroke="#bdcfd5" stroke-width="3" stroke-dasharray="8 6" fill="none"/>
+<rect x="838" y="3" width="254" height="62" rx="8" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="965.0" y="43.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#112e43">Database</text>
+<path d="M965 65L965 446" stroke="#bdcfd5" stroke-width="3" stroke-dasharray="8 6" fill="none"/>
+<path d="M135 142L535 142" stroke="#112e43" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M550 142L534 151L534 133Z" fill="#112e43"/>
+<text x="342.5" y="124" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#112e43">1   GET /movies/1</text>
+<path d="M550 236L950 236" stroke="#112e43" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M965 236L949 245L949 227Z" fill="#112e43"/>
+<text x="757.5" y="218" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#112e43">2   Select row 1</text>
+<path d="M965 330L565 330" stroke="#08695c" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M550 330L566 321L566 339Z" fill="#08695c"/>
+<text x="757.5" y="312" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#08695c">3   Return the row</text>
+<path d="M550 424L150 424" stroke="#08695c" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M135 424L151 415L151 433Z" fill="#08695c"/>
+<text x="342.5" y="406" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#08695c">4   200 OK + JSON</text>
+</svg>

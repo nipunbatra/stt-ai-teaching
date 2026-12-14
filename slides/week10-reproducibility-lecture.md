@@ -1,6 +1,6 @@
 ---
 marp: true
-theme: iitgn-modern
+theme: lecture-hall
 paginate: true
 ---
 
@@ -66,6 +66,8 @@ Your project is a **time capsule** — it's only useful if someone else (or futu
 
 ---
 
+<!-- _class: tight -->
+
 # Mise en Place: A Chef's Secret
 
 A chef doesn't hunt for salt mid-cooking. Everything has a **station** before the first flame.
@@ -90,6 +92,8 @@ netflix-predictor/
 ```
 
 ---
+
+<!-- _class: tight -->
 
 # config.yaml — The Control Panel
 
@@ -122,6 +126,8 @@ lr = config["training"]["learning_rate"]  # 0.01
 Change settings without touching code. Track config changes in Git.
 
 ---
+
+<!-- _class: tight -->
 
 # .gitignore — The Bouncer (Week 9 Recap)
 
@@ -225,6 +231,8 @@ Packages only install in the **active** studio. Your system Python stays clean.
 
 ---
 
+<!-- _class: tight -->
+
 # requirements.txt — The Equipment Manifest
 
 You built your studio. Now write down what's inside so someone else can build the same one.
@@ -253,6 +261,8 @@ pip install -r requirements.txt    # exact same equipment!
 ```
 
 ---
+
+<!-- _class: tight -->
 
 # Good vs Bad Requirements
 
@@ -285,6 +295,8 @@ Start with venv. Use Conda when you need GPU/CUDA setup.
 *Controlling randomness for reproducible results*
 
 ---
+
+<!-- _class: tight -->
 
 # "Yesterday 92%, Today 85%, Same Code?!"
 
@@ -326,6 +338,8 @@ Same idea in ML:
 **A random seed locks the universe into one specific timeline.**
 
 ---
+
+<!-- _class: tight -->
 
 # How to Lock the Universe
 
@@ -386,6 +400,8 @@ Virtual environments isolate **Python packages**. They don't isolate:
 **We need to ship the entire room, not just the equipment list.**
 
 ---
+
+<!-- _class: compact -->
 
 # The Analogy: Shipping Containers
 

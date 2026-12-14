@@ -1,6 +1,6 @@
 ---
 marp: true
-theme: iitgn-modern
+theme: lecture-hall
 paginate: true
 ---
 
@@ -103,20 +103,17 @@ This is why quantization helps — fewer bytes to load!
 
 ---
 
-# Simple Profiling
+<!-- _class: compact -->
 
-The simplest profiler: a stopwatch. But do it right.
+# Simple Profiling
 
 ```python
 import time, torch
-
 def benchmark(model, input_data, n_runs=100):
-    # Rule 1: Warmup (JIT compilation, cache filling)
     for _ in range(10):
         with torch.no_grad():
             model(input_data)
 
-    # Rule 2: Sync GPU before timing
     if torch.cuda.is_available():
         torch.cuda.synchronize()
 
@@ -127,7 +124,6 @@ def benchmark(model, input_data, n_runs=100):
     if torch.cuda.is_available():
         torch.cuda.synchronize()
     elapsed = time.perf_counter() - start
-
     return elapsed / n_runs * 1000  # milliseconds
 ```
 
@@ -146,6 +142,8 @@ For deeper profiling, use `torch.profiler` — see the notebook.
 The single highest-ROI optimization you can do.
 
 ---
+
+<!-- _class: tight -->
 
 # What is Quantization?
 
@@ -213,6 +211,8 @@ The weights that matter most (near zero) are the ones quantization handles best.
 
 ---
 
+<!-- _class: tight -->
+
 # Dynamic Quantization: The One-Liner
 
 ```python
@@ -239,6 +239,8 @@ prediction = quantized_model(input_data)
 There are fancier approaches (static quantization, quantization-aware training) that give better quality but need more work. Details in the notebook.
 
 ---
+
+<!-- _class: tight -->
 
 # The LLaMA Story
 
@@ -355,6 +357,8 @@ Same task. Nearly same accuracy. 7x smaller. 11x faster.
 
 ---
 
+<!-- _class: compact -->
+
 # The Pareto Frontier
 
 ```
@@ -382,6 +386,8 @@ Accuracy
 | LLM on laptop | INT4 (fit in RAM) |
 
 ---
+
+<!-- _class: tight -->
 
 # Practical Workflow
 

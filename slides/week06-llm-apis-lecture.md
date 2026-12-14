@@ -1,6 +1,6 @@
 ---
 marp: true
-theme: iitgn-modern
+theme: lecture-hall
 paginate: true
 math: mathjax
 ---
@@ -99,6 +99,8 @@ You'd need to build **separate pipelines** for each:
 
 ---
 
+<!-- _class: tight -->
+
 # What If...
 
 ```python
@@ -154,6 +156,8 @@ These models have seen so much data that they develop **general capabilities** -
 Text, images, audio, video, code -- **a single model** understands and generates across all of them.
 
 ---
+
+<!-- _class: tight -->
 
 # Does This Make Weeks 1-5 Useless?
 
@@ -280,6 +284,8 @@ response = client.models.generate_content(model=MODEL, contents=prompt)
 
 ---
 
+<!-- _class: compact -->
+
 # Image Understanding
 
 ```python
@@ -375,24 +381,15 @@ Files need processing time. See notebook for wait loop.
 
 ---
 
-# Temperature
+# How does temperature change the next token?
 
-```python
-# Most repeatable - NOT guaranteed identical (batching/hardware
-# nondeterminism); set "seed" where supported and cache results
-config = {"temperature": 0, "seed": 42}
+Keep the same three logits **[3, 2, 1]**. Divide each by the temperature, then apply softmax.
 
-# Creative - varied outputs
-config = {"temperature": 1.0}
-```
+![w:1070](../figures/lecture-hall/temperature.svg)
 
-| Temperature | Use Case |
-|-------------|----------|
-| 0 | Facts, code, classification |
-| 0.7 | General tasks |
-| 1.0+ | Creative writing |
+Lower temperatures concentrate probability on A. Higher temperatures give B and C a better chance.
 
-<img src="images/week06/temperature_sampling.jpg" width="550" style="display: block; margin: 0 auto;">
+**At T = 0**, APIs often use greedy decoding. Repeated calls can still differ.
 
 ---
 

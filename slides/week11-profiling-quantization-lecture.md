@@ -1,6 +1,6 @@
 ---
 marp: true
-theme: iitgn-modern
+theme: lecture-hall
 paginate: true
 ---
 
@@ -95,6 +95,8 @@ You should **not** need to memorize bit layouts, IEEE formulas, or hardware name
 
 ---
 
+<!-- _class: tight -->
+
 # Today's Plan
 
 | Part | Topic | Run alongside |
@@ -155,6 +157,8 @@ print(2**32)   # 4,294,967,296   (about 4 billion)
 > **More bits = more possible values = more precision.** It also costs more memory.
 
 ---
+
+<!-- _class: tight -->
 
 # Integers Are Easy
 
@@ -263,6 +267,8 @@ exponent = 2        ← how many places we shifted
 ```
 
 ---
+
+<!-- _class: tight -->
 
 # Step 4a — A curious pattern
 
@@ -407,6 +413,8 @@ Let's run the encoding in reverse to check our work:
 
 ---
 
+<!-- _class: tight -->
+
 # FP32 vs FP16 vs INT8
 
 Same number, three different "boxes" to put it in:
@@ -457,6 +465,8 @@ rounding errors barely move the final answer.
 
 ---
 
+<!-- _class: compact -->
+
 # A Model Is Just a Big Bag of Numbers
 
 A trained model is a list of weights. Each weight is one decimal number.
@@ -485,6 +495,8 @@ model = nn.Sequential(
 > Count the parameters of an MLP and convert that count into KB / MB at FP32, FP16, and INT8.
 
 ---
+
+<!-- _class: tight -->
 
 # Real Models Get Big Fast
 
@@ -553,6 +565,8 @@ For first use: focus on `timeit` and `cProfile`. The other two are good to know 
 
 ---
 
+<!-- _class: tight -->
+
 # Level 1: The Stopwatch
 
 ```python
@@ -584,6 +598,8 @@ model.predict(X_test)
 
 ---
 
+<!-- _class: compact -->
+
 # Level 2: cProfile — Which Function Is Slow?
 
 ```python
@@ -603,6 +619,8 @@ cProfile.run('slow_endpoint("hello")')
 `predict()` is **not** the slow part — loading is.
 
 ---
+
+<!-- _class: tight -->
 
 # The Fix: Load Once (250x Speedup!)
 
@@ -763,6 +781,8 @@ Storage drops from **4 bytes/weight → 1 byte/weight** (≈4× smaller).
 
 ---
 
+<!-- _class: tight -->
+
 # The Code Behind Quantization
 
 ```python
@@ -787,6 +807,8 @@ float arithmetic (or in special INT8 kernels that internally rescale). The
 *storage* is INT8; the *compute* still produces a float-like answer.
 
 ---
+
+<!-- _class: tight -->
 
 # Quantization on a Number Line
 
@@ -813,6 +835,8 @@ Most weights cluster near zero. The rounding error in that crowded region is tin
 
 ---
 
+<!-- _class: tight -->
+
 # Quantization in PyTorch — One Line
 
 ```python
@@ -837,6 +861,8 @@ prediction = quantized_model(input_data)   # use it like before
 *depends on the model and hardware* (read the next slide before you run it).
 
 ---
+
+<!-- _class: tight -->
 
 # What Gets Quantized?
 
@@ -898,6 +924,8 @@ overhead is negligible; on a tiny matmul it can dominate.
 
 ---
 
+<!-- _class: tight -->
+
 # Reading Your Notebook 05 Numbers
 
 Here's what students typically get on a Colab CPU:
@@ -934,6 +962,8 @@ once the matrices are 1000× bigger, which is exactly the regime real LLMs live 
 For this course: **use dynamic quantization and stop there.** The other two are good to know exist.
 
 ---
+
+<!-- _class: compact -->
 
 # Why Do We Need ONNX?
 
@@ -982,6 +1012,8 @@ exposes the same `quantize_dynamic` we saw in Part 5 — so the *same* `.onnx`
 file can be shrunk to INT8 without retouching the training code.
 
 ---
+
+<!-- _class: tight -->
 
 # Quantizing an sklearn Model via ONNX
 
@@ -1092,6 +1124,8 @@ tradeoff; structured pruning gives the best real-world speedup without exotic ha
 
 ---
 
+<!-- _class: compact -->
+
 # Pruning — How (PyTorch in 4 Lines)
 
 ```python
@@ -1119,6 +1153,8 @@ prune.ln_structured(model.fc1, name="weight", amount=0.3, n=2, dim=0)
 > 30%, and compare sparsity vs accuracy.
 
 ---
+
+<!-- _class: tight -->
 
 # Distillation — Teacher Trains Student
 
@@ -1214,11 +1250,11 @@ student_hidden (256)  →  W_proj (256 → 1024)  →  compare with teacher (102
 
 ---
 
+<!-- _class: compact -->
+
 # Compare Everything in One Place
 
-A small results table is the most useful artifact in this whole lecture.
-**The numbers below are representative, not measured** — they show the
-*shape* of the tradeoff you should expect, not a recipe to reproduce exactly:
+**Illustrative values.** Measure all variants on the same device and test set.
 
 | Variant | Size | Latency | Accuracy |
 |:--|:--:|:--:|:--:|
@@ -1229,7 +1265,7 @@ A small results table is the most useful artifact in this whole lecture.
 | pruned (40%, unstructured) | ~600 KB (dense zeros) | ~5 ms | ~0.96 |
 | distilled student | **~90 KB** (↓7×) | **~2 ms** | ~0.95 |
 
-**What to read from this table** (more important than the digits):
+**Which tradeoffs matter?**
 
 - **Quantization** is the biggest "free" win — ~3–4× smaller, ~0% accuracy cost.
 - **Unstructured pruning** shrinks only *compressed* size; runtime stays the same.

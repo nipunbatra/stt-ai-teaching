@@ -1,6 +1,6 @@
 ---
 marp: true
-theme: iitgn-modern
+theme: lecture-hall
 paginate: true
 ---
 
@@ -54,6 +54,8 @@ Live demo: **[GitQuest](https://nipunbatra.github.io/learn-git/)** + `lecture-de
 <!-- END thread-map -->
 
 ---
+
+<!-- _class: tight -->
 
 # Today's Plan
 
@@ -146,17 +148,17 @@ Bots continuously scan every public push for strings that look like keys.
 
 ---
 
-# Git Stores Snapshots, Not Diffs
+# Which commit points to its parent?
 
-<img src="images/week08/git_snapshot_model.png" width="760" style="display: block; margin: 0 auto;">
+![w:1090](../figures/lecture-hall/git-parent.svg)
 
-Each **commit** is a snapshot of the whole project at a moment in time, plus a pointer to the previous commit. Unchanged files are not copied again: Git just reuses them.
+A commit records a **snapshot** and links to its parent or parents. Unchanged files can share the same stored content across snapshots.
 
 ---
 
 # The Three Areas of Git
 
-<img src="images/week08/git_three_areas.png" width="760" style="display: block; margin: 0 auto;">
+![w:1100](../figures/lecture-hall/git-areas.svg)
 
 | Working directory | Staging area | Repository |
 |:-:|:-:|:-:|
@@ -164,6 +166,8 @@ Each **commit** is a snapshot of the whole project at a moment in time, plus a p
 | You edit files here | `git add` puts changes here | `git commit` seals them in |
 
 ---
+
+<!-- _class: compact -->
 
 # The Letter Analogy
 
@@ -337,6 +341,8 @@ bash lecture-demos/week09/git_followalong.sh
 *Branches, merges, and conflicts*
 
 ---
+
+<!-- _class: tight -->
 
 # Branches: The "What If?" Machine
 
@@ -719,6 +725,8 @@ A program that crashes is easy to fix. ML bugs usually **don't crash**:
 
 ---
 
+<!-- _class: tight -->
+
 # pytest in 60 Seconds
 
 ```python
@@ -828,6 +836,8 @@ Agents make writing code cheap. Git and tests make *checking* code cheap.
 </div>
 
 ---
+
+<!-- _class: tight -->
 
 # Quick Reference
 

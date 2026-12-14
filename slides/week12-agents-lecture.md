@@ -1,6 +1,6 @@
 ---
 marp: true
-theme: iitgn-modern
+theme: lecture-hall
 paginate: true
 ---
 
@@ -98,11 +98,13 @@ and feeds it to the LLM, which then says:
 
 ---
 
+<!-- _class: tight -->
+
 # What Is an Agent?
 
 An **agent** = LLM + tools + a loop.
 
-![w:420](images/week12/agent_loop.jpg)
+![w:1050](../figures/lecture-hall/agent.svg)
 
 The LLM **decides** whether to use a tool. You **execute** the tool.
 The result goes back to the LLM. Repeat until done.
@@ -123,6 +125,8 @@ In every case: an LLM **decides** what action to take, your device
 **executes** it, and the result goes **back to the LLM** for the next step.
 
 ---
+
+<!-- _class: tight -->
 
 # Deep Dive: What Does Claude Code Actually Do?
 
@@ -202,6 +206,8 @@ The chef (LLM) still has the knowledge. The tools let it **act on that knowledge
 
 ---
 
+<!-- _class: tight -->
+
 # The Key Insight
 
 **Function calling is NOT the model running code.** The model never executes
@@ -219,6 +225,8 @@ anything. Here's what happens:
 The model is a **decision maker**. You are the **executor**.
 
 ---
+
+<!-- _class: tight -->
 
 # Defining a Tool = Writing a Menu Item
 
@@ -416,6 +424,8 @@ LLM + tools + loop. The tools are more powerful, the models are bigger,
 but the architecture is identical.
 
 ---
+
+<!-- _class: tight -->
 
 # MCP — The Universal Tool Standard
 

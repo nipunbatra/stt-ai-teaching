@@ -6,7 +6,8 @@ PDF_DIR := pdf
 HTML_DIR := html
 
 # Theme
-THEME := $(SLIDES_DIR)/iitgn-modern.css
+THEME := $(SLIDES_DIR)/lecture-hall.css
+THEME_ASSETS := $(wildcard slides/fonts/*.woff2 figures/lecture-hall/*.svg)
 
 # Find all .md files in slides/ directory
 SLIDES_MD := $(wildcard $(SLIDES_DIR)/*.md)
@@ -26,6 +27,7 @@ all: dirs $(PDF_TARGETS) $(HTML_TARGETS)
 dirs:
 	@mkdir -p $(PDF_DIR)
 	@mkdir -p $(HTML_DIR)
+	@cp lecture-demos/week01/sample-movie-website.html $(HTML_DIR)/
 	@if [ -d "$(SLIDES_DIR)/images" ]; then \
 		cp -r $(SLIDES_DIR)/images $(HTML_DIR)/; \
 	fi
@@ -34,7 +36,7 @@ dirs:
 	fi
 
 # Pattern rule for PDF
-$(PDF_DIR)/%.pdf: $(SLIDES_DIR)/%.md $(THEME) | dirs
+$(PDF_DIR)/%.pdf: $(SLIDES_DIR)/%.md $(THEME) $(THEME_ASSETS) | dirs
 	@echo "Building PDF: $< -> $@"
 	@npx marp $< -o $@ --pdf --html --allow-local-files --theme-set $(THEME)
 

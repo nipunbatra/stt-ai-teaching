@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 240" width="1100" height="240" role="img">
+<title>Two substitutions among six reference words. Sat becomes sit and the becomes a.</title>
+<text x="8" y="64" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#112e43">Reference</text>
+<rect x="200" y="20" width="136" height="68" rx="8" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="268" y="64" text-anchor="middle" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#405f70">The</text>
+<rect x="350" y="20" width="136" height="68" rx="8" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="418" y="64" text-anchor="middle" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#405f70">cat</text>
+<rect x="500" y="20" width="136" height="68" rx="8" fill="#ffead1" stroke="none" stroke-width="2"/>
+<text x="568" y="64" text-anchor="middle" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#974507">sat</text>
+<rect x="650" y="20" width="136" height="68" rx="8" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="718" y="64" text-anchor="middle" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#405f70">on</text>
+<rect x="800" y="20" width="136" height="68" rx="8" fill="#ffead1" stroke="none" stroke-width="2"/>
+<text x="868" y="64" text-anchor="middle" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#974507">the</text>
+<rect x="950" y="20" width="136" height="68" rx="8" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="1018" y="64" text-anchor="middle" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#405f70">mat</text>
+<text x="8" y="154" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#112e43">Transcript</text>
+<rect x="200" y="110" width="136" height="68" rx="8" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="268" y="154" text-anchor="middle" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#405f70">The</text>
+<rect x="350" y="110" width="136" height="68" rx="8" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="418" y="154" text-anchor="middle" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#405f70">cat</text>
+<rect x="500" y="110" width="136" height="68" rx="8" fill="#ffead1" stroke="none" stroke-width="2"/>
+<text x="568" y="154" text-anchor="middle" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#974507">sit</text>
+<text x="568" y="215" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#974507">Substitution</text>
+<rect x="650" y="110" width="136" height="68" rx="8" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="718" y="154" text-anchor="middle" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#405f70">on</text>
+<rect x="800" y="110" width="136" height="68" rx="8" fill="#ffead1" stroke="none" stroke-width="2"/>
+<text x="868" y="154" text-anchor="middle" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#974507">a</text>
+<text x="868" y="215" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#974507">Substitution</text>
+<rect x="950" y="110" width="136" height="68" rx="8" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="1018" y="154" text-anchor="middle" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#405f70">mat</text>
+</svg>

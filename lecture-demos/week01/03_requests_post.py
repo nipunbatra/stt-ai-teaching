@@ -71,8 +71,8 @@ print(response.json())
 # These are different!
 print("\n--- json= parameter ---")
 r1 = requests.post("https://nipun-api-testing.hf.space/echo", json={"key": "value"})
-print(f"Content-Type sent: {r1.json().get('content_type', 'N/A')}")
+print(f"Content-Type sent: {r1.request.headers['Content-Type']}")
 
 print("\n--- data= parameter ---")
-r2 = requests.post("https://nipun-api-testing.hf.space/echo", data={"key": "value"})
-print(f"Content-Type sent: {r2.json().get('content_type', 'N/A')}")
+r2 = requests.post("https://nipun-api-testing.hf.space/echo/text", data={"key": "value"})
+print(f"Content-Type sent: {r2.request.headers['Content-Type']}")

@@ -1,4 +1,4 @@
-// CS 203 cheatsheet helpers. Palette matches slides/iitgn-modern.css.
+// CS 203 cheatsheet helpers. Original course palette.
 // Dependency-free: compile with `typst compile --root . cheatsheets/<file>.typ`.
 
 #let palette = (

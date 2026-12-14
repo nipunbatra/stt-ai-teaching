@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 396" width="1100" height="396" role="img">
+<title>Illustrative accuracy. At 200 labels the scores are 90% and 75%. Random sampling needs 400 labels to reach 90%.</title>
+<text x="77" y="318.0" text-anchor="end" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#405f70">50%</text>
+<path d="M95 310.0L849 310.0" stroke="#bdcfd5" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="77" y="263.0" text-anchor="end" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#405f70">60%</text>
+<path d="M95 255.0L849 255.0" stroke="#bdcfd5" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="77" y="208.0" text-anchor="end" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#405f70">70%</text>
+<path d="M95 200.0L849 200.0" stroke="#bdcfd5" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="77" y="153.0" text-anchor="end" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#405f70">80%</text>
+<path d="M95 145.0L849 145.0" stroke="#bdcfd5" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="77" y="98.0" text-anchor="end" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#405f70">90%</text>
+<path d="M95 90.0L849 90.0" stroke="#bdcfd5" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="77" y="43.0" text-anchor="end" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#405f70">100%</text>
+<path d="M95 35.0L849 35.0" stroke="#bdcfd5" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="95.0" y="343" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#405f70">0</text>
+<path d="M95.0 310L95.0 318" stroke="#112e43" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="245.0" y="343" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#405f70">100</text>
+<path d="M245.0 310L245.0 318" stroke="#112e43" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="395.0" y="343" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#405f70">200</text>
+<path d="M395.0 310L395.0 318" stroke="#112e43" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="545.0" y="343" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#405f70">300</text>
+<path d="M545.0 310L545.0 318" stroke="#112e43" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="695.0" y="343" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#405f70">400</text>
+<path d="M695.0 310L695.0 318" stroke="#112e43" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="845.0" y="343" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#405f70">500</text>
+<path d="M845.0 310L845.0 318" stroke="#112e43" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<circle cx="95.0" cy="310.0" r="6" fill="#08695c"/>
+<path d="M95.0 310.0L245.0 150.5" stroke="#08695c" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<circle cx="245.0" cy="150.5" r="6" fill="#08695c"/>
+<path d="M245.0 150.5L395.0 90.0" stroke="#08695c" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<circle cx="395.0" cy="90.0" r="6" fill="#08695c"/>
+<path d="M395.0 90.0L545.0 73.5" stroke="#08695c" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<circle cx="545.0" cy="73.5" r="6" fill="#08695c"/>
+<path d="M545.0 73.5L695.0 68.0" stroke="#08695c" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<circle cx="695.0" cy="68.0" r="6" fill="#08695c"/>
+<path d="M695.0 68.0L845.0 62.5" stroke="#08695c" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<circle cx="845.0" cy="62.5" r="6" fill="#08695c"/>
+<text x="882" y="62.5" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#08695c">Active</text>
+<circle cx="95.0" cy="310.0" r="6" fill="#235f98"/>
+<path d="M95.0 310.0L245.0 227.5" stroke="#235f98" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<circle cx="245.0" cy="227.5" r="6" fill="#235f98"/>
+<path d="M245.0 227.5L395.0 172.5" stroke="#235f98" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<circle cx="395.0" cy="172.5" r="6" fill="#235f98"/>
+<path d="M395.0 172.5L545.0 123.0" stroke="#235f98" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<circle cx="545.0" cy="123.0" r="6" fill="#235f98"/>
+<path d="M545.0 123.0L695.0 90.0" stroke="#235f98" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<circle cx="695.0" cy="90.0" r="6" fill="#235f98"/>
+<path d="M695.0 90.0L845.0 79.0" stroke="#235f98" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<circle cx="845.0" cy="79.0" r="6" fill="#235f98"/>
+<text x="882" y="101.0" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#235f98">Random</text>
+<path d="M395 95L695 95" stroke="#974507" stroke-width="3" stroke-dasharray="7 6" fill="none"/>
+<path d="M395 95L395 310" stroke="#974507" stroke-width="3" stroke-dasharray="7 6" fill="none"/>
+<path d="M695 95L695 310" stroke="#974507" stroke-width="3" stroke-dasharray="7 6" fill="none"/>
+<text x="417" y="200" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#235f98">75%</text>
+<text x="530" y="57" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#974507">90% target</text>
+<text x="470" y="382" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#112e43">Labeled examples</text>
+</svg>

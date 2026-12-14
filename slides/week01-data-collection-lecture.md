@@ -1,6 +1,6 @@
 ---
 marp: true
-theme: iitgn-modern
+theme: lecture-hall
 paginate: true
 ---
 
@@ -80,7 +80,7 @@ Why do we need to collect data?
 
 **Goal**: Predict box office revenue based on movie attributes
 
-![width:700px](../figures/ml_model_flow.png)
+![w:1090](../figures/lecture-hall/prediction.svg)
 
 **But wait...** What features? What data? Where does it come from?
 
@@ -118,7 +118,7 @@ Why do we need to collect data?
 
 # The ML Pipeline Reality
 
-![width:900px](../figures/data_pipeline_flow.png)
+![w:1140](../figures/lecture-hall/pipeline.svg)
 
 **The uncomfortable truth**:
 - Most of the work is data: collecting, cleaning, labeling
@@ -169,7 +169,7 @@ Why do we need to collect data?
 
 # Three Ways to Get Data
 
-![width:750px](../figures/three_data_options.png)
+![w:1140](../figures/lecture-hall/sources.svg)
 
 ---
 
@@ -190,7 +190,7 @@ Why do we need to collect data?
 
 # Option 2: APIs (Application Programming Interface)
 
-![width:700px](../figures/api_client_server.png)
+![w:1020](../figures/lecture-hall/api.svg)
 
 **APIs** = Structured way to request data from servers
 
@@ -205,7 +205,7 @@ Why do we need to collect data?
 
 When APIs don't exist or don't have what you need:
 
-![width:600px](../figures/scraping_flow.png)
+![w:1080](../figures/lecture-hall/scraping.svg)
 
 **When to scrape**: Reviews, prices, content not in APIs.
 
@@ -269,7 +269,7 @@ When APIs don't exist or don't have what you need:
 
 # API: A Restaurant Analogy
 
-![width:700px](../diagrams/figures/restaurant.png)
+![w:1020](../figures/lecture-hall/restaurant.svg)
 
 | Restaurant | API |
 |------------|-----|
@@ -280,13 +280,27 @@ When APIs don't exist or don't have what you need:
 
 ---
 
-# Our Sample Database
+# What does the movies table contain?
 
-![width:900px](../figures/sqlite_movies_db.png)
+```sql
+SELECT id, title, year, genre, rating, budget_millions, revenue_millions
+FROM movies ORDER BY id LIMIT 4;
+```
 
-**Try it yourself:** `sqlite3 data/movies.db "SELECT * FROM movies"`
+| id | title | year | genre | rating | budget_millions | revenue_millions |
+|---:|---|---:|---|---:|---:|---:|
+| 1 | Inception | 2010 | Sci-Fi | 8.8 | 160.0 | 836.0 |
+| 2 | Avatar | 2009 | Action | 7.9 | 237.0 | 2900.0 |
+| 3 | The Matrix | 1999 | Sci-Fi | 8.7 | 63.0 | 466.0 |
+| 4 | Interstellar | 2014 | Sci-Fi | 8.6 | 165.0 | 701.0 |
+
+Run `sqlite3 data/movies.db` from the course repository. Paste the query above.
+
+**Which column are we trying to predict?**
 
 ---
+
+<!-- _class: tight -->
 
 # API: The Formal Definition
 
@@ -311,6 +325,8 @@ requests.get("https://nipun-api-testing.hf.space/items")
 - Documentation (how to use it)
 
 ---
+
+<!-- _class: tight -->
 
 # Why Do APIs Exist?
 
@@ -407,6 +423,8 @@ Multiple parameters joined with `&`
 
 ---
 
+<!-- _class: tight -->
+
 # API Authentication
 
 Most APIs require authentication to:
@@ -461,11 +479,13 @@ for movie in movies:
 
 ---
 
+<!-- _class: tight -->
+
 # Exponential Backoff
 
-![width:900px](../figures/exponential_backoff.png)
+![w:1110](../figures/lecture-hall/backoff.svg)
 
-**Wait longer after each failure:** 1s → 2s → 4s → 8s → success!
+**Four retries** · The waits double. If each request is instant, the last attempt starts after 1 + 2 + 4 + 8 = **15 seconds**. Success is never guaranteed.
 
 ---
 
@@ -483,11 +503,11 @@ for movie in movies:
 
 The foundation of data communication on the web.
 
-![width:650px](../figures/http_flow.png)
+![w:1010](../figures/lecture-hall/http.svg)
 
 **Key characteristics:**
 - **Stateless**: Each request is independent
-- **Text-based**: Human-readable (mostly)
+- **HTTP/1.1** uses text for the request line and headers. Bodies can be binary.
 - **Port 80** (HTTP) or **Port 443** (HTTPS)
 
 ---
@@ -513,7 +533,7 @@ Request 2: "Now show me Avatar." → "Who are you?"
 
 # The Client-Server Model
 
-![width:700px](../figures/server_diagram.svg)
+![w:1120](../figures/lecture-hall/sequence.svg)
 
 ---
 
@@ -548,21 +568,19 @@ Content-Type: text/html; charset=UTF-8
 
 ---
 
-# Try It: Visit [Teaching API](https://nipun-api-testing.hf.space/items)
+# Try it in API Explorer
 
-**Filter by "Fetch/XHR" to see API calls:**
-```http
-GET /items HTTP/1.1
-Host: nipun-api-testing.hf.space
-Accept: */*
+1. Open the [teaching API on Hugging Face](https://huggingface.co/spaces/Nipun/api-testing). No API key is needed.
+2. In DevTools, open **Network → Fetch/XHR**.
+3. Choose **List Items**, click **Send** and inspect the request to `/items`.
+
+```bash
+curl -s https://nipun-api-testing.hf.space/items | jq '.items[].name'
 ```
 
-**Response (JSON):**
-```json
-{"items": [{"id": 1, "name": "Apple", "price": 1.5}, ...], "count": 3}
-```
+**Compare** the names from your terminal with the JSON response in DevTools.
 
-**Right-click → "Copy as cURL"** to replay in terminal!
+[Watch the demo · 56:55](https://youtu.be/W76ktQa7BB8?t=3415) · [API documentation](https://nipun-api-testing.hf.space/docs)
 
 ---
 
@@ -606,10 +624,10 @@ Protocol    Host      Port   Path          Query
 
 ```bash
 # GET - parameters in URL
-curl "https://api.example.com/search?q=inception"
+curl "https://nipun-api-testing.hf.space/search?q=inception"
 
 # POST - data in body
-curl -X POST https://api.example.com/login -d '{"user":"alice"}'
+curl https://nipun-api-testing.hf.space/echo --json '{"user":"alice"}'
 ```
 
 ---
@@ -671,6 +689,8 @@ elif response.status_code >= 500:
 *Same data, different representations*
 
 ---
+
+<!-- _class: tight -->
 
 # Why Different Formats?
 
@@ -765,6 +785,8 @@ if data["budget"]:        # This is False!
 
 ---
 
+<!-- _class: tight -->
+
 # Format 2: XML
 
 **The enterprise standard (still used in SOAP APIs).** Try it live:
@@ -847,6 +869,8 @@ id,name,price,quantity,description
 - Structure varies by website
 
 ---
+
+<!-- _class: tight -->
 
 # Format 5: Protocol Buffers (Protobuf)
 
@@ -1120,7 +1144,7 @@ curl -X POST "https://nipun-api-testing.hf.space/form/contact" \
 # curl: File Upload
 
 ```bash
-# Upload a file
+echo "CS 203" > dummy.txt
 curl -X POST "https://nipun-api-testing.hf.space/upload/file" -F "file=@dummy.txt"
 
 ```
@@ -1174,6 +1198,8 @@ pip install requests
 - Integrate with pandas, ML pipelines
 
 ---
+
+<!-- _class: tight -->
 
 # requests: Simple GET
 
@@ -1233,9 +1259,9 @@ response = requests.get(
 import requests
 
 response = requests.get(
-    "https://httpbin.org/headers",
+    "https://nipun-api-testing.hf.space/headers",
     headers={
-        "Authorization": "Bearer test-token-123",
+        "X-Custom-Header": "CS203",
         "Accept": "application/json",
         "User-Agent": "MyApp/1.0"
     }
@@ -1279,7 +1305,7 @@ response = requests.post(
     json={"name": "Laptop", "price": 999.99, "quantity": 1}
 )
 print(response.status_code)  # 201 (Created)
-print(response.json())       # {'id': 4, 'name': 'Laptop', ...}
+print(response.json()["item"])  # {'id': 4, 'name': 'Laptop', ...}
 ```
 
 ---
@@ -1291,7 +1317,7 @@ response = requests.post(
     "https://nipun-api-testing.hf.space/form/contact",
     data={"name": "Alice", "email": "alice@example.com", "message": "Hello!"}
 )
-print(response.json())  # {'status': 'received', 'name': 'Alice', ...}
+print(response.json()["data"]["name"])  # Alice
 ```
 
 **Remember:**
@@ -1480,6 +1506,8 @@ print(df[["Title", "Year", "Genre", "imdbRating"]])
 **DOM** = Document Object Model
 **Scraping** = Navigating this tree to extract data
 
+[Explore the DOM tree](https://nipunbatra.github.io/dom-tree-viewer/) · [Open the movie library](https://nipunbatra.github.io/stt-ai-teaching/html/sample-movie-website.html)
+
 ---
 
 # CSS Selectors: Finding Elements
@@ -1586,6 +1614,8 @@ print(link.attrs)              # {'href': '/movies/123', 'class': ['btn']}
 ```
 
 ---
+
+<!-- _class: tight -->
 
 # Scraping Example: Movie List
 
@@ -1717,9 +1747,11 @@ Disallow: /gp/yourstore  # No personalized pages
 
 # Our Data Collection Pipeline
 
-![width:800px](../figures/data_collection_pipeline.png)
+![w:1100](../figures/lecture-hall/join.svg)
 
 ---
+
+<!-- _class: compact -->
 
 # Step 1: Collect from API
 
@@ -1889,11 +1921,10 @@ python -c "import requests; print('Ready!')"
 - [requests](https://requests.readthedocs.io/) - Python HTTP library
 - [BeautifulSoup](https://beautiful-soup-4.readthedocs.io/) - HTML parsing
 
-**Free APIs for Practice:**
-- [JSONPlaceholder](https://jsonplaceholder.typicode.com/) - Fake REST API
-- [OMDb API](https://www.omdbapi.com/) - Movie database
-- [Public APIs](https://github.com/public-apis/public-apis) - Curated list
-- [Teaching API](https://nipun-api-testing.hf.space/) - No key needed!
+**Course tools**
+- [API Explorer](https://huggingface.co/spaces/Nipun/api-testing) · [API documentation](https://nipun-api-testing.hf.space/docs)
+- [DOM Tree Viewer](https://nipunbatra.github.io/dom-tree-viewer/) · [Movie library](https://nipunbatra.github.io/stt-ai-teaching/html/sample-movie-website.html)
+- [OMDb API](https://www.omdbapi.com/) for movie metadata
 
 ---
 

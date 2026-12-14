@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 326" width="1100" height="326" role="img">
+<title>Four failed attempts at 0, 1, 3 and 7 seconds. Another retry at 15 seconds succeeds in this example.</title>
+<path d="M74 194L137 194" stroke="#bdcfd5" stroke-width="6" stroke-dasharray="none" fill="none"/>
+<text x="105.5" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#08695c">1 s</text>
+<circle cx="74" cy="194" r="10" fill="#112e43"/>
+<text x="74" y="239" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#112e43">0</text>
+<path d="M74 56L74 126" stroke="#405f70" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="74" y="44" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#112e43">429</text>
+<path d="M137 194L263 194" stroke="#bdcfd5" stroke-width="6" stroke-dasharray="none" fill="none"/>
+<text x="200.0" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#08695c">2 s</text>
+<circle cx="137" cy="194" r="10" fill="#112e43"/>
+<text x="137" y="239" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#112e43">1</text>
+<path d="M137 106L137 126" stroke="#405f70" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="137" y="94" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#112e43">429</text>
+<path d="M263 194L515 194" stroke="#bdcfd5" stroke-width="6" stroke-dasharray="none" fill="none"/>
+<text x="389.0" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#08695c">4 s</text>
+<circle cx="263" cy="194" r="10" fill="#112e43"/>
+<text x="263" y="239" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#112e43">3</text>
+<path d="M263 56L263 126" stroke="#405f70" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="263" y="44" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#112e43">429</text>
+<path d="M515 194L1019 194" stroke="#bdcfd5" stroke-width="6" stroke-dasharray="none" fill="none"/>
+<text x="767.0" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#08695c">8 s</text>
+<circle cx="515" cy="194" r="10" fill="#112e43"/>
+<text x="515" y="239" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#112e43">7</text>
+<path d="M515 106L515 126" stroke="#405f70" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="515" y="94" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#112e43">429</text>
+<circle cx="1019" cy="194" r="10" fill="#08695c"/>
+<text x="1019" y="239" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#112e43">15</text>
+<path d="M1019 56L1019 126" stroke="#405f70" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="1019" y="44" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#08695c">200 OK</text>
+<text x="550" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#405f70">Elapsed time in seconds</text>
+</svg>

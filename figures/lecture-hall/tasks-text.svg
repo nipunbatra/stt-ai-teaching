@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 457" width="1100" height="457" role="img">
+<title>“Mira joined Acme in May.” Three possible levels of annotation.</title>
+<text x="10" y="43" text-anchor="start" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#112e43">“Mira joined Acme in May.”</text>
+<rect x="8" y="86" width="1084" height="90" rx="7" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="52" y="141" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#08695c">1</text>
+<text x="110" y="141" text-anchor="start" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#112e43">Classify the sentence</text>
+<path d="M490 131L548 131" stroke="#08695c" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M563 131L547 140L547 122Z" fill="#08695c"/>
+<text x="615" y="141" text-anchor="start" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#08695c">Employment news</text>
+<rect x="8" y="187" width="1084" height="90" rx="7" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="52" y="242" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#08695c">2</text>
+<text x="110" y="242" text-anchor="start" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#112e43">Mark the entities</text>
+<path d="M490 232L548 232" stroke="#08695c" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M563 232L547 241L547 223Z" fill="#08695c"/>
+<text x="615" y="242" text-anchor="start" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#08695c">Mira · Acme · May</text>
+<rect x="8" y="288" width="1084" height="90" rx="7" fill="#dff4ec" stroke="none" stroke-width="2"/>
+<text x="52" y="343" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#08695c">3</text>
+<text x="110" y="343" text-anchor="start" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#112e43">Link the entities</text>
+<path d="M490 333L548 333" stroke="#08695c" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M563 333L547 342L547 324Z" fill="#08695c"/>
+<text x="615" y="343" text-anchor="start" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#08695c">Mira works for Acme</text>
+<text x="550" y="432" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#405f70">More detail per example generally takes more annotation time.</text>
+</svg>

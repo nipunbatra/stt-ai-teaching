@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 478" width="1100" height="478" role="img">
+<title>Each row is a new model fit. Each column is held out exactly once.</title>
+<text x="315" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#405f70">Fold 1</text>
+<text x="194" y="93" text-anchor="end" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#112e43">Fit 1</text>
+<rect x="242" y="54" width="146" height="58" rx="5" fill="#08695c" stroke="none" stroke-width="2"/>
+<text x="315" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#ffffff">Validate</text>
+<text x="194" y="162" text-anchor="end" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#112e43">Fit 2</text>
+<rect x="242" y="123" width="146" height="58" rx="5" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="315" y="161" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#405f70">Train</text>
+<text x="194" y="231" text-anchor="end" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#112e43">Fit 3</text>
+<rect x="242" y="192" width="146" height="58" rx="5" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="315" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#405f70">Train</text>
+<text x="194" y="300" text-anchor="end" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#112e43">Fit 4</text>
+<rect x="242" y="261" width="146" height="58" rx="5" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="315" y="299" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#405f70">Train</text>
+<text x="194" y="369" text-anchor="end" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#112e43">Fit 5</text>
+<rect x="242" y="330" width="146" height="58" rx="5" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="315" y="368" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#405f70">Train</text>
+<text x="485" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#405f70">Fold 2</text>
+<rect x="412" y="54" width="146" height="58" rx="5" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="485" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#405f70">Train</text>
+<rect x="412" y="123" width="146" height="58" rx="5" fill="#08695c" stroke="none" stroke-width="2"/>
+<text x="485" y="161" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#ffffff">Validate</text>
+<rect x="412" y="192" width="146" height="58" rx="5" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="485" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#405f70">Train</text>
+<rect x="412" y="261" width="146" height="58" rx="5" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="485" y="299" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#405f70">Train</text>
+<rect x="412" y="330" width="146" height="58" rx="5" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="485" y="368" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#405f70">Train</text>
+<text x="655" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#405f70">Fold 3</text>
+<rect x="582" y="54" width="146" height="58" rx="5" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="655" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#405f70">Train</text>
+<rect x="582" y="123" width="146" height="58" rx="5" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="655" y="161" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#405f70">Train</text>
+<rect x="582" y="192" width="146" height="58" rx="5" fill="#08695c" stroke="none" stroke-width="2"/>
+<text x="655" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#ffffff">Validate</text>
+<rect x="582" y="261" width="146" height="58" rx="5" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="655" y="299" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#405f70">Train</text>
+<rect x="582" y="330" width="146" height="58" rx="5" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="655" y="368" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#405f70">Train</text>
+<text x="825" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#405f70">Fold 4</text>
+<rect x="752" y="54" width="146" height="58" rx="5" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="825" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#405f70">Train</text>
+<rect x="752" y="123" width="146" height="58" rx="5" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="825" y="161" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#405f70">Train</text>
+<rect x="752" y="192" width="146" height="58" rx="5" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="825" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#405f70">Train</text>
+<rect x="752" y="261" width="146" height="58" rx="5" fill="#08695c" stroke="none" stroke-width="2"/>
+<text x="825" y="299" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#ffffff">Validate</text>
+<rect x="752" y="330" width="146" height="58" rx="5" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="825" y="368" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#405f70">Train</text>
+<text x="995" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#405f70">Fold 5</text>
+<rect x="922" y="54" width="146" height="58" rx="5" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="995" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#405f70">Train</text>
+<rect x="922" y="123" width="146" height="58" rx="5" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="995" y="161" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#405f70">Train</text>
+<rect x="922" y="192" width="146" height="58" rx="5" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="995" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#405f70">Train</text>
+<rect x="922" y="261" width="146" height="58" rx="5" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="995" y="299" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#405f70">Train</text>
+<rect x="922" y="330" width="146" height="58" rx="5" fill="#08695c" stroke="none" stroke-width="2"/>
+<text x="995" y="368" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#ffffff">Validate</text>
+<text x="550" y="452" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#08695c">Each fold supplies validation data once. Average the five scores.</text>
+</svg>

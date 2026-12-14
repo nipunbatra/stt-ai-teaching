@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 210" width="1100" height="210" role="img">
+<title>Prepare the data, then train, evaluate and deploy.</title>
+<rect x="0" y="82" width="170" height="106" rx="6" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="85" y="123" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#112e43">Collect</text>
+<text x="85" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#405f70">API or files</text>
+<path d="M155 71L184 71" stroke="#08695c" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M199 71L183 80L183 62Z" fill="#08695c"/>
+<rect x="184" y="82" width="170" height="106" rx="6" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="269" y="123" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#112e43">Validate</text>
+<text x="269" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#405f70">Check schema</text>
+<path d="M339 71L368 71" stroke="#08695c" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M383 71L367 80L367 62Z" fill="#08695c"/>
+<rect x="368" y="82" width="170" height="106" rx="6" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="453" y="123" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#112e43">Label</text>
+<text x="453" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#405f70">Set targets</text>
+<path d="M523 71L552 71" stroke="#08695c" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M567 71L551 80L551 62Z" fill="#08695c"/>
+<rect x="552" y="82" width="170" height="106" rx="6" fill="#dff4ec" stroke="none" stroke-width="2"/>
+<text x="637" y="123" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#112e43">Train</text>
+<text x="637" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#405f70">Fit a model</text>
+<path d="M707 71L736 71" stroke="#08695c" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M751 71L735 80L735 62Z" fill="#08695c"/>
+<rect x="736" y="82" width="170" height="106" rx="6" fill="#dff4ec" stroke="none" stroke-width="2"/>
+<text x="821" y="123" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#112e43">Evaluate</text>
+<text x="821" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#405f70">Test on holdout</text>
+<path d="M891 71L920 71" stroke="#08695c" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M935 71L919 80L919 62Z" fill="#08695c"/>
+<rect x="920" y="82" width="170" height="106" rx="6" fill="#dff4ec" stroke="none" stroke-width="2"/>
+<text x="1005" y="123" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#112e43">Deploy</text>
+<text x="1005" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#405f70">Serve results</text>
+<text x="269" y="33" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#112e43">DATA PREPARATION</text>
+<path d="M0 49L538 49" stroke="#112e43" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<text x="821" y="33" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#08695c">MODELING AND DELIVERY</text>
+<path d="M552 49L1090 49" stroke="#08695c" stroke-width="4" stroke-dasharray="none" fill="none"/>
+</svg>

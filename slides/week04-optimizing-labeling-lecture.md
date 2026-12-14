@@ -1,6 +1,6 @@
 ---
 marp: true
-theme: iitgn-modern
+theme: lecture-hall
 paginate: true
 ---
 
@@ -117,6 +117,8 @@ What if we could label *smarter* instead of labeling *everything*?
 
 ---
 
+<!-- _class: tight -->
+
 # What is Active Learning?
 
 **Core Idea**: Let the model choose which examples to label.
@@ -209,6 +211,8 @@ reviews = [
 
 ---
 
+<!-- _class: tight -->
+
 # Query Strategies: How to Pick Examples
 
 **Model predicts class probabilities** → Use them to find informative examples
@@ -238,6 +242,8 @@ reviews = [
 **Both peak at P(+) = 0.5** — maximum uncertainty when model is 50-50!
 
 ---
+
+<!-- _class: tight -->
 
 # Query Strategies: 3-Class Comparison
 
@@ -280,6 +286,8 @@ ALGORITHM:
 
 ---
 
+<!-- _class: tight -->
+
 # Active Learning: Python Pseudocode
 
 ```python
@@ -309,14 +317,14 @@ for i in range(budget):
 
 ---
 
-# Active Learning: Typical Results
+# How many labels would we save?
 
-![w:550](images/week04/active_learning_results.png)
+![w:965](../figures/lecture-hall/learning-curves.svg)
 
-| Interpretation | Reading | Benefit |
-|----------------|---------|---------|
-| **Horizontal (green)** | Fix accuracy at 90% | 50% fewer labels needed |
-| **Vertical (purple)** | Fix budget at 200 labels | +15% higher accuracy |
+**Illustrative learning curves** · Compare the same test set at two budgets.
+
+- At 90% accuracy, active learning uses 200 labels instead of 400. That saves **50%**.
+- At 200 labels, the scores are 90% and 75%. The gap is **15 percentage points**.
 
 ---
 
@@ -413,6 +421,8 @@ Each example covers a **different confusion** — each label teaches something n
 - Use diversity to avoid redundant batches
 
 ---
+
+<!-- _class: tight -->
 
 # Query By Committee (QBC)
 
@@ -589,6 +599,8 @@ def lf_exclamation_count(text):
 
 ---
 
+<!-- _class: tight -->
+
 # Labeling Functions: Netflix Example
 
 ```python
@@ -625,6 +637,8 @@ Libraries such as Snorkel add a `@labeling_function` decorator, but the idea is 
 **Key tradeoff**: Each LF may be weak alone, but combining many gives coverage + accuracy!
 
 ---
+
+<!-- _class: tight -->
 
 # Labeling Functions: Types
 
@@ -851,6 +865,8 @@ One equation, two unknowns (α₁, α₂). Need a 3rd LF!
 
 ---
 
+<!-- _class: compact -->
+
 # Step 3e: Solving with Gradient Descent (PyTorch)
 
 ```python
@@ -947,6 +963,8 @@ $$P(\text{POS}) = \frac{e^{1.39}}{e^{1.39} + e^{2.20}} = \frac{4.0}{4.0 + 9.0} =
 → LF₂ has higher accuracy (α₂=0.90 > α₁=0.80), so its vote dominates! (Review 6: LF₁ only ever votes POS, so it abstains; no conflict.)
 
 ---
+
+<!-- _class: tight -->
 
 # Worked Example: Step 5 — Train Final Model
 
@@ -1097,11 +1115,17 @@ Label:"""
 
 # LLM Labeling Quality Control
 
-![w:750](images/week04/llm_quality_control.jpg)
+![w:1100](../figures/lecture-hall/label-check.svg)
 
-**Always validate!** Sample 50-100 labels and check human-LLM agreement before trusting the full batch.
+Start with 50–100 examples sampled across classes. Which errors recur?
+
+- Compare human and model labels for each class. Check the disagreements by hand.
+- If you route by confidence, measure accuracy in each confidence range on held-out data.
+- Send uncertain cases to a person and audit a sample of the accepted labels.
 
 ---
+
+<!-- _class: tight -->
 
 # When LLMs Struggle
 
@@ -1129,6 +1153,8 @@ What exactly counts as "slightly negative"?
 ```
 
 ---
+
+<!-- _class: tight -->
 
 # Hybrid Approach: LLM + Human
 

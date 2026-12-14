@@ -1,6 +1,6 @@
 ---
 marp: true
-theme: iitgn-modern
+theme: lecture-hall
 paginate: true
 math: mathjax
 ---
@@ -360,13 +360,13 @@ Every model has **knobs** that control how flexible it is:
 
 ---
 
-# Polynomial Fits: Degree 1, 3, and 15
+# Which curve would you trust on new data?
 
-![w:800](images/week07/polynomial_complexity.jpg)
+All three models fit the **same 16 synthetic points** on the same scale.
 
-**Degree 1**: Misses the curve entirely (**underfitting**)
-**Degree 3**: Captures the pattern, ignores noise (**good fit**)
-**Degree 15**: Passes through every point — memorizes noise (**overfitting**)
+![w:1100](../figures/lecture-hall/polynomial-fits.svg)
+
+Degree 15 follows every point. Degree 3 captures the main trend. **Which has lower validation error?** We need held-out observations to find out.
 
 ---
 
@@ -417,9 +417,9 @@ depth=None: Train=1.000  Test=0.762   ← severe overfitting
 
 # The U-Shaped Curve
 
-![w:700](images/week07/underfit_overfit_curve.png)
+![w:990](../figures/lecture-hall/generalization.svg)
 
-As complexity increases: **training error always goes down**, but **test error goes down then back up**. The gap between them = overfitting.
+In this example, **training error falls** as complexity increases. **Test error rises** beyond the minimum. Where would you expect overfitting?
 
 ---
 
@@ -476,6 +476,8 @@ That 87% is **optimistically biased**. You searched 100 options and picked the l
 **Using the test set for ANY decision contaminates your evaluation.**
 
 ---
+
+<!-- _class: tight -->
 
 # Solution: Three-Way Split
 
@@ -556,7 +558,7 @@ Also: the validation score depends on *which* 200 samples landed in validation. 
 
 # K-Fold Cross-Validation
 
-![w:600](images/week07/kfold_diagram.png)
+![w:1110](../figures/lecture-hall/cross-validation.svg)
 
 ---
 
@@ -682,6 +684,8 @@ How? Separate samples by class, then deal them round-robin into folds.
 
 ---
 
+<!-- _class: tight -->
+
 # Stratified K-Fold: From Scratch (Diagram)
 
 ![w:730](images/week07/stratified_kfold_scratch.png)
@@ -690,6 +694,8 @@ How? Separate samples by class, then deal them round-robin into folds.
 Each fold preserves the original class ratio.
 
 ---
+
+<!-- _class: tight -->
 
 # Stratified K-Fold: From Scratch (Code)
 
@@ -953,6 +959,8 @@ best.fit(X, y)  # retrain on ALL data — maximize what the model learns
 | Same patient in train and test | Data leakage | Use `GroupKFold` |
 
 ---
+
+<!-- _class: tight -->
 
 # The Lucky Seed Problem
 

@@ -1,6 +1,6 @@
 ---
 marp: true
-theme: iitgn-modern
+theme: lecture-hall
 paginate: true
 ---
 
@@ -58,6 +58,8 @@ API          →  machines can talk to your model
 
 ---
 
+<!-- _class: tight -->
+
 # What Is an API?
 
 **Analogy: The Drive-Thru Window**
@@ -82,6 +84,8 @@ You don't care HOW they cook it. You just get what you ordered.
 
 ---
 
+<!-- _class: tight -->
+
 # HTTP in 30 Seconds
 
 For ML, you only need **two** HTTP methods:
@@ -103,6 +107,8 @@ And **four** status codes:
 That's it. You now know enough HTTP.
 
 ---
+
+<!-- _class: tight -->
 
 # JSON — The Universal Translator
 
@@ -132,6 +138,8 @@ They look the same! Python dicts map directly to JSON.
 
 ---
 
+<!-- _class: tight -->
+
 # Meet FastAPI — Hello World
 
 ```python
@@ -157,6 +165,8 @@ Now visit:
 **5 lines of code. A working API. Free documentation.**
 
 ---
+
+<!-- _class: tight -->
 
 # Pydantic — The Bouncer at the Door
 
@@ -184,6 +194,8 @@ Send `{"budget": -5, "runtime": 120, ...}` and you get back:
 **Automatic 422 error. No manual if-checks needed.** The bouncer does the work.
 
 ---
+
+<!-- _class: compact -->
 
 # Serving a Model — The Money Slide
 
@@ -241,6 +253,8 @@ Your mom doesn't want to type that. Your project evaluator doesn't either.
 **We need a face for our model.**
 
 ---
+
+<!-- _class: compact -->
 
 # Gradio — The Pop-Up Kiosk
 
@@ -318,6 +332,8 @@ demo.launch(share=True)
 For class projects: push to **Hugging Face Spaces** for a permanent link.
 
 ---
+
+<!-- _class: tight -->
 
 # Streamlit — The Mission Control Dashboard
 
@@ -450,6 +466,8 @@ docker run -p 8000:8000 movie-api
 Tip: ML APIs keep services **stateless** — same input always gives same output, so you can run multiple copies behind a load balancer.
 
 ---
+
+<!-- _class: tight -->
 
 # The Full Journey
 

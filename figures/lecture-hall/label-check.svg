@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 150" width="1100" height="150" role="img">
+<title>Compare labels on a held-out human-labeled sample. Inspect disagreements before expanding the batch.</title>
+<rect x="0" y="12" width="310" height="126" rx="8" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="155.0" y="70.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#112e43">Label a sample</text>
+<text x="155.0" y="105.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#112e43">Human reference</text>
+<path d="M324 75L366 75" stroke="#08695c" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M381 75L365 84L365 66Z" fill="#08695c"/>
+<rect x="395" y="12" width="310" height="126" rx="8" fill="#112e43" stroke="none" stroke-width="2"/>
+<text x="550.0" y="70.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#ffffff">Compare labels</text>
+<text x="550.0" y="105.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#ffffff">Review disagreements</text>
+<path d="M719 75L761 75" stroke="#08695c" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M776 75L760 84L760 66Z" fill="#08695c"/>
+<rect x="790" y="12" width="310" height="126" rx="8" fill="#dff4ec" stroke="none" stroke-width="2"/>
+<text x="945.0" y="70.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#08695c">Revise the rules</text>
+<text x="945.0" y="105.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#08695c">Check on fresh data</text>
+</svg>

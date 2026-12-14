@@ -1,6 +1,6 @@
 ---
 marp: true
-theme: iitgn-modern
+theme: lecture-hall
 paginate: true
 math: mathjax
 ---
@@ -112,11 +112,11 @@ Instagram filters = color augmentation. Your brain still recognizes the scene!
 
 ---
 
-# MNIST: 1 Digit → 10 Training Examples
+# One handwritten digit, eight variations
 
 ![w:750](images/week05/digit_augmentation_examples.jpg)
 
-Each transform simulates real-world variation (tilted writing, different pens, lighting, etc.)
+The center shows the original 7. Which of the eight variations would you expect to see in real handwriting?
 
 ---
 
@@ -297,6 +297,8 @@ mixed_label = area_ratio * label_A + (1 - area_ratio) * label_B
 
 ---
 
+<!-- _class: tight -->
+
 # Object Detection: Albumentations Code
 
 ```python
@@ -423,6 +425,8 @@ transform = A.Compose([
 
 ---
 
+<!-- _class: tight -->
+
 # Albumentations: The Go-To Library
 
 ```python
@@ -454,11 +458,13 @@ Each transform is applied with probability `p` - stochastic augmentation!
 
 ---
 
-# Medical Imaging: Be VERY Careful!
+# What changes when you flip a medical image?
 
-![w:750](images/week05/medical_chest_xray_danger.jpg)
+![w:1010](../figures/lecture-hall/flip.svg)
 
-**Flipping a chest X-ray puts the heart on the wrong side!**
+**Schematic** · The marked region is still present, but its position in the image has changed.
+
+If the target depends on side or location, update the annotation or skip the flip.
 
 ---
 
@@ -575,6 +581,8 @@ back = translate(german, "Helsinki-NLP/opus-mt-de-en")
 ```
 
 ---
+
+<!-- _class: tight -->
 
 # LLM Paraphrasing
 
@@ -801,6 +809,8 @@ A.Rotate(limit=15, p=0.3)
 ```
 
 ---
+
+<!-- _class: compact -->
 
 # RandAugment: Automatic Selection
 

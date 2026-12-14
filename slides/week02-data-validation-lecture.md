@@ -1,6 +1,6 @@
 ---
 marp: true
-theme: iitgn-modern
+theme: lecture-hall
 paginate: true
 ---
 
@@ -115,6 +115,8 @@ print(df.head())
 
 ---
 
+<!-- _class: tight -->
+
 # Let's Dig Deeper
 
 ```python
@@ -207,6 +209,8 @@ YouTube videos for reference:
 **You can't skip layers. Each depends on the one below.**
 
 ---
+
+<!-- _class: tight -->
 
 # The Cost of Skipping Validation
 
@@ -516,6 +520,8 @@ movies.csv: us-ascii        # plain ASCII = valid UTF-8
 
 ---
 
+<!-- _class: tight -->
+
 # The `wc` Command
 
 **Word count - but more useful for lines and characters.**
@@ -711,6 +717,8 @@ $ cut -d',' -f1 movies.csv | sort | uniq -c | sort -rn | head -5
 
 ---
 
+<!-- _class: tight -->
+
 # The `cut` Command
 
 **Extract columns from delimited data.**
@@ -755,6 +763,8 @@ $ grep -c "N/A" movies.csv
 ```
 
 ---
+
+<!-- _class: tight -->
 
 # `grep` Options
 
@@ -826,6 +836,8 @@ $ cat movies.json
 **Solution**: `jq` - a lightweight JSON processor.
 
 ---
+
+<!-- _class: tight -->
 
 # The jq Mental Model
 
@@ -1099,6 +1111,8 @@ $ cat movies.json | jq 'group_by(.Year) | map({year: .[0].Year, count: length})'
 
 ---
 
+<!-- _class: tight -->
+
 # jq: Raw Output Mode
 
 ```bash
@@ -1291,6 +1305,8 @@ $ csvstat --count movies.csv
 ```
 
 ---
+
+<!-- _class: tight -->
 
 # csvcut: Select Columns
 
@@ -1682,6 +1698,8 @@ $ csvcut -c rating movies.csv | sort | uniq -c | sort -rn | head
 
 ---
 
+<!-- _class: compact -->
+
 # Why Schemas Matter
 
 **Without schema:**
@@ -1708,6 +1726,8 @@ schema = {
 - Early error detection
 
 ---
+
+<!-- _class: compact -->
 
 # JSON Schema: The Standard
 
@@ -1804,6 +1824,8 @@ schema = {
 
 ---
 
+<!-- _class: tight -->
+
 # JSON Schema: Arrays
 
 ```json
@@ -1888,6 +1910,8 @@ schema = {
 **Full schema:** `cat data/movie_schema.json | jq .`
 
 ---
+
+<!-- _class: tight -->
 
 # Validating with Python
 
@@ -2205,6 +2229,8 @@ old_data.txt: ISO-8859 text
 
 ---
 
+<!-- _class: tight -->
+
 # Encoding Problems in Practice
 
 **What you expect:**
@@ -2245,6 +2271,8 @@ $ python -c "import chardet; print(chardet.detect(open('movies.csv','rb').read()
 ```
 
 ---
+
+<!-- _class: tight -->
 
 # Converting Encodings
 
@@ -2293,6 +2321,8 @@ Say "Hello",2020,A movie about "greetings"   <- WRONG!
 **Rule**: Fields with commas, quotes, or newlines must be quoted.
 
 ---
+
+<!-- _class: tight -->
 
 # CSV Edge Cases: Line Endings
 
@@ -2418,6 +2448,8 @@ print(f"Converted {missing_count} invalid years to NaN")
 
 ---
 
+<!-- _class: tight -->
+
 # Principle 2: Fail Fast
 
 **Stop immediately when you find invalid data.**
@@ -2482,6 +2514,8 @@ def validate_year(year):
 
 ---
 
+<!-- _class: tight -->
+
 # Principle 5: Log Validation Failures
 
 **Keep records of what failed and why.**
@@ -2508,6 +2542,8 @@ def validate_movies(movies):
 - Audit trail
 
 ---
+
+<!-- _class: tight -->
 
 # Principle 6: Separate Validation from Cleaning
 

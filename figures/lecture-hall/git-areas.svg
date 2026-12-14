@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 200" width="1100" height="200" role="img">
+<title>git add stages a version of the file. git commit records the staged snapshot.</title>
+<rect x="0" y="40" width="268" height="122" rx="8" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="134.0" y="96.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#112e43">Working tree</text>
+<text x="134.0" y="131.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#112e43">Edit train.py</text>
+<path d="M279 118L391 118" stroke="#08695c" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M406 118L390 127L390 109Z" fill="#08695c"/>
+<text x="341" y="89" text-anchor="middle" font-family="monospace" font-size="20" font-weight="700" fill="#112e43">git add</text>
+<rect x="415" y="40" width="268" height="122" rx="8" fill="#dff4ec" stroke="none" stroke-width="2"/>
+<text x="549.0" y="96.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#112e43">Index</text>
+<text x="549.0" y="131.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#112e43">Stage this version</text>
+<path d="M694 118L806 118" stroke="#08695c" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M821 118L805 127L805 109Z" fill="#08695c"/>
+<text x="756" y="89" text-anchor="middle" font-family="monospace" font-size="20" font-weight="700" fill="#112e43">git commit</text>
+<rect x="830" y="40" width="268" height="122" rx="8" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="964.0" y="96.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#112e43">Repository</text>
+<text x="964.0" y="131.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#112e43">Save a snapshot</text>
+</svg>

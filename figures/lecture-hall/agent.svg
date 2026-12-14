@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 356" width="1100" height="356" role="img">
+<title>The model returns an answer or requests a tool. The application executes the tool and returns the result to the model.</title>
+<rect x="10" y="20" width="223" height="100" rx="8" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="121.5" y="79.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#112e43">Question</text>
+<path d="M248 70L346 70" stroke="#08695c" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M361 70L345 79L345 61Z" fill="#08695c"/>
+<rect x="373" y="20" width="332" height="100" rx="8" fill="#112e43" stroke="none" stroke-width="2"/>
+<text x="539.0" y="65.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#ffffff">Model</text>
+<text x="539.0" y="100.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#ffffff">Choose the next step</text>
+<path d="M719 70L833 70" stroke="#08695c" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M848 70L832 79L832 61Z" fill="#08695c"/>
+<text x="783" y="48" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#08695c">Done</text>
+<rect x="860" y="20" width="230" height="100" rx="8" fill="#dff4ec" stroke="none" stroke-width="2"/>
+<text x="975.0" y="79.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#08695c">Answer</text>
+<path d="M623 131L623 221" stroke="#08695c" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M623 236L614 220L632 220Z" fill="#08695c"/>
+<text x="645" y="191" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#112e43">Tool call</text>
+<rect x="373" y="246" width="332" height="90" rx="8" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="539.0" y="286.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#112e43">Run the tool</text>
+<text x="539.0" y="321.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#112e43">Check the arguments</text>
+<path d="M455 236L455 146" stroke="#08695c" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M455 131L464 147L446 147Z" fill="#08695c"/>
+<text x="431" y="191" text-anchor="end" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#08695c">Tool result</text>
+</svg>

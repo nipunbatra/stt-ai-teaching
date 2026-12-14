@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 import subprocess
 
-# ─── Color palette (matches iitgn-modern.css) ──────────────────────────────
+# ─── Color palette (original course palette) ──────────────────────────────
 
 PRIMARY = '#1e3a5f'
 PRIMARY_LIGHT = '#2e5a8f'

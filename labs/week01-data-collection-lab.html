@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>CS 203: Software Tools and Techniques for AI - Week 1 Lab: Data Collection for Machine Learning</title>
+<title>CS 203 · Software tools and techniques for AI - Week 1 Lab: Data Collection for Machine Learning</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -17,7 +17,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
   vertical-align: middle;
 }
 /* CSS for syntax highlighting */
@@ -74,7 +74,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark.min.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark.min.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -122,15 +122,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav navbar-nav-scroll me-auto">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../index.html"> 
+    <a class="nav-link" href="../index.html">
 <span class="menu-text">Home</span></a>
-  </li>  
+  </li>
   <li class="nav-item">
-    <a class="nav-link" href="https://nipunbatra.github.io/stt-ai-26/"> 
-<span class="menu-text">Course Website</span></a>
-  </li>  
+    <a class="nav-link" href="https://nipunbatra.github.io/stt-ai-26/">
+<span class="menu-text">2026 archive</span></a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="https://nipunbatra.github.io">
+<span class="menu-text">Instructor</span></a>
+  </li>
 </ul>
           </div> <!-- /navcollapse -->
           <div class="quarto-navbar-tools">
@@ -143,7 +147,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
+
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
@@ -156,11 +160,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div class="quarto-title-meta">
 
-    
-  
-    
+
+
+
   </div>
-  
+
 
 
 </header>
@@ -168,6 +172,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <p><strong>CS 203: Software Tools and Techniques for AI</strong></p>
 <hr>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="https://colab.research.google.com/github/nipunbatra/stt-ai-teaching/blob/master/labs/week01-data-collection-lab.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" class="img-fluid figure-img" alt="Open In Colab"></a></p>
+<figcaption>Open In Colab</figcaption>
+</figure>
+</div>
 <section id="lab-overview" class="level2">
 <h2 class="anchored" data-anchor-id="lab-overview">Lab Overview</h2>
 <p>In this lab, you will learn to collect data from the web using:</p>
@@ -175,14 +185,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>HTTP fundamentals</strong> - Understanding how the web works</li>
 <li><strong>curl</strong> - Command-line HTTP client</li>
 <li><strong>Python requests</strong> - Programmatic API calls</li>
-<li><strong>BeautifulSoup</strong> - Web scraping when APIs don’t exist</li>
+<li><strong>BeautifulSoup</strong> - Web scraping when APIs don't exist</li>
 </ol>
 <p><strong>Goal</strong>: Build a movie data collection pipeline for Netflix-style movie prediction.</p>
 <hr>
 </section>
 <section id="setup" class="level2">
 <h2 class="anchored" data-anchor-id="setup">Setup</h2>
-<p>First, let’s install and import the required libraries.</p>
+<p>First, let's install and import the required libraries.</p>
 <div id="cell-2" class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Install required packages (uncomment if needed)</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># !pip install requests beautifulsoup4 pandas</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -204,18 +214,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="understanding-urls" class="level2">
 <h2 class="anchored" data-anchor-id="understanding-urls">1.1 Understanding URLs</h2>
 <p>A URL (Uniform Resource Locator) has several components:</p>
-<pre><code>https://api.omdbapi.com:443/v1/movies?t=Inception&amp;y=2010#details
+<pre><code>https://www.omdbapi.com:443/v1/movies?t=Inception&amp;y=2010#details
 └─┬──┘ └──────┬───────┘└┬─┘└───┬───┘└─────────┬────────┘└───┬───┘
   │           │         │      │              │             │
 Protocol    Host      Port   Path          Query        Fragment</code></pre>
 <section id="question-1.1-solved-parse-a-url" class="level3">
 <h3 class="anchored" data-anchor-id="question-1.1-solved-parse-a-url">Question 1.1 (Solved): Parse a URL</h3>
-<p>Use Python’s <code>urllib.parse</code> to break down a URL into its components.</p>
+<p>Use Python's <code>urllib.parse</code> to break down a URL into its components.</p>
 <div id="cell-6" class="cell">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># SOLVED EXAMPLE</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> urllib.parse <span class="im">import</span> urlparse, parse_qs</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> <span class="st">"https://api.omdbapi.com/?apikey=demo&amp;t=Inception&amp;y=2010"</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> <span class="st">"https://www.omdbapi.com/?apikey=demo&amp;t=Inception&amp;y=2010"</span></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>parsed <span class="op">=</span> urlparse(url)</span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
@@ -291,7 +301,7 @@ Protocol    Host      Port   Path          Query        Fragment</code></pre>
 <h3 class="anchored" data-anchor-id="question-1.3-match-status-codes">Question 1.3: Match Status Codes</h3>
 <p>Match each scenario to the most likely HTTP status code:</p>
 <ol type="1">
-<li>You requested a movie that doesn’t exist in the database</li>
+<li>You requested a movie that doesn't exist in the database</li>
 <li>You made too many requests and hit the rate limit</li>
 <li>Your API key is invalid</li>
 <li>The request was successful and data was returned</li>
@@ -316,17 +326,16 @@ Protocol    Host      Port   Path          Query        Fragment</code></pre>
 </section>
 <section id="part-2-making-requests-with-curl" class="level1">
 <h1>Part 2: Making Requests with <code>curl</code></h1>
-<p><code>curl</code> is a command-line tool for making HTTP requests. It’s essential for quick testing.</p>
+<p><code>curl</code> is a command-line tool for making HTTP requests. It's essential for quick testing.</p>
 <section id="basic-curl-commands" class="level2">
 <h2 class="anchored" data-anchor-id="basic-curl-commands">2.1 Basic curl Commands</h2>
 <p>You can run shell commands in Jupyter using <code>!</code> prefix.</p>
 <section id="question-2.1-solved-your-first-api-call" class="level3">
 <h3 class="anchored" data-anchor-id="question-2.1-solved-your-first-api-call">Question 2.1 (Solved): Your First API Call</h3>
-<p>Let’s call a simple public API that requires no authentication.</p>
+<p>Open <a href="https://huggingface.co/spaces/Nipun/api-testing">API Explorer</a>, select <strong>List Items</strong> and click <strong>Send</strong>. Call the same Space from the notebook below. No API key is needed.</p>
 <div id="cell-14" class="cell">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># SOLVED EXAMPLE</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># JSONPlaceholder is a free fake API for testing</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>curl <span class="op">-</span>s <span class="st">"https://jsonplaceholder.typicode.com/posts/1"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>curl <span class="op">-</span>sS <span class="st">"https://nipun-api-testing.hf.space/items"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="question-2.2-pretty-print-with-jq" class="level3">
@@ -335,28 +344,28 @@ Protocol    Host      Port   Path          Query        Fragment</code></pre>
 <p><strong>Hint</strong>: Pipe the curl output to jq: <code>curl ... | jq .</code></p>
 <div id="cell-16" class="cell">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># YOUR CODE HERE</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Fetch the same post but format the output with jq</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Fetch the same items but format the output with jq</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="question-2.3-extract-specific-fields-with-jq" class="level3">
 <h3 class="anchored" data-anchor-id="question-2.3-extract-specific-fields-with-jq">Question 2.3: Extract Specific Fields with jq</h3>
-<p>Fetch all posts from <code>https://jsonplaceholder.typicode.com/posts</code> and extract only the <code>title</code> field from each post.</p>
-<p><strong>Hint</strong>: Use <code>jq '.[].title'</code> to get the title from each element in the array.</p>
+<p>Fetch <code>https://nipun-api-testing.hf.space/items</code> and extract the <code>name</code> field from each item.</p>
+<p><strong>Hint</strong>: The response contains an array named <code>items</code>. Try <code>jq '.items[].name'</code>.</p>
 <div id="cell-18" class="cell">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># YOUR CODE HERE</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="question-2.4-view-response-headers" class="level3">
 <h3 class="anchored" data-anchor-id="question-2.4-view-response-headers">Question 2.4: View Response Headers</h3>
-<p>Use the <code>-I</code> flag to fetch only the response headers (no body) from: <code>https://api.github.com</code></p>
-<p>What is the value of the <code>X-RateLimit-Limit</code> header?</p>
+<p>Use <code>curl -sS -D - -o /dev/null https://nipun-api-testing.hf.space/items</code> to print the response headers and discard the body.</p>
+<p>What is the value of the <code>Content-Type</code> header? Why might <code>curl -I</code> give a different status code?</p>
 <div id="cell-20" class="cell">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># YOUR CODE HERE</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="question-2.5-add-custom-headers" class="level3">
 <h3 class="anchored" data-anchor-id="question-2.5-add-custom-headers">Question 2.5: Add Custom Headers</h3>
-<p>Make a request to <code>https://httpbin.org/headers</code> with the following custom headers: - <code>User-Agent: CS203-Lab/1.0</code> - <code>Accept: application/json</code></p>
+<p>Make a request to <code>https://nipun-api-testing.hf.space/headers</code> with the following custom headers: - <code>User-Agent: CS203-Lab/1.0</code> - <code>Accept: application/json</code></p>
 <p><strong>Hint</strong>: Use <code>-H "Header-Name: value"</code> for each header.</p>
 <div id="cell-22" class="cell">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># YOUR CODE HERE</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -377,7 +386,7 @@ Protocol    Host      Port   Path          Query        Fragment</code></pre>
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># SOLVED EXAMPLE</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> requests</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>response <span class="op">=</span> requests.get(<span class="st">"https://jsonplaceholder.typicode.com/posts/1"</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>response <span class="op">=</span> requests.get(<span class="st">"https://nipun-api-testing.hf.space/items"</span>)</span>
 <span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Status Code: </span><span class="sc">{</span>response<span class="sc">.</span>status_code<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Content-Type: </span><span class="sc">{</span>response<span class="sc">.</span>headers[<span class="st">'Content-Type'</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
@@ -386,9 +395,9 @@ Protocol    Host      Port   Path          Query        Fragment</code></pre>
 <span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(response.json())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="question-3.2-fetch-multiple-posts" class="level3">
-<h3 class="anchored" data-anchor-id="question-3.2-fetch-multiple-posts">Question 3.2: Fetch Multiple Posts</h3>
-<p>Fetch posts from <code>https://jsonplaceholder.typicode.com/posts</code> and: 1. Print the total number of posts 2. Print the titles of the first 5 posts</p>
+<section id="question-3.2-fetch-multiple-items" class="level3">
+<h3 class="anchored" data-anchor-id="question-3.2-fetch-multiple-items">Question 3.2: Fetch Multiple Items</h3>
+<p>Fetch <code>https://nipun-api-testing.hf.space/items</code> and print the total count and the names of the first three items. Compare the reported count with the length of the <code>items</code> array.</p>
 <div id="cell-27" class="cell">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># YOUR CODE HERE</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
@@ -400,24 +409,20 @@ Protocol    Host      Port   Path          Query        Fragment</code></pre>
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># SOLVED EXAMPLE</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> requests</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Bad way (manual string building)</span></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="co"># url = "https://jsonplaceholder.typicode.com/posts?userId=1"</span></span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Good way (using params)</span></span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>response <span class="op">=</span> requests.get(</span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"https://jsonplaceholder.typicode.com/posts"</span>,</span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    params<span class="op">=</span>{<span class="st">"userId"</span>: <span class="dv">1</span>}</span>
-<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>posts <span class="op">=</span> response.json()</span>
-<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"User 1 has </span><span class="sc">{</span><span class="bu">len</span>(posts)<span class="sc">}</span><span class="ss"> posts"</span>)</span>
-<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Actual URL used: </span><span class="sc">{</span>response<span class="sc">.</span>url<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>response <span class="op">=</span> requests.get(</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"https://nipun-api-testing.hf.space/search"</span>,</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    params<span class="op">=</span>{<span class="st">"q"</span>: <span class="st">"science fiction"</span>, <span class="st">"limit"</span>: <span class="dv">5</span>, <span class="st">"offset"</span>: <span class="dv">0</span>},</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    timeout<span class="op">=</span><span class="dv">10</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>response.raise_for_status()</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Request URL:"</span>, response.url)</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Parameters received by the server:"</span>, response.json())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="question-3.4-filter-posts-by-user" class="level3">
-<h3 class="anchored" data-anchor-id="question-3.4-filter-posts-by-user">Question 3.4: Filter Posts by User</h3>
-<p>Fetch all posts by user 5 and user 7. Compare how many posts each user has.</p>
-<p><strong>Hint</strong>: Make two separate requests with different <code>userId</code> values.</p>
+<section id="question-3.4-change-the-query-parameters" class="level3">
+<h3 class="anchored" data-anchor-id="question-3.4-change-the-query-parameters">Question 3.4: Change the Query Parameters</h3>
+<p>Send two requests to <code>/search</code> for the same phrase with a limit of 5. Set <code>offset</code> to 0 and then 5. How does the URL change? Which values does the server return?</p>
+<p>This endpoint echoes the search parameters. It does not return a list of movies.</p>
 <div id="cell-31" class="cell">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># YOUR CODE HERE</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
@@ -426,10 +431,10 @@ Protocol    Host      Port   Path          Query        Fragment</code></pre>
 </section>
 <section id="working-with-real-apis" class="level2">
 <h2 class="anchored" data-anchor-id="working-with-real-apis">3.2 Working with Real APIs</h2>
-<p>Let’s work with some real-world APIs.</p>
+<p>Let's work with some real-world APIs.</p>
 <section id="question-3.5-solved-github-api---public-repositories" class="level3">
 <h3 class="anchored" data-anchor-id="question-3.5-solved-github-api---public-repositories">Question 3.5 (Solved): GitHub API - Public Repositories</h3>
-<p>The GitHub API is free to use (with rate limits) and doesn’t require authentication for public data.</p>
+<p>The GitHub API is free to use (with rate limits) and doesn't require authentication for public data.</p>
 <div id="cell-34" class="cell">
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># SOLVED EXAMPLE</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> requests</span>
@@ -473,9 +478,9 @@ Protocol    Host      Port   Path          Query        Fragment</code></pre>
 </section>
 <section id="question-3.7-search-github-repositories" class="level3">
 <h3 class="anchored" data-anchor-id="question-3.7-search-github-repositories">Question 3.7: Search GitHub Repositories</h3>
-<p>Use the GitHub search API to find the top 10 most starred repositories with “machine learning” in their description.</p>
+<p>Use the GitHub search API to find the top 10 most starred repositories with "machine learning" in their description.</p>
 <p>API endpoint: <code>https://api.github.com/search/repositories</code></p>
-<p>Parameters: - <code>q</code>: search query (e.g., “machine learning”) - <code>sort</code>: “stars” - <code>order</code>: “desc” - <code>per_page</code>: 10</p>
+<p>Parameters: - <code>q</code>: search query (e.g., "machine learning") - <code>sort</code>: "stars" - <code>order</code>: "desc" - <code>per_page</code>: 10</p>
 <p>Print the name and star count of each repository.</p>
 <div id="cell-38" class="cell">
 <div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># YOUR CODE HERE</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -508,13 +513,13 @@ Protocol    Host      Port   Path          Query        Fragment</code></pre>
 <span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Test with valid URL</span></span>
 <span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Valid URL:"</span>)</span>
-<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> fetch_with_error_handling(<span class="st">"https://jsonplaceholder.typicode.com/posts/1"</span>)</span>
+<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> fetch_with_error_handling(<span class="st">"https://nipun-api-testing.hf.space/hello"</span>)</span>
 <span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> data:</span>
-<span id="cb19-22"><a href="#cb19-22" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  Got post: </span><span class="sc">{</span>data[<span class="st">'title'</span>][:<span class="dv">50</span>]<span class="sc">}</span><span class="ss">..."</span>)</span>
+<span id="cb19-22"><a href="#cb19-22" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  Message: </span><span class="sc">{</span>data[<span class="st">'message'</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb19-23"><a href="#cb19-23" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb19-24"><a href="#cb19-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Test with invalid URL (404)</span></span>
 <span id="cb19-25"><a href="#cb19-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Invalid URL (404):"</span>)</span>
-<span id="cb19-26"><a href="#cb19-26" aria-hidden="true" tabindex="-1"></a>fetch_with_error_handling(<span class="st">"https://jsonplaceholder.typicode.com/posts/99999"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb19-26"><a href="#cb19-26" aria-hidden="true" tabindex="-1"></a>fetch_with_error_handling(<span class="st">"https://nipun-api-testing.hf.space/status/404"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="question-3.9-robust-fetcher-function" class="level3">
@@ -526,7 +531,7 @@ Protocol    Host      Port   Path          Query        Fragment</code></pre>
 <li>Waits 1 second between retries</li>
 <li>Returns the JSON data if successful, None otherwise</li>
 </ol>
-<p>Test it with <code>https://httpbin.org/status/500</code> (always returns 500) and <code>https://jsonplaceholder.typicode.com/posts/1</code> (always works).</p>
+<p>Test it with <code>https://nipun-api-testing.hf.space/status/500</code> (always returns 500) and <code>https://nipun-api-testing.hf.space/hello</code> (normally returns 200).</p>
 <div id="cell-43" class="cell">
 <div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># YOUR CODE HERE</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time</span>
@@ -537,11 +542,11 @@ Protocol    Host      Port   Path          Query        Fragment</code></pre>
 <span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Test your function</span></span>
 <span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a><span class="co"># print("Testing with working URL:")</span></span>
-<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a><span class="co"># result = safe_fetch("https://jsonplaceholder.typicode.com/posts/1")</span></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a><span class="co"># result = safe_fetch("https://nipun-api-testing.hf.space/hello")</span></span>
 <span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a><span class="co"># print(f"Result: {result}")</span></span>
 <span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a><span class="co"># print("\nTesting with failing URL (500):")</span></span>
-<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a><span class="co"># result = safe_fetch("https://httpbin.org/status/500")</span></span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a><span class="co"># result = safe_fetch("https://nipun-api-testing.hf.space/status/500")</span></span>
 <span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a><span class="co"># print(f"Result: {result}")</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <hr>
@@ -550,16 +555,24 @@ Protocol    Host      Port   Path          Query        Fragment</code></pre>
 </section>
 <section id="part-4-the-omdb-movie-api" class="level1">
 <h1>Part 4: The OMDb Movie API</h1>
-<p>Now let’s work with the OMDb API - our main data source for the Netflix project.</p>
+<p>Now let's work with the OMDb API - our main data source for the Netflix project.</p>
 <p><strong>Note</strong>: You need an API key from https://www.omdbapi.com/apikey.aspx (free tier available).</p>
-<p>For this lab, we’ll use a demo key that has limited functionality.</p>
+<p>Set your own key as <code>OMDB_API_KEY</code> using the instructions below.</p>
 <div id="cell-45" class="cell">
-<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Set your API key here</span></span>
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Never hard-code API keys: notebooks get shared and pushed to GitHub, and leaked keys get abused.</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Get a free key from: https://www.omdbapi.com/apikey.aspx</span></span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>OMDB_API_KEY <span class="op">=</span> <span class="st">"YOUR_API_KEY_HERE"</span>  <span class="co"># Replace with your actual key</span></span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="co"># For demo purposes, you can try with key "demo" but it's very limited</span></span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="co"># OMDB_API_KEY = "demo"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="co">#   Colab: add it under Secrets (key icon, left sidebar) with the name OMDB_API_KEY</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="co">#   Local: export OMDB_API_KEY=... (or a git-ignored .env file + python-dotenv's load_dotenv())</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>    <span class="im">from</span> google.colab <span class="im">import</span> userdata          <span class="co"># Colab Secrets</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>    OMDB_API_KEY <span class="op">=</span> userdata.get(<span class="st">"OMDB_API_KEY"</span>)</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">Exception</span>:                              <span class="co"># not on Colab, or secret not set</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>    OMDB_API_KEY <span class="op">=</span> os.environ.get(<span class="st">"OMDB_API_KEY"</span>)</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> OMDB_API_KEY:</span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"OMDB_API_KEY is not set - see the comments above."</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <section id="question-4.1-solved-fetch-a-single-movie" class="level3">
 <h3 class="anchored" data-anchor-id="question-4.1-solved-fetch-a-single-movie">Question 4.1 (Solved): Fetch a Single Movie</h3>
@@ -599,7 +612,7 @@ Protocol    Host      Port   Path          Query        Fragment</code></pre>
 </section>
 <section id="question-4.2-explore-the-response" class="level3">
 <h3 class="anchored" data-anchor-id="question-4.2-explore-the-response">Question 4.2: Explore the Response</h3>
-<p>Fetch data for “The Dark Knight” and print ALL available fields in the response.</p>
+<p>Fetch data for "The Dark Knight" and print ALL available fields in the response.</p>
 <p>Which fields might be useful for predicting movie success?</p>
 <div id="cell-49" class="cell">
 <div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># YOUR CODE HERE</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -623,8 +636,8 @@ Protocol    Host      Port   Path          Query        Fragment</code></pre>
 </section>
 <section id="question-4.4-create-a-movie-dataframe" class="level3">
 <h3 class="anchored" data-anchor-id="question-4.4-create-a-movie-dataframe">Question 4.4: Create a Movie DataFrame</h3>
-<p>Using the movies you fetched, create a pandas DataFrame with these columns: - title - year (as integer) - genre - director - imdb_rating (as float) - imdb_votes (as integer, remove commas) - runtime_minutes (as integer, extract from “148 min”) - box_office (keep as string for now)</p>
-<p><strong>Hint</strong>: You’ll need to clean the data types.</p>
+<p>Using the movies you fetched, create a pandas DataFrame with these columns: - title - year (as integer) - genre - director - imdb_rating (as float) - imdb_votes (as integer, remove commas) - runtime_minutes (as integer, extract from "148 min") - box_office (keep as string for now)</p>
+<p><strong>Hint</strong>: You'll need to clean the data types.</p>
 <div id="cell-53" class="cell">
 <div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># YOUR CODE HERE</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
@@ -632,7 +645,7 @@ Protocol    Host      Port   Path          Query        Fragment</code></pre>
 <section id="question-4.5-search-movies-by-title" class="level3">
 <h3 class="anchored" data-anchor-id="question-4.5-search-movies-by-title">Question 4.5: Search Movies by Title</h3>
 <p>OMDb also has a search endpoint that returns multiple results.</p>
-<p>Use the <code>s</code> parameter instead of <code>t</code> to search for movies containing “Star Wars”.</p>
+<p>Use the <code>s</code> parameter instead of <code>t</code> to search for movies containing "Star Wars".</p>
 <p>API endpoint: <code>https://www.omdbapi.com/?apikey=YOUR_KEY&amp;s=Star Wars&amp;type=movie</code></p>
 <p>Print the title and year of each result.</p>
 <div id="cell-55" class="cell">
@@ -644,7 +657,7 @@ Protocol    Host      Port   Path          Query        Fragment</code></pre>
 <p>The OMDb search API returns 10 results per page and includes a <code>totalResults</code> field.</p>
 <p>Write a function <code>search_all_movies(query)</code> that: 1. Searches for movies matching the query 2. Fetches ALL pages of results (use the <code>page</code> parameter) 3. Returns a list of all movies found</p>
 <p><strong>Hint</strong>: <code>totalResults</code> tells you how many movies exist. Divide by 10 to get the number of pages.</p>
-<p>Test with a query that has many results like “Batman”.</p>
+<p>Test with a query that has many results like "Batman".</p>
 <div id="cell-57" class="cell">
 <div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># YOUR CODE HERE</span></span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> search_all_movies(query, api_key<span class="op">=</span>OMDB_API_KEY):</span>
@@ -660,7 +673,7 @@ Protocol    Host      Port   Path          Query        Fragment</code></pre>
 </section>
 <section id="part-5-web-scraping-with-beautifulsoup" class="level1">
 <h1>Part 5: Web Scraping with BeautifulSoup</h1>
-<p>When APIs don’t exist or don’t have what we need, we scrape.</p>
+<p>When APIs don't exist or don't have what we need, we scrape.</p>
 <section id="html-basics" class="level2">
 <h2 class="anchored" data-anchor-id="html-basics">5.1 HTML Basics</h2>
 <section id="question-5.1-solved-parse-html" class="level3">
@@ -707,7 +720,7 @@ Protocol    Host      Port   Path          Query        Fragment</code></pre>
 <section id="question-5.2-css-selectors" class="level3">
 <h3 class="anchored" data-anchor-id="question-5.2-css-selectors">Question 5.2: CSS Selectors</h3>
 <p>Rewrite the above extraction using CSS selectors (<code>.select()</code> and <code>.select_one()</code>) instead of <code>.find()</code> and <code>.find_all()</code>.</p>
-<p><strong>Hint</strong>: - <code>.movie</code> selects elements with class “movie” - <code>.movie .title</code> selects elements with class “title” inside class “movie”</p>
+<p><strong>Hint</strong>: - <code>.movie</code> selects elements with class "movie" - <code>.movie .title</code> selects elements with class "title" inside class "movie"</p>
 <div id="cell-62" class="cell">
 <div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># YOUR CODE HERE</span></span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Use the same 'soup' from above</span></span>
@@ -717,7 +730,7 @@ Protocol    Host      Port   Path          Query        Fragment</code></pre>
 </section>
 <section id="question-5.3-scrape-a-real-website" class="level3">
 <h3 class="anchored" data-anchor-id="question-5.3-scrape-a-real-website">Question 5.3: Scrape a Real Website</h3>
-<p>Let’s scrape the example website <code>http://quotes.toscrape.com/</code> which is designed for scraping practice.</p>
+<p>Let's scrape the example website <code>http://quotes.toscrape.com/</code> which is designed for scraping practice.</p>
 <p>Extract all quotes from the first page, including: - The quote text - The author name - The tags</p>
 <p>Return the results as a list of dictionaries.</p>
 <div id="cell-64" class="cell">
@@ -760,7 +773,7 @@ Protocol    Host      Port   Path          Query        Fragment</code></pre>
 </section>
 <section id="part-6-building-the-movie-data-pipeline" class="level1">
 <h1>Part 6: Building the Movie Data Pipeline</h1>
-<p>Now let’s put everything together to build a complete data collection pipeline for our Netflix project.</p>
+<p>Now let's put everything together to build a complete data collection pipeline for our Netflix project.</p>
 <section id="the-complete-pipeline" class="level2">
 <h2 class="anchored" data-anchor-id="the-complete-pipeline">6.1 The Complete Pipeline</h2>
 <section id="question-6.1-solved-movie-data-collector-class" class="level3">
@@ -869,7 +882,7 @@ Protocol    Host      Port   Path          Query        Fragment</code></pre>
 <h3 class="anchored" data-anchor-id="question-6.3-build-a-genre-based-dataset">Question 6.3: Build a Genre-Based Dataset</h3>
 <p>Use your collector to build a dataset of popular movies from different genres:</p>
 <ol type="1">
-<li>Search for 10 movies each for: “action”, “comedy”, “drama”, “horror”, “sci-fi”</li>
+<li>Search for 10 movies each for: "action", "comedy", "drama", "horror", "sci-fi"</li>
 <li>Combine all results into a single DataFrame</li>
 <li>Remove any duplicates (some movies might appear in multiple searches)</li>
 <li>Save to CSV</li>
@@ -885,9 +898,9 @@ Protocol    Host      Port   Path          Query        Fragment</code></pre>
 <ol type="1">
 <li>How many movies have missing IMDB ratings?</li>
 <li>How many movies have missing box office data?</li>
-<li>What’s the distribution of ratings? (min, max, mean, median)</li>
+<li>What's the distribution of ratings? (min, max, mean, median)</li>
 <li>Which directors appear most frequently?</li>
-<li>What’s the average runtime by genre?</li>
+<li>What's the average runtime by genre?</li>
 </ol>
 <p>These quality checks will be important for Week 2 (Data Validation)!</p>
 <div id="cell-77" class="cell">
@@ -904,7 +917,7 @@ Protocol    Host      Port   Path          Query        Fragment</code></pre>
 <h3 class="anchored" data-anchor-id="challenge-7.1-rate-limit-handler">Challenge 7.1: Rate Limit Handler</h3>
 <p>Create a <code>RateLimiter</code> class that: 1. Tracks how many requests have been made 2. Automatically adds delays to stay under a rate limit 3. Handles 429 (Too Many Requests) responses by waiting and retrying</p>
 <div class="sourceCode" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>limiter <span class="op">=</span> RateLimiter(requests_per_minute<span class="op">=</span><span class="dv">30</span>)</span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>response <span class="op">=</span> limiter.get(<span class="st">"https://api.example.com/data"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>response <span class="op">=</span> limiter.get(<span class="st">"https://nipun-api-testing.hf.space/items"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div id="cell-80" class="cell">
 <div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># YOUR CODE HERE</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
@@ -940,13 +953,13 @@ Protocol    Host      Port   Path          Query        Fragment</code></pre>
 <li><strong>Python requests</strong>: Programmatic data collection</li>
 <li><strong>Error handling</strong>: Timeouts, retries, status codes</li>
 <li><strong>OMDb API</strong>: Real-world movie data</li>
-<li><strong>BeautifulSoup</strong>: Web scraping when APIs don’t exist</li>
+<li><strong>BeautifulSoup</strong>: Web scraping when APIs don't exist</li>
 <li><strong>Data pipelines</strong>: Building reusable collection code</li>
 </ol>
 <section id="next-week" class="level2">
 <h2 class="anchored" data-anchor-id="next-week">Next Week</h2>
 <p><strong>Week 2: Data Validation &amp; Quality</strong></p>
-<p>The data we collected today is messy! Next week we’ll learn: - Schema validation with Pydantic - Data type cleaning - Handling missing values - Quality metrics</p>
+<p>The data we collected today is messy! Next week we'll learn: - Schema validation with Pydantic - Data type cleaning - Handling missing values - Quality metrics</p>
 <hr>
 </section>
 <section id="submission" class="level2">
@@ -977,7 +990,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       toggleBodyColorMode(bsSheetEl);
     }
   }
-  toggleBodyColorPrimary();  
+  toggleBodyColorPrimary();
   const disableStylesheet = (stylesheets) => {
     for (let i=0; i < stylesheets.length; i++) {
       const stylesheet = stylesheets[i];
@@ -1050,7 +1063,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       const toggle = toggles[i];
       if (toggle) {
         if (alternate) {
-          toggle.classList.add("alternate");     
+          toggle.classList.add("alternate");
         } else {
           toggle.classList.remove("alternate");
         }
@@ -1064,13 +1077,13 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       setTimeout(() => {
         window.scrollTo(0, 0);
         manageTransitions("body", true);
-      }, 40);  
+      }, 40);
     }
   }
-  const isFileUrl = () => { 
+  const isFileUrl = () => {
     return window.location.protocol === 'file:';
   }
-  const hasAlternateSentinel = () => {  
+  const hasAlternateSentinel = () => {
     let styleSentinel = getColorSchemeSentinel();
     if (styleSentinel !== null) {
       return styleSentinel === "alternate";
@@ -1098,7 +1111,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
   // Dark / light mode switch
   window.quartoToggleColorScheme = () => {
-    // Read the current dark / light value 
+    // Read the current dark / light value
     let toAlternate = !hasAlternateSentinel();
     toggleColorMode(toAlternate);
     setStyleSentinel(toAlternate);
@@ -1131,7 +1144,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   anchorJS.add('.anchored');
   const isCodeAnnotation = (el) => {
     for (const clz of el.classList) {
-      if (clz.startsWith('code-annotation-')) {                     
+      if (clz.startsWith('code-annotation-')) {
         return true;
       }
     }
@@ -1162,11 +1175,11 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       button.setAttribute("data-bs-toggle", "tooltip");
       button.setAttribute("data-bs-placement", "left");
       button.setAttribute("data-bs-title", "Copied!");
-      tooltip = new bootstrap.Tooltip(button, 
-        { trigger: "manual", 
+      tooltip = new bootstrap.Tooltip(button,
+        { trigger: "manual",
           customClass: "code-copy-button-tooltip",
           offset: [0, -8]});
-      tooltip.show();    
+      tooltip.show();
     }
     setTimeout(function() {
       if (tooltip) {
@@ -1197,6 +1210,11 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
         if (link.dataset.originalHref !== undefined) {
           link.href = link.dataset.originalHref;
         }
+          // target, if specified
+          link.setAttribute("target", "_blank");
+          if (link.getAttribute("rel") === null) {
+            link.setAttribute("rel", "noopener");
+          }
       }
     }
   function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
@@ -1222,7 +1240,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     if (onUntriggerFn) {
       config.onUntrigger = onUntriggerFn;
     }
-    window.tippy(el, config); 
+    window.tippy(el, config);
   }
   const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
   for (var i=0; i<noterefs.length; i++) {
@@ -1298,7 +1316,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     tippyHover(xref, undefined, function(instance) {
       instance.disable();
       let url = xref.getAttribute('href');
-      let hash = undefined; 
+      let hash = undefined;
       if (url.startsWith('#')) {
         hash = url;
       } else {
@@ -1326,7 +1344,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
             if (note !== null) {
               const html = processXRef(id, note);
               instance.setContent(html);
-            } 
+            }
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -1350,7 +1368,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
             }
             const html = processXRef(null, note);
             instance.setContent(html);
-          } 
+          }
         }).finally(() => {
           instance.enable();
           instance.show();
@@ -1390,7 +1408,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
             height = bottom - top;
           }
           if (top !== null && height !== null && parent !== null) {
-            // cook up a div (if necessary) and position it 
+            // cook up a div (if necessary) and position it
             let div = window.document.getElementById("code-annotation-line-highlight");
             if (div === null) {
               div = window.document.createElement("div");
@@ -1515,21 +1533,14 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Course materials by Prof.&nbsp;Nipun Batra, IIT Gandhinagar</p>
-</div>   
+<p>CS 203 Software tools and techniques for AI · IIT Gandhinagar</p>
+</div>
     <div class="nav-footer-center">
       &nbsp;
     </div>
     <div class="nav-footer-right">
-      <ul class="footer-items list-unstyled">
-    <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/nipunbatra/stt-ai-teaching">
-      <i class="bi bi-github" role="img">
-</i> 
-    </a>
-  </li>  
-</ul>
-    </div>
+<p>© 2026 <a href="https://nipunbatra.github.io">Nipun Batra</a> · Source on <a href="https://github.com/nipunbatra/stt-ai-teaching">GitHub</a> · Made with <a href="https://quarto.org">Quarto</a></p>
+</div>
   </div>
 </footer>
 

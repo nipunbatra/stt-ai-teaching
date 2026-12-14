@@ -58,8 +58,8 @@ curl -s https://nipun-api-testing.hf.space/items | jq '.items[] | {product: .nam
 # PART 4: Viewing Headers
 # -----------------------------------------------------------------------------
 
-# See response headers only (-I = HEAD request)
-curl -I https://nipun-api-testing.hf.space/items
+# GET the items and print just the headers. This route does not accept HEAD.
+curl -sS -D - -o /dev/null https://nipun-api-testing.hf.space/items
 
 # Verbose mode - see EVERYTHING (request + response)
 curl -v https://nipun-api-testing.hf.space/hello 2>&1 | head -30
@@ -135,8 +135,8 @@ curl https://nipun-api-testing.hf.space/status/200
 curl https://nipun-api-testing.hf.space/status/404
 curl https://nipun-api-testing.hf.space/status/500
 
-# Follow redirects (-L)
-curl -L https://nipun-api-testing.hf.space/status/301
+# Inspect a 301 response. This example has no Location header to follow.
+curl -i https://nipun-api-testing.hf.space/status/301
 
 # Timeout (useful for slow servers)
 curl --max-time 5 https://nipun-api-testing.hf.space/items

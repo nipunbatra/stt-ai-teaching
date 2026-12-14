@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 182" width="1100" height="182" role="img">
+<title>A diner sends an order through a waiter to the kitchen. The food travels back.</title>
+<rect x="0" y="34" width="210" height="117" rx="8" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="105.0" y="87.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#112e43">Diner</text>
+<text x="105.0" y="122.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#112e43">Client</text>
+<rect x="445" y="34" width="210" height="117" rx="8" fill="#dff4ec" stroke="none" stroke-width="2"/>
+<text x="550.0" y="87.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#112e43">Waiter</text>
+<text x="550.0" y="122.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#112e43">API</text>
+<rect x="890" y="34" width="210" height="117" rx="8" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="995.0" y="87.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#112e43">Kitchen</text>
+<text x="995.0" y="122.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#112e43">Server</text>
+<path d="M222 65L418 65" stroke="#08695c" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M433 65L417 74L417 56Z" fill="#08695c"/>
+<text x="327" y="44" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#08695c">Order</text>
+<path d="M433 126L237 126" stroke="#112e43" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M222 126L238 117L238 135Z" fill="#112e43"/>
+<text x="327" y="159" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#112e43">Food</text>
+<path d="M667 65L863 65" stroke="#08695c" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M878 65L862 74L862 56Z" fill="#08695c"/>
+<text x="772" y="44" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#08695c">Order</text>
+<path d="M878 126L682 126" stroke="#112e43" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M667 126L683 117L683 135Z" fill="#112e43"/>
+<text x="772" y="159" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#112e43">Food</text>
+</svg>

@@ -1,6 +1,6 @@
 ---
 marp: true
-theme: iitgn-modern
+theme: lecture-hall
 paginate: true
 ---
 
@@ -52,6 +52,8 @@ paginate: true
 <!-- END thread-map -->
 
 ---
+
+<!-- _class: tight -->
 
 # The Friday Night Nightmare
 
@@ -178,6 +180,8 @@ If Image is a **class**, Container is an **object** (instance).
 
 ---
 
+<!-- _class: tight -->
+
 # Dockerfile, Image, Container &mdash; The Flow
 
 ![w:700](images/week09/docker_build_pipeline.jpg)
@@ -243,6 +247,8 @@ Anyone can publish images. Official ones (Python, Ubuntu, nginx) are verified.
 `-alpine` is smallest but can break packages that need `glibc`. Stick with `-slim`.
 
 ---
+
+<!-- _class: tight -->
 
 # The Dockerfile: Line by Line
 
@@ -340,6 +346,8 @@ python -c "import sklearn; print(sklearn.__version__)"
 ```
 
 ---
+
+<!-- _class: tight -->
 
 # Demo 3: Web App + Port Mapping
 
@@ -485,6 +493,8 @@ In Minecraft, the world is randomly generated. But enter the **same seed** &rarr
 
 ---
 
+<!-- _class: tight -->
+
 # How to Lock the Universe
 
 **In sklearn:** set `random_state` everywhere
@@ -612,6 +622,8 @@ trackio.finish()
 Watch accuracy climb and plateau &mdash; just like TensorBoard, but simpler.
 
 ---
+
+<!-- _class: tight -->
 
 # TrackIO: Comparing Runs
 

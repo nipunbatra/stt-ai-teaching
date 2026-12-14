@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 390" width="1100" height="390" role="img">
+<title>Three ways to obtain data, with a source and an action for each.</title>
+<rect x="3" y="26" width="350" height="335" rx="12" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="28" y="72" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#112e43">01</text>
+<text x="28" y="132" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#112e43">Dataset</text>
+<text x="28" y="188" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#112e43">Already collected?</text>
+<path d="M28 220L326 220" stroke="#112e43" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="28" y="266" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#112e43">Course archive</text>
+<text x="28" y="314" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#112e43">Read a CSV</text>
+<rect x="373" y="26" width="350" height="335" rx="12" fill="#dff4ec" stroke="none" stroke-width="2"/>
+<text x="398" y="72" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#08695c">02</text>
+<text x="398" y="132" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#08695c">API</text>
+<text x="398" y="188" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#112e43">Structured endpoint?</text>
+<path d="M398 220L696 220" stroke="#08695c" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="398" y="266" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#08695c">OMDb</text>
+<text x="398" y="314" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#08695c">Request JSON</text>
+<rect x="743" y="26" width="350" height="335" rx="12" fill="#ffead1" stroke="none" stroke-width="2"/>
+<text x="768" y="72" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#974507">03</text>
+<text x="768" y="132" text-anchor="start" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#974507">Scraping</text>
+<text x="768" y="188" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#112e43">Only a web page?</text>
+<path d="M768 220L1066 220" stroke="#974507" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="768" y="266" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#974507">Movie library</text>
+<text x="768" y="314" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#974507">Parse permitted HTML</text>
+</svg>

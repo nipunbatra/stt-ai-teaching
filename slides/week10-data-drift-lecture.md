@@ -1,6 +1,6 @@
 ---
 marp: true
-theme: iitgn-modern
+theme: lecture-hall
 paginate: true
 ---
 
@@ -299,7 +299,7 @@ Focus on the idea, not the syntax:
 
 ---
 
-<!-- _class: code-heavy -->
+<!-- _class: compact -->
 
 # Data Drift Example: Code, Part 2
 
@@ -321,8 +321,6 @@ print("Clean MAE:", mean_absolute_error(price_clean, pred_clean))
 print("Drift MAE:", mean_absolute_error(price_drift, pred_drift))
 ```
 
-Expected output from this run:
-
 ```text
 Clean  R^2: 0.908
 Drift  R^2: -10.675
@@ -330,11 +328,11 @@ Clean MAE: 0.241
 Drift MAE: 2.366
 ```
 
-Only one thing changed between the two evaluations:
-
-**the distribution of `km` values.**
+Only the **distribution of `km`** changed between evaluations.
 
 ---
+
+<!-- _class: tight -->
 
 # The Same Idea Appears in Images
 
@@ -347,6 +345,8 @@ The label is still the same digit.
 But the **pixel values** fed to the model are different.
 
 ---
+
+<!-- _class: tight -->
 
 # Images Are Still Input Features
 
@@ -644,6 +644,8 @@ Their frequencies are not.
 
 ---
 
+<!-- _class: tight -->
+
 # Example: Fraud Detection with a Score
 
 Suppose a logistic-regression model outputs:
@@ -679,6 +681,8 @@ Now suppose the fraud rate rises:
 The data balance changed, even if the model code did not.
 
 ---
+
+<!-- _class: compact -->
 
 # Same Model, New Fraud Rate: What Goes Wrong?
 
@@ -802,6 +806,8 @@ So before running tests, first ask:
 
 ---
 
+<!-- _class: tight -->
+
 # Step 0: Always Start With a Plot
 
 For a numeric feature, start with one simple question:
@@ -827,6 +833,8 @@ Companion notebook:
 `lecture-demos/week10/data_drift_visual_companion.ipynb`
 
 ---
+
+<!-- _class: tight -->
 
 # Before the Kolmogorov-Smirnov (KS) Test: What Are We Trying to Do?
 
@@ -1056,6 +1064,8 @@ So KS is:
 > samples -> CDFs -> largest gap `D`
 
 ---
+
+<!-- _class: tight -->
 
 # Kolmogorov-Smirnov (KS) Test: Same Logic as the Toy Example
 
@@ -1375,6 +1385,8 @@ Think of PSI like this:
 
 ---
 
+<!-- _class: tight -->
+
 # PSI Formula: Only If You Want It
 
 You do **not** need to memorize this.
@@ -1602,21 +1614,11 @@ Loan approval after a recession:
 | One feature drifted | `74.5%` |
 | All three important features drifted | `83.5%` |
 
-How can accuracy increase?
+**How can accuracy increase?** Suppose 95% of applicants no longer qualify.
 
-Suppose `95%` of applicants now truly deserve a reject.
+> Rejecting everyone would score 95% accuracy and miss every qualified applicant.
 
-Then a bad model that simply predicts:
-
-> "reject everyone"
-
-would already get about `95%` accuracy.
-
-Accuracy only asks:
-
-**"How many final labels did we get right?"**
-
-It does **not** ask:
+What would you check next?
 
 - are the inputs still similar to training data?
 - are we treating rare but important cases correctly?

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 280" width="1100" height="280" role="img">
+<title>The same logits 3, 2 and 1 produce flatter token probabilities at higher temperatures.</title>
+<text x="180" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#112e43">T = 0.5</text>
+<rect x="41" y="83" width="72" height="151" rx="2" fill="#08695c" stroke="none" stroke-width="2"/>
+<text x="77" y="73" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#112e43">86.7%</text>
+<text x="77" y="264" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#405f70">A</text>
+<rect x="142" y="214" width="72" height="20" rx="2" fill="#235f98" stroke="none" stroke-width="2"/>
+<text x="178" y="204" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#112e43">11.7%</text>
+<text x="178" y="264" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#405f70">B</text>
+<rect x="243" y="231" width="72" height="3" rx="2" fill="#405f70" stroke="none" stroke-width="2"/>
+<text x="279" y="221" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#112e43">1.6%</text>
+<text x="279" y="264" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#405f70">C</text>
+<path d="M23 235L331 235" stroke="#bdcfd5" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="545" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#112e43">T = 1.0</text>
+<rect x="406" y="118" width="72" height="116" rx="2" fill="#08695c" stroke="none" stroke-width="2"/>
+<text x="442" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#112e43">66.5%</text>
+<text x="442" y="264" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#405f70">A</text>
+<rect x="507" y="191" width="72" height="43" rx="2" fill="#235f98" stroke="none" stroke-width="2"/>
+<text x="543" y="181" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#112e43">24.5%</text>
+<text x="543" y="264" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#405f70">B</text>
+<rect x="608" y="218" width="72" height="16" rx="2" fill="#405f70" stroke="none" stroke-width="2"/>
+<text x="644" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#112e43">9.0%</text>
+<text x="644" y="264" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#405f70">C</text>
+<path d="M388 235L696 235" stroke="#bdcfd5" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M367 10L367 273" stroke="#bdcfd5" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<text x="910" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#112e43">T = 2.0</text>
+<rect x="771" y="146" width="72" height="88" rx="2" fill="#08695c" stroke="none" stroke-width="2"/>
+<text x="807" y="136" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#112e43">50.6%</text>
+<text x="807" y="264" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#405f70">A</text>
+<rect x="872" y="181" width="72" height="53" rx="2" fill="#235f98" stroke="none" stroke-width="2"/>
+<text x="908" y="171" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#112e43">30.7%</text>
+<text x="908" y="264" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#405f70">B</text>
+<rect x="973" y="202" width="72" height="32" rx="2" fill="#405f70" stroke="none" stroke-width="2"/>
+<text x="1009" y="192" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#112e43">18.6%</text>
+<text x="1009" y="264" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#405f70">C</text>
+<path d="M753 235L1061 235" stroke="#bdcfd5" stroke-width="2" stroke-dasharray="none" fill="none"/>
+<path d="M732 10L732 273" stroke="#bdcfd5" stroke-width="2" stroke-dasharray="none" fill="none"/>
+</svg>

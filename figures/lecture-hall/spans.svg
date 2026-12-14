@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 225" width="1100" height="225" role="img">
+<title>Person and location match exactly. The predicted product includes an extra word.</title>
+<text x="8" y="59" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#112e43">Reference</text>
+<rect x="208" y="16" width="145" height="62" rx="8" fill="#dff4ec" stroke="none" stroke-width="2"/>
+<rect x="743" y="16" width="109" height="62" rx="8" fill="#ffead1" stroke="none" stroke-width="2"/>
+<rect x="911" y="16" width="171" height="62" rx="8" fill="#dff4ec" stroke="none" stroke-width="2"/>
+<text x="280" y="57" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#08695c">Tim Cook</text>
+<text x="506" y="57" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#405f70">announced the</text>
+<text x="696" y="57" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#405f70">new</text>
+<text x="798" y="57" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#974507">iPhone</text>
+<text x="879" y="57" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#405f70">in</text>
+<text x="996" y="57" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#08695c">California</text>
+<text x="8" y="145" text-anchor="start" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#112e43">Prediction</text>
+<rect x="208" y="102" width="145" height="62" rx="8" fill="#dff4ec" stroke="none" stroke-width="2"/>
+<rect x="657" y="102" width="195" height="62" rx="8" fill="#ffead1" stroke="none" stroke-width="2"/>
+<rect x="911" y="102" width="171" height="62" rx="8" fill="#dff4ec" stroke="none" stroke-width="2"/>
+<text x="280" y="143" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#08695c">Tim Cook</text>
+<text x="506" y="143" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#405f70">announced the</text>
+<text x="696" y="143" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#974507">new</text>
+<text x="798" y="143" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#974507">iPhone</text>
+<text x="879" y="143" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#405f70">in</text>
+<text x="996" y="143" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#08695c">California</text>
+<text x="280" y="207" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#405f70">PERSON</text>
+<text x="789" y="207" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#405f70">PRODUCT</text>
+<text x="996" y="207" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#405f70">LOCATION</text>
+</svg>

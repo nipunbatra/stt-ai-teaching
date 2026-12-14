@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 462" width="1100" height="462" role="img">
+<title>Illustrative error curves. Test error reaches a minimum before training error levels off.</title>
+<path d="M90 379L1020 379" stroke="#405f70" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M1035 379L1019 388L1019 370Z" fill="#405f70"/>
+<path d="M90 379L90 37" stroke="#405f70" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M90 22L99 38L81 38Z" fill="#405f70"/>
+<text x="20" y="43" text-anchor="start" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#112e43">Error</text>
+<text x="550" y="441" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#112e43">Model complexity</text>
+<path d="M489 87L489 379" stroke="#bdcfd5" stroke-width="3" stroke-dasharray="7 7" fill="none"/>
+<path d="M113 73 C180 178 281 264 489 264 S795 151 984 47" fill="none" stroke="#08695c" stroke-width="7"/>
+<path d="M113 101 C236 302 459 335 985 349" fill="none" stroke="#235f98" stroke-width="7"/>
+<circle cx="489" cy="264" r="9" fill="#08695c"/>
+<text x="489" y="58" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#405f70">Lowest test error in this example</text>
+<text x="854" y="193" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#08695c">Test error</text>
+<text x="845" y="321" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#235f98">Training error</text>
+<text x="203" y="414" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#405f70">Simpler</text>
+<text x="917" y="414" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#405f70">More flexible</text>
+</svg>

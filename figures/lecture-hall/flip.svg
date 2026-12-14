@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 389" width="1100" height="389" role="img">
+<title>Schematic. The highlighted region moves from the left half of the image to the right half.</title>
+<text x="232" y="46" text-anchor="middle" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#112e43">Original</text>
+<rect x="22" y="77" width="420" height="237" rx="8" fill="#112e43" stroke="none" stroke-width="2"/>
+<ellipse cx="142" cy="195" rx="72" ry="92" fill="#527386"/>
+<ellipse cx="322" cy="195" rx="72" ry="92" fill="#527386"/>
+<path d="M232 88L232 303" stroke="#bdcfd5" stroke-width="3" stroke-dasharray="6 6" fill="none"/>
+<circle cx="142" cy="162" r="22" fill="#ffead1"/>
+<circle cx="142" cy="162" r="12" fill="#974507"/>
+<text x="232" y="361" text-anchor="middle" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#08695c">Target in left half</text>
+<text x="866" y="46" text-anchor="middle" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#112e43">Horizontally flipped</text>
+<rect x="656" y="77" width="420" height="237" rx="8" fill="#112e43" stroke="none" stroke-width="2"/>
+<ellipse cx="776" cy="195" rx="72" ry="92" fill="#527386"/>
+<ellipse cx="956" cy="195" rx="72" ry="92" fill="#527386"/>
+<path d="M866 88L866 303" stroke="#bdcfd5" stroke-width="3" stroke-dasharray="6 6" fill="none"/>
+<circle cx="956" cy="162" r="22" fill="#ffead1"/>
+<circle cx="956" cy="162" r="12" fill="#974507"/>
+<text x="866" y="361" text-anchor="middle" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#08695c">Target in right half</text>
+<path d="M474 197L607 197" stroke="#08695c" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M622 197L606 206L606 188Z" fill="#08695c"/>
+<text x="550" y="167" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#08695c">Flip</text>
+</svg>

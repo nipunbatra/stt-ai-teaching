@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 370" width="1100" height="370" role="img">
+<title>Join metadata and reviews on the movie identifier before exporting a CSV.</title>
+<rect x="4" y="16" width="245" height="100" rx="8" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="126.5" y="75.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#112e43">OMDb API</text>
+<path d="M260 66L305 66" stroke="#08695c" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M320 66L304 75L304 57Z" fill="#08695c"/>
+<rect x="330" y="16" width="280" height="100" rx="8" fill="#dff4ec" stroke="none" stroke-width="2"/>
+<text x="470.0" y="75.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#08695c">Movie metadata</text>
+<path d="M625 66L701 162" stroke="#08695c" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M710 174L693 167L707 156Z" fill="#08695c"/>
+<rect x="4" y="252" width="245" height="100" rx="8" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="126.5" y="311.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#112e43">Movie pages</text>
+<path d="M260 302L305 302" stroke="#08695c" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M320 302L304 311L304 293Z" fill="#08695c"/>
+<rect x="330" y="252" width="280" height="100" rx="8" fill="#dff4ec" stroke="none" stroke-width="2"/>
+<text x="470.0" y="311.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#08695c">Reviews</text>
+<path d="M625 302L701 206" stroke="#08695c" stroke-width="4" stroke-dasharray="none" fill="none"/>
+<path d="M710 194L707 212L693 201Z" fill="#08695c"/>
+<rect x="722" y="102" width="370" height="166" rx="8" fill="#112e43" stroke="none" stroke-width="2"/>
+<text x="907.0" y="180.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#ffffff">Join by movie ID</text>
+<text x="907.0" y="215.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#ffffff">Export a training CSV</text>
+</svg>

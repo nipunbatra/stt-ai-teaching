@@ -37,7 +37,7 @@ jobs:
           for f in slides/*.md; do
             filename=$(basename "$f" .md)
             echo "Building HTML: $f"
-            npx marp "$f" -o "html/${filename}.html" --html --allow-local-files --theme-set slides/iitgn-modern.css
+            npx marp "$f" -o "html/${filename}.html" --html --allow-local-files --theme-set slides/lecture-hall.css
           done
 
       - name: Build Marp slides (PDF)
@@ -49,7 +49,7 @@ jobs:
           ls slides/*.md | xargs -P 4 -I {} sh -c '
             filename=$(basename "{}" .md)
             echo "Building PDF: {}"
-            npx marp "{}" -o "pdf/${filename}.pdf" --pdf --html --allow-local-files --theme-set slides/iitgn-modern.css
+            npx marp "{}" -o "pdf/${filename}.pdf" --pdf --html --allow-local-files --theme-set slides/lecture-hall.css
           '
 
       - name: Setup Quarto
