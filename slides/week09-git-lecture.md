@@ -14,7 +14,7 @@ paginate: true
 **Prof. Nipun Batra**
 *IIT Gandhinagar*
 
-Live demo: **[GitQuest](https://nipunbatra.github.io/learn-git/)** + `lecture-demos/week09/git_followalong.sh`
+Live demo: **[Git Trails](https://nipunbatra.github.io/git-playground/)** + `lecture-demos/week09/git_followalong.sh`
 
 
 <!-- BEGIN thread-map -->
@@ -308,15 +308,15 @@ Small commits, one idea each. You will thank yourself in week 13.
 
 ---
 
-# ⌨ Live Demo 1: GitQuest Levels 1–6
+# ⌨ Git Trails · Your first commit
 
 <div class="columns">
 <div>
 
-Open **[nipunbatra.github.io/learn-git](https://nipunbatra.github.io/learn-git/)**
+Open **[Mission 1 · Your first commit](https://nipunbatra.github.io/git-playground/#1)**
 
-- Watch the three areas update after every command
-- Predict **before** each command: what moves?
+- Which copy of the map changes when you run `git add`?
+- Try [Mission 4 · Two versions, one file](https://nipunbatra.github.io/git-playground/#4). Will the commit save Peak or River?
 
 </div>
 <div>
@@ -467,11 +467,12 @@ Read both versions and understand the *intent* before choosing.
 
 ---
 
-# ⌨ Live Demo 2: GitQuest Levels 7–12
+# ⌨ Git Trails · Branches and merges
 
-- Create a branch, commit on both sides, predict: fast-forward or merge commit?
-- Manufacture a conflict on `learning_rate()` and resolve it live
-- Follow-along: **Acts 4–8** in `git_followalong.sh`
+- [Mission 6 · Branches](https://nipunbatra.github.io/git-playground/#6) — Does creating a branch move HEAD?
+- Compare [11 · Fast-forward](https://nipunbatra.github.io/git-playground/#11) and [12 · Join the trails](https://nipunbatra.github.io/git-playground/#12). Which needs a new commit?
+- [13 · Resolve a conflict](https://nipunbatra.github.io/git-playground/#13) — The map says East on one branch and West on the other. Keep both.
+- Try the same ideas in your terminal with **Acts 4–8** in `git_followalong.sh`.
 
 ---
 
@@ -585,7 +586,8 @@ git stash pop      # resume where you left off
 
 # ⌨ Live Demo 3: Your First Pull Request
 
-- GitQuest levels 13–18: remotes, fetch vs pull, a remote that is ahead of you
+- [Git Trails 22 · Fetch, then inspect](https://nipunbatra.github.io/git-playground/#22) — Does fetch change your files?
+- [24 · A rejected push](https://nipunbatra.github.io/git-playground/#24) — Bring in your teammate’s work before pushing.
 - Follow-along **Acts 9–10**: stash, push to GitHub, clone, pull
 - Then: a real PR on the class demo repo. Branch, change one line, push, open the PR, request a review
 
