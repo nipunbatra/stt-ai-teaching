@@ -308,15 +308,16 @@ Small commits, one idea each. You will thank yourself in week 13.
 
 ---
 
-# ⌨ Git Trails · Your first commit
+# ⌨ Git Trails · Can we get our code back?
 
 <div class="columns">
 <div>
 
-Open **[Mission 1 · Your first commit](https://nipunbatra.github.io/git-playground/#1)**
+Start with **[the Python ticket calculator](https://nipunbatra.github.io/git-playground/#start)**
 
-- Which copy of the map changes when you run `git add`?
-- Try [Mission 4 · Two versions, one file](https://nipunbatra.github.io/git-playground/#4). Will the commit save Peak or River?
+- What happens if we save `+` over `*`?
+- [Record a working version](https://nipunbatra.github.io/git-playground/#save), then [recover the code](https://nipunbatra.github.io/git-playground/#repair).
+- Try [a new price](https://nipunbatra.github.io/git-playground/#practice) from memory.
 
 </div>
 <div>
@@ -469,7 +470,7 @@ Read both versions and understand the *intent* before choosing.
 
 # ⌨ Git Trails · Branches and merges
 
-- [Mission 6 · Branches](https://nipunbatra.github.io/git-playground/#6) — Does creating a branch move HEAD?
+- [Exercise 6 · Branches](https://nipunbatra.github.io/git-playground/#6) — Does creating a branch move HEAD?
 - Compare [11 · Fast-forward](https://nipunbatra.github.io/git-playground/#11) and [12 · Join the trails](https://nipunbatra.github.io/git-playground/#12). Which needs a new commit?
 - [13 · Resolve a conflict](https://nipunbatra.github.io/git-playground/#13) — The map says East on one branch and West on the other. Keep both.
 - Try the same ideas in your terminal with **Acts 4–8** in `git_followalong.sh`.
@@ -586,6 +587,7 @@ git stash pop      # resume where you left off
 
 # ⌨ Live Demo 3: Your First Pull Request
 
+- [Where does GitHub fit?](https://nipunbatra.github.io/git-playground/#share) Who can see a local commit?
 - [Git Trails 22 · Fetch, then inspect](https://nipunbatra.github.io/git-playground/#22) — Does fetch change your files?
 - [24 · A rejected push](https://nipunbatra.github.io/git-playground/#24) — Bring in your teammate’s work before pushing.
 - Follow-along **Acts 9–10**: stash, push to GitHub, clone, pull
