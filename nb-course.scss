@@ -526,7 +526,7 @@ main.content section.level3 > h3 { margin-top: 1.75rem !important; }
   white-space: nowrap;
 }
 .lecture-library table th:nth-child(2),
-.lecture-library table td:nth-child(2) { width: 44%; }
+.lecture-library table td:nth-child(2) { width: 43%; }
 .lecture-library td:nth-child(1) {
   font-family: var(--font-head);
   font-variant-numeric: lining-nums tabular-nums;
@@ -555,40 +555,54 @@ main.content section.level3 > h3 { margin-top: 1.75rem !important; }
   line-height: 1.4;
   margin-top: 0.125rem;
 }
+// Keep each icon with its label. Long groups can wrap between individual links.
+.lecture-library h2 .bi {
+  font-size: 0.85em;
+  margin-right: 0.55em;
+  color: var(--accent);
+}
 .lecture-library td:nth-child(3) {
   font-size: 0.875rem;
-  line-height: 1.75;
+  line-height: 1.9;
 }
-
-// Resource links: "Slides · Notebooks · Cheat sheet · Shorts 1 2 3 · 3-min summary · Recording"
-.res { display: inline; }
-// A label moves to the next line whole ("3-min summary", "Cheat sheet"); only a label longer than the column
-// wraps inside itself, so a phone never scrolls sideways. inline-block does both; nowrap would overflow.
+.res {
+  display: inline-block;
+  max-width: 100%;
+  margin-right: 0.65rem;
+  vertical-align: top;
+}
+.res:last-child { margin-right: 0; }
 .res a { display: inline-block; max-width: 100%; white-space: normal; }
-.res:not(:last-child)::after {
-  // The dot hangs on the end of the previous item, so a line never starts with it.
-  content: "\00a0\00a0·";
-  color: var(--muted);
-  margin-right: 0.2em;
-  text-decoration: none;
-  display: inline;
-}
 .res-k {
   white-space: nowrap;
   color: var(--muted);
   font-weight: 500;
   margin-right: 0.15em;
 }
-.res-shorts { display: inline-block; }
+.res .bi, main.content > p a .bi {
+  display: inline-block;
+  margin-right: 0.36em;
+  line-height: 1;
+  font-size: 1.06em;
+}
+.res .bi { color: var(--muted); }
+.res .bi-play-circle, .res .bi-collection-play,
+.res a:is(:hover, :focus-visible) .bi { color: var(--accent); }
+.res-tools { display: block; }
+.full-lecture {
+  margin-top: 0.35rem;
+  line-height: 1.75;
+  font-size: 0.875rem;
+}
 a.short-n {
-  display: inline; // inline, not inline-block, so "Shorts" never wraps away from its first number
-  min-width: 1.5em;
+  display: inline-block;
+  min-width: 1.5rem;
+  line-height: 1.375rem;
   padding: 0 0.3em;
   margin: 0 0.05em;
   border: 1px solid var(--line-strong);
   border-radius: 4px;
   font-size: 0.8125rem;
-  line-height: 1.45;
   text-align: center;
   text-decoration: none;
   color: var(--ink);
@@ -622,8 +636,8 @@ a.short-n:focus-visible {
     border-bottom: 1px solid var(--line);
     padding: 0.875rem 0;
     display: grid;
-    grid-template-columns: 2.75rem 1fr;
-    column-gap: 0.75rem;
+    grid-template-columns: 1.65rem minmax(0, 1fr);
+    column-gap: 0.55rem;
   }
   .lecture-library td {
     border: 0 !important;
@@ -633,7 +647,8 @@ a.short-n:focus-visible {
     grid-row: 1 / span 2;
     text-align: left;
   }
-  .lecture-library td:nth-child(3) { margin-top: 0.375rem; }
+  .lecture-library td:nth-child(3) { margin-top: 0.375rem; line-height: 2.1; }
+  .res:not(:last-child) { margin-right: 0.5rem; }
   .lecture-library tbody tr:first-child { border-top: 1px solid var(--line-strong); }
 }
 
