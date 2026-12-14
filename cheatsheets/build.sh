@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build every cheatsheet to pdf/cheatsheets/ and report page counts (target: 2-4 A4 pages).
+# Build every cheatsheet to cheatsheets/pdf/ and report page counts (target: 2-4 A4 pages).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p cheatsheets/pdf

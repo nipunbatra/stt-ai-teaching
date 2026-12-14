@@ -10,6 +10,11 @@ themes.html
 html/
 pdf/
 
+# Weekly notes are distributed with the course site.
+!/cheatsheets/pdf/
+/cheatsheets/pdf/*
+!/cheatsheets/pdf/week*.pdf
+
 # Node modules
 node_modules/
 .npm/

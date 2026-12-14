@@ -1,7 +1,7 @@
 # CS 203: Software Tools and Techniques for AI
 
 **Instructor:** Prof. Nipun Batra, IIT Gandhinagar
-**Course Website:** [nipunbatra.github.io/stt-ai-26](https://nipunbatra.github.io/stt-ai-26/)
+**2026 course archive:** [nipunbatra.github.io/stt-ai-26](https://nipunbatra.github.io/stt-ai-26/)
 **Slides & Labs:** [nipunbatra.github.io/stt-ai-teaching](https://nipunbatra.github.io/stt-ai-teaching/)
 
 ---
@@ -35,43 +35,12 @@ By the end of this course, you will be able to:
 
 ---
 
-## Course Structure
-
-```
-┌─────────────────────────────────────────────────────────────────────────┐
-│                        CS 203: 13-Week Journey                          │
-├─────────────────────────────────────────────────────────────────────────┤
-│                                                                         │
-│  PART I: DATA ENGINEERING (Weeks 1-5)                                   │
-│  ├── Week 1: Data Collection (APIs, Scraping)                           │
-│  ├── Week 2: Data Validation (Schemas, Quality)                         │
-│  ├── Week 3: Data Labeling (Annotation, IAA)                            │
-│  ├── Week 4: Optimizing Labeling (Active Learning, Weak Supervision)    │
-│  └── Week 5: Data Augmentation (Image, Text, Audio)                     │
-│                                                                         │
-│  PART II: MODEL DEVELOPMENT (Weeks 6-8)                                 │
-│  ├── Week 6: LLM APIs (Gemini, Prompt Engineering)                      │
-│  ├── Week 7: Model Evaluation (CV, Bias-Variance)                       │
-│  └── Week 8: Tuning, AutoML & Tracking (Optuna, TrackIO)               │
-│                                                                         │
-│  PART III: ENGINEERING (Weeks 9-13)                                     │
-│  ├── Week 9: Reproducibility (Docker, Seeds, Tracking)                  │
-│  ├── Week 10: Data Drift & Monitoring (KS test, PSI)                    │
-│  ├── Week 11: Profiling & Quantization (INT8, ONNX)                     │
-│  ├── Week 12: Building AI Agents (Tool Calling, Gemma 4)                │
-│  └── Week 13: Course Summary & What's Next                              │
-│                                                                         │
-└─────────────────────────────────────────────────────────────────────────┘
-```
-
----
-
 ## Quick Links
 
 | Resource | Link |
 |----------|------|
 | **All Slides (HTML/PDF)** | [nipunbatra.github.io/stt-ai-teaching](https://nipunbatra.github.io/stt-ai-teaching/) |
-| **Course Syllabus** | [nipunbatra.github.io/stt-ai-26](https://nipunbatra.github.io/stt-ai-26/) |
+| **2026 course syllabus** | [nipunbatra.github.io/stt-ai-26](https://nipunbatra.github.io/stt-ai-26/) |
 | **Report Issues** | [GitHub Issues](https://github.com/nipunbatra/stt-ai-teaching/issues) |
 | **Diagram Generators** | [diagram-generators/](diagram-generators/) |
 
@@ -79,21 +48,26 @@ By the end of this course, you will be able to:
 
 ## Weekly Topics & Tools
 
+The [course index](https://nipunbatra.github.io/stt-ai-teaching/) pairs the 14 lectures with labs, [weekly notes](cheatsheets/pdf/), [two-page cheat sheets](cheatsheets/) and short videos. Weeks 1–5 cover data, weeks 6–8 cover models and weeks 9–14 cover engineering. The [Streamlit tutorial](lecture-demos/week09/ai-apps-tutorial/) accompanies the web apps material.
+
+Git and testing now come before reproducibility. Later files retain their earlier names so existing links continue to work.
+
 | Week | Topic | Key Tools | Slides |
 |:----:|-------|-----------|:------:|
-| 1 | Data Collection | curl, requests, BeautifulSoup | [PDF](pdf/week01-data-collection-lecture.pdf) |
-| 2 | Data Validation | jq, Pydantic, pandas | [PDF](pdf/week02-data-validation-lecture.pdf) |
-| 3 | Data Labeling | Label Studio, Cohen's Kappa | [PDF](pdf/week03-data-labeling-lecture.pdf) |
-| 4 | Optimizing Labeling | modAL, Snorkel, cleanlab | [PDF](pdf/week04-optimizing-labeling-lecture.pdf) |
-| 5 | Data Augmentation | Albumentations, nlpaug | [PDF](pdf/week05-data-augmentation-lecture.pdf) |
-| 6 | LLM APIs | Gemini API, prompt engineering | [PDF](pdf/week06-llm-apis-lecture.pdf) |
-| 7 | Model Evaluation | scikit-learn, cross-validation | [PDF](pdf/week07-model-development-lecture.pdf) |
-| 8 | Tuning & Tracking | Optuna, TrackIO | [PDF](pdf/week08-tuning-tracking-lecture.pdf) |
-| 9 | Reproducibility | Docker, seeds, tracking | [PDF](pdf/week09-reproducibility-lecture.pdf) |
-| 10 | Data Drift | KS test, PSI, chi-squared | [HTML](html/week10-data-drift-lecture.html) |
-| 11 | Profiling & Quantization | cProfile, INT8, ONNX | [PDF](pdf/week11-profiling-quantization-lecture.pdf) |
-| 12 | Building AI Agents | Gemma 4, tool calling, agent loop | [PDF](pdf/week12-agents-lecture.pdf) |
-| 13 | Course Summary | — | [PDF](pdf/week13-course-summary-lecture.pdf) |
+| 1 | Data Collection | curl, requests, BeautifulSoup | [PDF](https://nipunbatra.github.io/stt-ai-teaching/pdf/week01-data-collection-lecture.pdf) |
+| 2 | Data Validation | jq, Pydantic, pandas | [PDF](https://nipunbatra.github.io/stt-ai-teaching/pdf/week02-data-validation-lecture.pdf) |
+| 3 | Data Labeling | Label Studio, Cohen's Kappa | [PDF](https://nipunbatra.github.io/stt-ai-teaching/pdf/week03-data-labeling-lecture.pdf) |
+| 4 | Optimizing Labeling | modAL, Snorkel, cleanlab | [PDF](https://nipunbatra.github.io/stt-ai-teaching/pdf/week04-optimizing-labeling-lecture.pdf) |
+| 5 | Data Augmentation | Albumentations, nlpaug | [PDF](https://nipunbatra.github.io/stt-ai-teaching/pdf/week05-data-augmentation-lecture.pdf) |
+| 6 | LLM APIs | Gemini API, prompt engineering | [PDF](https://nipunbatra.github.io/stt-ai-teaching/pdf/week06-llm-apis-lecture.pdf) |
+| 7 | Model Evaluation | scikit-learn, cross-validation | [PDF](https://nipunbatra.github.io/stt-ai-teaching/pdf/week07-model-development-lecture.pdf) |
+| 8 | Tuning & Tracking | Optuna, TrackIO | [PDF](https://nipunbatra.github.io/stt-ai-teaching/pdf/week08-tuning-tracking-lecture.pdf) |
+| 9 | Git, GitHub & Testing | Git, pytest, GitHub Actions | [PDF](https://nipunbatra.github.io/stt-ai-teaching/pdf/week09-git-lecture.pdf) |
+| 10 | Reproducibility | Docker, seeds, tracking | [PDF](https://nipunbatra.github.io/stt-ai-teaching/pdf/week09-reproducibility-lecture.pdf) |
+| 11 | Data Drift | KS test, PSI, chi-squared | [PDF](https://nipunbatra.github.io/stt-ai-teaching/pdf/week10-data-drift-lecture.pdf) |
+| 12 | Profiling & Quantization | cProfile, INT8, ONNX | [PDF](https://nipunbatra.github.io/stt-ai-teaching/pdf/week11-profiling-quantization-lecture.pdf) |
+| 13 | Building AI Agents | Gemma 4, tool calling, agent loop | [PDF](https://nipunbatra.github.io/stt-ai-teaching/pdf/week12-agents-lecture.pdf) |
+| 14 | Course Summary | — | [PDF](https://nipunbatra.github.io/stt-ai-teaching/pdf/week13-course-summary-lecture.pdf) |
 
 ---
 
@@ -104,9 +78,8 @@ The slides are written in Markdown using [Marp](https://marp.app/).
 ### Prerequisites
 
 ```bash
-# Install Node.js (if not already installed)
-# Then install Marp CLI
-npm install -g @marp-team/marp-cli
+# Install Node.js and Chrome, then install the project dependencies
+npm ci
 ```
 
 ### Build Commands
@@ -118,12 +91,15 @@ make all
 # Build specific week
 make pdf/week01-data-collection-lecture.pdf
 
-# Clean generated files
-make clean
+# Rebuild the site and check the resource links after building the slides
+quarto render
+python3 scripts/check_course_links.py
 
 # List available slides
 make list
 ```
+
+After editing the Typst notes, run `bash cheatsheets/build.sh` with Typst, IBM Plex Sans, IBM Plex Mono and Poppler installed. Commit the updated PDFs in `cheatsheets/pdf/` alongside their sources. The separate `ST*.pdf` files are the short references.
 
 ### Output Directories
 
@@ -146,7 +122,7 @@ stt-ai-teaching/
 ├── backup/              # Old curriculum slides (pre-restructure)
 ├── diagram-generators/  # Python scripts to generate diagrams
 ├── index.qmd            # Quarto source for slides homepage
-├── custom.scss          # Quarto theme styling
+├── nb-course.scss       # Quarto theme styling
 ├── Makefile             # Build automation
 └── README.md            # This file
 ```

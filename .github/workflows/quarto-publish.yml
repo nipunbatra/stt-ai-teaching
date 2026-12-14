@@ -33,13 +33,12 @@ jobs:
 
       - name: Build Marp slides (HTML)
         run: |
-          mkdir -p html
+          make dirs
           for f in slides/*.md; do
             filename=$(basename "$f" .md)
             echo "Building HTML: $f"
             npx marp "$f" -o "html/${filename}.html" --html --allow-local-files --theme-set slides/iitgn-modern.css
           done
-          cp -r slides/images html/
 
       - name: Build Marp slides (PDF)
         env:
@@ -50,7 +49,7 @@ jobs:
           ls slides/*.md | xargs -P 4 -I {} sh -c '
             filename=$(basename "{}" .md)
             echo "Building PDF: {}"
-            npx marp "{}" -o "pdf/${filename}.pdf" --pdf --html --allow-local-files --theme-set slides/iitgn-modern.css || echo "Warning: PDF build failed for {}"
+            npx marp "{}" -o "pdf/${filename}.pdf" --pdf --html --allow-local-files --theme-set slides/iitgn-modern.css
           '
 
       - name: Setup Quarto
@@ -58,6 +57,9 @@ jobs:
 
       - name: Render Quarto site
         run: quarto render
+
+      - name: Verify course resources
+        run: python3 scripts/check_course_links.py
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
