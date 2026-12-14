@@ -107,10 +107,10 @@ axes[1, 4].axis('off')
 
 plt.suptitle('Image Augmentation: Same Digit "3" → 10 Training Examples!', fontsize=16, fontweight='bold')
 plt.tight_layout()
-plt.savefig('../../slides/images/week05/digit_augmentation_examples.png', dpi=200, bbox_inches='tight',
+plt.savefig('../../slides/images/week05/digit_augmentation_examples.jpg', dpi=200, bbox_inches='tight',
             facecolor='white', edgecolor='none')
 plt.close()
-print("Saved: digit_augmentation_examples.png")
+print("Saved: digit_augmentation_examples.jpg")
 
 # =============================================================================
 # 2. The "6 vs 9" Problem - BAD Augmentation (REAL MNIST)
@@ -140,10 +140,10 @@ axes[3].axis('off')
 
 plt.suptitle('BAD Augmentation: Vertical Flip Changes the Label!', fontsize=18, fontweight='bold', color='red')
 plt.tight_layout()
-plt.savefig('../../slides/images/week05/bad_augmentation_6_vs_9.png', dpi=200, bbox_inches='tight',
+plt.savefig('../../slides/images/week05/bad_augmentation_6_vs_9.jpg', dpi=200, bbox_inches='tight',
             facecolor='white', edgecolor='none')
 plt.close()
-print("Saved: bad_augmentation_6_vs_9.png")
+print("Saved: bad_augmentation_6_vs_9.jpg")
 
 # =============================================================================
 # 3. Good vs Bad Augmentation Table Visual (REAL MNIST)
@@ -197,10 +197,10 @@ fig.text(0.02, 0.28, 'BAD', fontsize=16, fontweight='bold', color='red', rotatio
 plt.suptitle('Augmentation Must Preserve the Label!', fontsize=16, fontweight='bold')
 plt.tight_layout()
 plt.subplots_adjust(left=0.08)
-plt.savefig('../../slides/images/week05/good_vs_bad_augmentation.png', dpi=200, bbox_inches='tight',
+plt.savefig('../../slides/images/week05/good_vs_bad_augmentation.jpg', dpi=200, bbox_inches='tight',
             facecolor='white', edgecolor='none')
 plt.close()
-print("Saved: good_vs_bad_augmentation.png")
+print("Saved: good_vs_bad_augmentation.jpg")
 
 # =============================================================================
 # 4. Overfitting visualization
@@ -292,10 +292,10 @@ axes[1, 2].axis('off')
 
 plt.suptitle('Geometric Transforms', fontsize=18, fontweight='bold')
 plt.tight_layout()
-plt.savefig('../../slides/images/week05/geometric_transforms.png', dpi=200, bbox_inches='tight',
+plt.savefig('../../slides/images/week05/geometric_transforms.jpg', dpi=200, bbox_inches='tight',
             facecolor='white', edgecolor='none')
 plt.close()
-print("Saved: geometric_transforms.png")
+print("Saved: geometric_transforms.jpg")
 
 # =============================================================================
 # 6. Color Transforms Visual (REAL MNIST)
@@ -343,10 +343,10 @@ axes[1, 2].axis('off')
 
 plt.suptitle('Color/Intensity Transforms', fontsize=18, fontweight='bold')
 plt.tight_layout()
-plt.savefig('../../slides/images/week05/color_transforms.png', dpi=200, bbox_inches='tight',
+plt.savefig('../../slides/images/week05/color_transforms.jpg', dpi=200, bbox_inches='tight',
             facecolor='white', edgecolor='none')
 plt.close()
-print("Saved: color_transforms.png")
+print("Saved: color_transforms.jpg")
 
 # =============================================================================
 # 7. Mixup Visualization (REAL MNIST)
@@ -379,10 +379,10 @@ axes[4].axis('off')
 
 plt.suptitle('Mixup: Blend Images AND Labels', fontsize=18, fontweight='bold')
 plt.tight_layout()
-plt.savefig('../../slides/images/week05/mixup_example.png', dpi=200, bbox_inches='tight',
+plt.savefig('../../slides/images/week05/mixup_example.jpg', dpi=200, bbox_inches='tight',
             facecolor='white', edgecolor='none')
 plt.close()
-print("Saved: mixup_example.png")
+print("Saved: mixup_example.jpg")
 
 # =============================================================================
 # 8. Cutout Visualization (REAL MNIST)
@@ -419,10 +419,10 @@ axes[3].axis('off')
 
 plt.suptitle('Cutout: Random Patch Removal (Still a "3"!)', fontsize=18, fontweight='bold')
 plt.tight_layout()
-plt.savefig('../../slides/images/week05/cutout_example.png', dpi=200, bbox_inches='tight',
+plt.savefig('../../slides/images/week05/cutout_example.jpg', dpi=200, bbox_inches='tight',
             facecolor='white', edgecolor='none')
 plt.close()
-print("Saved: cutout_example.png")
+print("Saved: cutout_example.jpg")
 
 # =============================================================================
 # 9. Text Augmentation Examples
@@ -453,10 +453,10 @@ ax.text(0.5, 0.08, "All 6 examples preserve the POSITIVE sentiment!",
 
 plt.title('Text Augmentation: Same Sentiment, Different Words', fontsize=18, fontweight='bold', pad=20)
 plt.tight_layout()
-plt.savefig('../../slides/images/week05/text_augmentation_examples.png', dpi=200, bbox_inches='tight',
+plt.savefig('../../slides/images/week05/text_augmentation_examples.jpg', dpi=200, bbox_inches='tight',
             facecolor='white', edgecolor='none')
 plt.close()
-print("Saved: text_augmentation_examples.png")
+print("Saved: text_augmentation_examples.jpg")
 
 # =============================================================================
 # 10. Noise Augmentation (REAL MNIST)
@@ -499,10 +499,10 @@ axes[3].axis('off')
 
 plt.suptitle('Noise Augmentation: Training for Robustness', fontsize=18, fontweight='bold')
 plt.tight_layout()
-plt.savefig('../../slides/images/week05/noise_augmentation.png', dpi=200, bbox_inches='tight',
+plt.savefig('../../slides/images/week05/noise_augmentation.jpg', dpi=200, bbox_inches='tight',
             facecolor='white', edgecolor='none')
 plt.close()
-print("Saved: noise_augmentation.png")
+print("Saved: noise_augmentation.jpg")
 
 # =============================================================================
 # 11. Blur Augmentation (REAL MNIST)
@@ -536,10 +536,10 @@ axes[3].axis('off')
 
 plt.suptitle('Blur: Use Sparingly!', fontsize=18, fontweight='bold')
 plt.tight_layout()
-plt.savefig('../../slides/images/week05/blur_augmentation.png', dpi=200, bbox_inches='tight',
+plt.savefig('../../slides/images/week05/blur_augmentation.jpg', dpi=200, bbox_inches='tight',
             facecolor='white', edgecolor='none')
 plt.close()
-print("Saved: blur_augmentation.png")
+print("Saved: blur_augmentation.jpg")
 
 # =============================================================================
 # 12. Audio Spectrogram Augmentation (Simulated)
@@ -586,10 +586,10 @@ axes[3].set_xlabel('Time', fontsize=11)
 
 plt.suptitle('Audio Augmentation: SpecAugment', fontsize=18, fontweight='bold')
 plt.tight_layout()
-plt.savefig('../../slides/images/week05/specaugment_example.png', dpi=200, bbox_inches='tight',
+plt.savefig('../../slides/images/week05/specaugment_example.jpg', dpi=200, bbox_inches='tight',
             facecolor='white', edgecolor='none')
 plt.close()
-print("Saved: specaugment_example.png")
+print("Saved: specaugment_example.jpg")
 
 # =============================================================================
 # 13. RandAugment Visualization (REAL MNIST)
@@ -634,10 +634,10 @@ for i in range(1, 10):
 
 plt.suptitle('RandAugment: Random Combinations Each Epoch', fontsize=18, fontweight='bold')
 plt.tight_layout()
-plt.savefig('../../slides/images/week05/randaugment_example.png', dpi=200, bbox_inches='tight',
+plt.savefig('../../slides/images/week05/randaugment_example.jpg', dpi=200, bbox_inches='tight',
             facecolor='white', edgecolor='none')
 plt.close()
-print("Saved: randaugment_example.png")
+print("Saved: randaugment_example.jpg")
 
 # =============================================================================
 # 14. Cat Augmentation Example (Real Photo from skimage)
@@ -710,10 +710,10 @@ try:
 
     plt.suptitle('Image Augmentation on Real Photos: All Still a Cat!', fontsize=18, fontweight='bold')
     plt.tight_layout()
-    plt.savefig('../../slides/images/week05/cat_augmentation_example.png', dpi=200, bbox_inches='tight',
+    plt.savefig('../../slides/images/week05/cat_augmentation_example.jpg', dpi=200, bbox_inches='tight',
                 facecolor='white', edgecolor='none')
     plt.close()
-    print("Saved: cat_augmentation_example.png")
+    print("Saved: cat_augmentation_example.jpg")
 except Exception as e:
     print(f"Could not download cat image: {e}")
 
